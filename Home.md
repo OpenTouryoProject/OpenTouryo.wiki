@@ -1,4 +1,4 @@
-# Welcome to the OpenTouryo wiki !
+# Welcome to the OpenTouryoProject / OpenTouryo wiki !
 
 Please refer to the following wiki.  
 This is because the companies that filtering the GitHub exists in japan !
