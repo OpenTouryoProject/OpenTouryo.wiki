@@ -1,0 +1,1 @@
+Copyright © 2007,2017, Hitachi Solutions, Ltd.
