@@ -34,8 +34,8 @@ As we are pressed for time, some images in the following tutorials are only disp
 
 ## Others
 - Dynamic parameterized query analytical tool edition
-    - [Japanese version](./Tutorial_DPQ_analitical_tool.ja)
-    - [English version](./Tutorial_DPQ_analitical_tool)
+    - [Japanese version](./Tutorial_DPQ_analytical_tool.ja)
+    - [English version](./Tutorial_DPQ_analytical_tool)
 - Table maintenance screen automatic generator edition
     - [Japanese version](./Tutorial_Automatic_Screen_Generation(TableMaintenance).ja)
     - [English version](./Tutorial_Automatic_Screen_Generation(TableMaintenance))
@@ -48,3 +48,12 @@ As we are pressed for time, some images in the following tutorials are only disp
 - Workflow edition
     - Coming soon.
 
+## External links
+For more information of Open Touryo, visit the following sites. (The following sites are only displayed in Japanese.)
+
+- Open Touryo Wiki  
+http://opentouryo.osscons.jp/
+- .NET Development Infrastructure Committee Wiki  
+http://dotnetdevelopmentinfrastructure.osscons.jp/
+- Information about Microsoft technology Wiki  
+http://techinfoofmicrosofttech.osscons.jp/

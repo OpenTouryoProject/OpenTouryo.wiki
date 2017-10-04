@@ -32,8 +32,8 @@ Open 棟梁のユーザー向けのさまざまなチュートリアルが利用
 
 ## その他
 - 動的パラメタライズド・クエリ分析ツール編
-    - [日本語版](./Tutorial_DPQ_analitical_tool.ja)
-    - [英語版](./Tutorial_DPQ_analitical_tool)
+    - [日本語版](./Tutorial_DPQ_analytical_tool.ja)
+    - [英語版](./Tutorial_DPQ_analytical_tool)
 - テーブルメンテナンス画面自動生成編
     - [日本語版](./Tutorial_Automatic_Screen_Generation(TableMaintenance).ja)
     - [英語版](./Tutorial_Automatic_Screen_Generation(TableMaintenance))
@@ -45,3 +45,13 @@ Open 棟梁のユーザー向けのさまざまなチュートリアルが利用
     - [英語版](./Tutorial_Template_development)
 - ワークフロー機能編
     - 準備中
+
+## 外部リンク
+Open 棟梁についてさらに情報を知りたい方は、以下のサイトを参照してください。
+
+- Open 棟梁 Wiki  
+http://opentouryo.osscons.jp/
+- .NET 開発基盤部会 Wiki  
+http://dotnetdevelopmentinfrastructure.osscons.jp/
+- マイクロソフト系技術情報 Wiki  
+http://techinfoofmicrosofttech.osscons.jp/
