@@ -28,13 +28,13 @@ C:\root\programs\CS
 ## Packaging
 
 ### deployment
-- Since the build output will be output the to Build_netxx folder,
+- Since the build output will be output the to Build_netxx folder,  
 C:\root\programs\CS\Frameworks\Infrastructure
   - Build_net 452
   - Build_net 46
   - Build_net 47
   - Build_netstd 20
-- deploy it to the corresponding netxx folder below.
+- deploy it to the corresponding netxx folder below.  
 C:\root\programs\CS\NuGet\in
   - net 452
   - net 46
@@ -42,12 +42,12 @@ C:\root\programs\CS\NuGet\in
   - netstandard 2.0
 
 ### Running packaging
-- When deployment is completed, execute the following bat file and package it.
+- When deployment is completed, execute the following bat file and package it.  
 C:\root\programs\CS\NuGet\_NuGetPack.bat
   - At this time, Do maintenance such as version information of each *.nuspec file.
   - Also, match the version information of AssemblyInfo file with the above version information.  
 (For .NET Standard, set version information in *.csproj file)
-- The NuGet package is output to the following folder.
+- The NuGet package is output to the following folder.  
 C:\root\programs\CS\NuGet\out
   - pp  
 The folder in which "primary nupkg" is output.
