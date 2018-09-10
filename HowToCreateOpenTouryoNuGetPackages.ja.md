@@ -1,8 +1,8 @@
 # Open棟梁のNuGetパッケージの作成手順
 - Open棟梁のNuGetパッケージの作成手順について纏めました。
 - 対象読者
-  - Open棟梁のNuGetパッケージをNuGet登録する開発者
-  - 若しくはNuGetプライベート・リポジトリを構築して個別に運用する人
+  - Open棟梁のNuGetパッケージを作成・登録する開発者
+  - または、NuGetプライベート・リポジトリを構築して個別に運用する人
 - このページは日本語のページです。このページの英語版は[こちら](./CreateNuGetPackage)から。
 
 ## ビルド
@@ -19,7 +19,7 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/
 ### ビルドの実行
 以下の3_Build_NuGet_netxx.batファイルを使用してビルドする。
 
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS
+C:\root\programs\CS
 - 3_Build_NuGet_net45.bat
 - 3_Build_NuGet_net46.bat
 - 3_Build_NuGet_net47.bat
@@ -29,14 +29,14 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS
 
 ### 配置
 - ビルド出力のBuild_netxxフォルダを、  
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/Frameworks/Infrastructure
+C:\root\programs\CS\Frameworks\Infrastructure
   - Build_net452
   - Build_net46
   - Build_net47
   - Build_netstd20
 
 - 以下の対応するnetxxフォルダに配置する。  
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/NuGet/in
+C:\root\programs\CS\NuGet\in
   - net452
   - net46
   - net47
@@ -44,12 +44,12 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/Nu
 
 ### パッケージ化の実行
 - 配置が完了したら、以下のbatファイルを実行してパッケージ化を行う。
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/_NuGetPack.bat
+C:\root\programs\CS\NuGet\_NuGetPack.bat
   - この際、各 *.nuspecファイルのversion情報などメンテナンスを行っておく。
   - また、上記のversion情報にAssemblyInfoファイルのversion情報も一致させておく。  
 （.NET Standardの場合は、*.csprojファイルにversion情報を設定する）
 - NuGetパッケージは、以下のフォルダに出力される。
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/NuGet/out
+C:\root\programs\CS\NuGet\out
   - pp  
 primaryのnupkgが出力されるフォルダ
   - sp  
@@ -61,13 +61,13 @@ symbolのnupkgが出力されるフォルダ
 
 ### NuGetサーバーにPrimary Packageをプッシュ
 - 以下のbatファイルにNuGetのAPIキーを設定して、  
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/out/pp/_NuGetPush.bat
+C:\root\programs\CS\NuGet\out\pp\_NuGetPush.bat
 
 - batファイルを実行しNuGetサーバーにPrimary Packageをプッシュする。
 
 ### SymbolサーバーにSymbol Packageをプッシュ
 - 以下のbatファイルにNuGetのAPIキーを設定して、  
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/out/sp/_NuGetPush.bat
+C:\root\programs\CS\NuGet\out\sp\_NuGetPush.bat
 
 - batファイルを実行しSymbolサーバーにSymbol Packageをプッシュする。
 
