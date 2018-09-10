@@ -3,7 +3,7 @@
 - Audience
   - Developer who create and register NuGet packages of Open Touryo.
   - Or person who constructs NuGet private repository and operates separately.
-- This is a English page. Click [here](./CreateNuGetPackage.ja) for Japanese version of this file.
+- This is a English page. Click [here](./HowToCreateOpenTouryoNuGetPackages.ja) for Japanese version of this file.
 
 ## Build
 
@@ -19,7 +19,7 @@ deploy this to **"C:\root"**.
 ### Running the build
 Build using the following 3_Build_NuGet_netxx.bat file.
 
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS
+C:\root\programs\CS
 - 3 _ Build_NuGet_net 45. Bat
 - 3 _ Build_NuGet_net 46. Bat
 - 3 _ Build_NuGet_net 47. Bat
@@ -29,13 +29,13 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS
 
 ### deployment
 - Since the build output will be output the to Build_netxx folder,
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/Frameworks/Infrastructure
+C:\root\programs\CS\Frameworks\Infrastructure
   - Build_net 452
   - Build_net 46
   - Build_net 47
   - Build_netstd 20
 - deploy it to the corresponding netxx folder below.
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/NuGet/in
+C:\root\programs\CS\NuGet\in
   - net 452
   - net 46
   - net 47
@@ -43,12 +43,12 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/Nu
 
 ### Running packaging
 - When deployment is completed, execute the following bat file and package it.
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/_NuGetPack.bat
+C:\root\programs\CS\NuGet\_NuGetPack.bat
   - At this time, Do maintenance such as version information of each *.nuspec file.
   - Also, match the version information of AssemblyInfo file with the above version information.  
 (For .NET Standard, set version information in *.csproj file)
 - The NuGet package is output to the following folder.
-https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/programs/CS/NuGet/out
+C:\root\programs\CS\NuGet\out
   - pp  
 The folder in which "primary nupkg" is output.
   - sp  
@@ -60,12 +60,12 @@ The following steps are carried out when pushing to the server.
 
 ### Push Primary Package to NuGet Server
 - Set the NuGet API key in the following bat file,  
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/out/pp/_NuGetPush.bat
+C:\root\programs\CS\NuGet\out\pp\_NuGetPush.bat
 
 - Run the bat file and push it to the NuGet server.
 
 ### Push SymbolPackage to Symbol server
 - Set the API key of NuGet In the following bat file,  
-https://github.com/OpenTouryoProject/OpenTouryo/blob/develop/root/programs/CS/NuGet/out/sp/_NuGetPush.bat
+C:\root\programs\CS\NuGet\out\sp\_NuGetPush.bat
 
 - Run the bat file and push it to the Symbol server.
