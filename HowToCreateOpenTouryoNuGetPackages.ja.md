@@ -3,7 +3,7 @@
 - 対象読者
   - Open棟梁のNuGetパッケージを作成・登録する開発者
   - または、NuGetプライベート・リポジトリを構築して個別に運用する人
-- このページは日本語のページです。このページの英語版は[こちら](./CreateNuGetPackage)から。
+- このページは日本語のページです。このページの英語版は[こちら](./HowToCreateOpenTouryoNuGetPackages)から。
 
 ## ビルド
 
