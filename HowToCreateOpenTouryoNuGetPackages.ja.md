@@ -48,7 +48,7 @@ C:\root\programs\CS\NuGet\_NuGetPack.bat
   - この際、各 *.nuspecファイルのversion情報などメンテナンスを行っておく。
   - また、上記のversion情報にAssemblyInfoファイルのversion情報も一致させておく。  
 （.NET Standardの場合は、*.csprojファイルにversion情報を設定する）
-- NuGetパッケージは、以下のフォルダに出力される。
+- NuGetパッケージは、以下のフォルダに出力される。  
 C:\root\programs\CS\NuGet\out
   - pp  
 primaryのnupkgが出力されるフォルダ
