@@ -5,9 +5,9 @@
   - Or person who constructs NuGet private repository and operates separately.
 - This is a English page. Click [here](./HowToCreateOpenTouryoNuGetPackages.ja) for Japanese version of this file.
 
-## Build
+## Preparation
 
-### deployment
+### Deployment of the program
 - See below url  
 https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/  
 push **[Download ZIP]** button.
@@ -16,8 +16,15 @@ push **[Download ZIP]** button.
 https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/  
 deploy this to **"C:\root"**.
 
-### Running the build
-Build using the following 3_Build_NuGet_netxx.bat file.
+### Fix of the program
+If necessary, fix NuGet package target program of OpenTouryo.
+
+C:\root\programs\CS\Frameworks\Infrastructure
+- Framework
+- Public
+
+## Running the build
+Build using the following `3_Build_NuGet_netxx.bat` file.
 
 C:\root\programs\CS
 - 3 _ Build_NuGet_net 45. Bat
@@ -28,13 +35,13 @@ C:\root\programs\CS
 ## Packaging
 
 ### deployment
-- Since the build output will be output the to Build_netxx folder,  
+- Since the build output will be output the to `Build_netxx` folder,  
 C:\root\programs\CS\Frameworks\Infrastructure
   - Build_net 452
   - Build_net 46
   - Build_net 47
   - Build_netstd 20
-- deploy it to the corresponding netxx folder below.  
+- deploy it to the corresponding `netxx` folder below.  
 C:\root\programs\CS\NuGet\in
   - net 452
   - net 46
@@ -42,9 +49,9 @@ C:\root\programs\CS\NuGet\in
   - netstandard 2.0
 
 ### Running packaging
-- When deployment is completed, execute the following bat file and package it.  
+- When deployment is completed, execute the following `*.bat` file and package it.  
 C:\root\programs\CS\NuGet\_NuGetPack.bat
-  - At this time, Do maintenance such as version information of each *.nuspec file.
+  - At this time, Do maintenance such as version information of each `*.nuspec` file.
   - Also, match the version information of AssemblyInfo file with the above version information.  
 (For .NET Standard, set version information in *.csproj file)
 - The NuGet package is output to the following folder.  
