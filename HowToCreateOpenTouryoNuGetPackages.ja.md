@@ -5,9 +5,9 @@
   - または、NuGetプライベート・リポジトリを構築して個別に運用する人
 - このページは日本語のページです。このページの英語版は[こちら](./HowToCreateOpenTouryoNuGetPackages)から。
 
-## ビルド
+## 準備
 
-### 配置
+### プログラムの配置
 - 以下を  
 https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/  
  **[Download ZIP]** して、
@@ -16,7 +16,14 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/
 https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/  
  **"C:\root"** に配置する。
 
-### ビルドの実行
+### プログラムの修正
+必要に応じて、Open 棟梁のNuGetパッケージ対象プログラムを修正する。
+
+C:\root\programs\CS\Frameworks\Infrastructure
+- Framework
+- Public
+
+## ビルドの実行
 以下の3_Build_NuGet_netxx.batファイルを使用してビルドする。
 
 C:\root\programs\CS
