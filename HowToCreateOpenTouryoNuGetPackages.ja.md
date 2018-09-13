@@ -50,7 +50,7 @@ C:\root\programs\CS\NuGet\in
   - netstandard2.0
 
 ### パッケージ化の実行
-- 配置が完了したら、以下のbatファイルを実行してパッケージ化を行う。
+- 配置が完了したら、以下の`*.batファイル`を実行してパッケージ化を行う。
 C:\root\programs\CS\NuGet\_NuGetPack.bat
   - この際、各 *.nuspecファイルのversion情報などメンテナンスを行っておく。
   - また、上記のversion情報にAssemblyInfoファイルのversion情報も一致させておく。  
