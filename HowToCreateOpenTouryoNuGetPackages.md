@@ -17,7 +17,7 @@ https://github.com/OpenTouryoProject/OpenTouryo/tree/develop/root/
 deploy this to **"C:\root"**.
 
 ### Fix of the program
-If necessary, fix NuGet package target program of OpenTouryo.
+If necessary, fix the source code of the NuGet packages of Open Touryo.
 
 C:\root\programs\CS\Frameworks\Infrastructure
 - Framework
