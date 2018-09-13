@@ -27,26 +27,26 @@ C:\root\programs\CS\Frameworks\Infrastructure
 Build using the following `3_Build_NuGet_netxx.bat` file.
 
 C:\root\programs\CS
-- 3 _ Build_NuGet_net 45. Bat
-- 3 _ Build_NuGet_net 46. Bat
-- 3 _ Build_NuGet_net 47. Bat
-- 3 _ Build_NuGet_netstd 20. Bat
+- 3_Build_NuGet_net45.Bat
+- 3_Build_NuGet_net46.Bat
+- 3_Build_NuGet_net47.Bat
+- 3_Build_NuGet_netstd20.Bat
 
 ## Packaging
 
 ### deployment
 - Since the build output will be output the to `Build_netxx` folder,  
 C:\root\programs\CS\Frameworks\Infrastructure
-  - Build_net 452
-  - Build_net 46
-  - Build_net 47
-  - Build_netstd 20
+  - Build_net452
+  - Build_net46
+  - Build_net47
+  - Build_netstd20
 - deploy it to the corresponding `netxx` folder below.  
 C:\root\programs\CS\NuGet\in
-  - net 452
-  - net 46
-  - net 47
-  - netstandard 2.0
+  - net452
+  - net46
+  - net47
+  - netstandard2.0
 
 ### Running packaging
 - When deployment is completed, execute the following `*.bat` file and package it.  
