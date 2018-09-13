@@ -24,7 +24,7 @@ C:\root\programs\CS\Frameworks\Infrastructure
 - Public
 
 ## ビルドの実行
-以下の3_Build_NuGet_netxx.batファイルを使用してビルドする。
+以下の`3_Build_NuGet_netxx.bat`ファイルを使用してビルドする。
 
 C:\root\programs\CS
 - 3_Build_NuGet_net45.bat
@@ -35,14 +35,14 @@ C:\root\programs\CS
 ## パッケージ化
 
 ### 配置
-- ビルド出力のBuild_netxxフォルダを、  
+- ビルド出力の`Build_netxx`フォルダを、  
 C:\root\programs\CS\Frameworks\Infrastructure
   - Build_net452
   - Build_net46
   - Build_net47
   - Build_netstd20
 
-- 以下の対応するnetxxフォルダに配置する。  
+- 以下の対応する`netxx`フォルダに配置する。  
 C:\root\programs\CS\NuGet\in
   - net452
   - net46
