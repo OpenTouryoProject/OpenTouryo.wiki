@@ -66,13 +66,13 @@ The following steps are carried out when pushing to the server.
 (It is not necessary when deploying it on a local package source such as file sharing.)
 
 ### Push Primary Package to NuGet Server
-- Set the NuGet API key in the following `*.bat file`,  
+- Set the NuGet API key in the following `*.bat` file,  
 C:\root\programs\CS\NuGet\out\pp\_NuGetPush.bat
 
-- Run the `*.bat file` and push it to the NuGet server.
+- Run the `*.bat` file and push it to the NuGet server.
 
 ### Push SymbolPackage to Symbol server
-- Set the API key of NuGet In the following `*.bat file`,  
+- Set the API key of NuGet In the following `*.bat` file,  
 C:\root\programs\CS\NuGet\out\sp\_NuGetPush.bat
 
-- Run the `*.bat file` and push it to the Symbol server.
+- Run the `*.bat` file and push it to the Symbol server.
