@@ -50,11 +50,11 @@ C:\root\programs\CS\NuGet\in
   - netstandard2.0
 
 ### パッケージ化の実行
-- 配置が完了したら、以下の`*.batファイル`を実行してパッケージ化を行う。
+- 配置が完了したら、以下の`*.bat`ファイルを実行してパッケージ化を行う。
 C:\root\programs\CS\NuGet\_NuGetPack.bat
-  - この際、各 *.nuspecファイルのversion情報などメンテナンスを行っておく。
+  - この際、各 `*.nuspec`ファイルのversion情報などメンテナンスを行っておく。
   - また、上記のversion情報にAssemblyInfoファイルのversion情報も一致させておく。  
-（.NET Standardの場合は、*.csprojファイルにversion情報を設定する）
+（.NET Standardの場合は、`*.csproj`ファイルにversion情報を設定する）
 - NuGetパッケージは、以下のフォルダに出力される。  
 C:\root\programs\CS\NuGet\out
   - pp  
@@ -67,16 +67,16 @@ symbolのnupkgが出力されるフォルダ
 （ファイル共有などのローカル・パッケージ・ソースに配置する場合は不要）
 
 ### NuGetサーバーにPrimary Packageをプッシュ
-- 以下のbatファイルにNuGetのAPIキーを設定して、  
+- 以下の`*.bat`ファイルにNuGetのAPIキーを設定して、  
 C:\root\programs\CS\NuGet\out\pp\_NuGetPush.bat
 
-- batファイルを実行しNuGetサーバーにPrimary Packageをプッシュする。
+- `*.bat`ファイルを実行しNuGetサーバーにPrimary Packageをプッシュする。
 
 ### SymbolサーバーにSymbol Packageをプッシュ
-- 以下のbatファイルにNuGetのAPIキーを設定して、  
+- 以下の`*.bat`ファイルにNuGetのAPIキーを設定して、  
 C:\root\programs\CS\NuGet\out\sp\_NuGetPush.bat
 
-- batファイルを実行しSymbolサーバーにSymbol Packageをプッシュする。
+- `*.bat`ファイルを実行しSymbolサーバーにSymbol Packageをプッシュする。
 
 ## 参考
 - NuGetパッケージの作成手順 - Open 棟梁 Wiki  
