@@ -158,6 +158,12 @@ The following section describes development flow using Open Touryo framework.
 1. Create the following properties in `OrderReturnValue` class to transfer the resultant data from data access class to form.
 
     ```cs
+    /// <summary>Message ID</summary>
+    public string Message;
+
+    /// <summary>Order ID</summary>
+    public int OrderID;
+
     /// <summary>Order information (Summary)</summary>
     public System.Data.DataTable Orders;
 
@@ -283,7 +289,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     using Touryo.Infrastructure.Public.Db;
 
     // Parameter and return value class
-    using ProjectX_sample.AppCode.sample.Common;
+    using MVC_Sample.Logic.Common;
     ```
 
 1. Inherit *Data Access Parent Class* of Open Touryo framework to `ConsolidatedLayerD` class as shown below.
@@ -413,7 +419,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     ```
 
 ## 4.4 Create Model (Business logic class)
-1. Select `AppCode\sample\Business` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
+1. Select `MVC_Sample\Logic\Business` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
     <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
@@ -452,10 +458,10 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     using Touryo.Infrastructure.Public.Util;
 
     // Parameter and Return value class
-    using ProjectX_sample.AppCode.sample.Common;
+    using MVC_Sample.Logic.Common;
 
     // Data access class
-    using ProjectX_sample.AppCode.sample.Dao;
+    using MVC_Sample.Logic.Dao;
     ```
 
 1. Inherit *Business Parent Class* of Open Touryo framework to `OrdersLogic` class as shown below.
