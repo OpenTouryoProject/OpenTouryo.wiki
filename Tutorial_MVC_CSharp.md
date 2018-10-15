@@ -238,7 +238,7 @@ Perform the following steps to generate data access class and SQL files that imp
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
-1. To add generated data access class to sample program, select `Dao` folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
+1. To add generated data access class to sample program, select `MVC_Sample\Logic\Dao` folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
     <img src="./images/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
 
