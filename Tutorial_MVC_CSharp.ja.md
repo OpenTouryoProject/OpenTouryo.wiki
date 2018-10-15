@@ -156,11 +156,17 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 1. 画面に返す値として、`OrderReturnValue` クラスに以下のフィールドを追加します。
 
     ```cs
-    /// <summary>注文情報（サマリ）</summary>
-    public System.Data.DataTable Orders;
+        /// <summary>Message ID</summary>
+        public string Message;
 
-    /// <summary>注文情報（明細）</summary>
-    public System.Data.DataTable OrderDetails;
+        /// <summary>注文 ID</summary>
+        public int OrderID;
+
+        /// <summary>注文情報（サマリ）</summary>
+        public System.Data.DataTable Orders;
+
+        /// <summary>注文情報（明細）</summary>
+        public System.Data.DataTable OrderDetails;
     ```
 
 ## 4.3 Model (データアクセスクラス) の作成
@@ -226,7 +232,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
-1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`AppCode\sample\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
+1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`MVC_Sample\Logic\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
 
     <img src="./images/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
 
@@ -277,7 +283,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Db;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using MVC_Sample.Logic.Common;
     ```
 
 1. `ConsolidatedLayerD` クラスの宣言部分を以下のように修正し、Open 棟梁の「DAO 集約親クラス」を継承させます。
@@ -407,7 +413,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     ```
 
 ## 4.4 Model (業務ロジッククラス) の作成
-1. Visual Studio のソリューション エクスプローラーで、`AppCode\sample\Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
+1. Visual Studio のソリューション エクスプローラーで、`MVC_Sample\Logic\Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
     <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
@@ -445,10 +451,10 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Util;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using MVC_Sample.Logic.Common;
 
     // DAO クラス
-    using ProjectX_sample.AppCode.sample.Dao;
+    using MVC_Sample.Logic.Dao;
     ```
 
 1. `OrdersLogic` クラス宣言部分を以下のように修正し、Open 棟梁の「業務親クラス 2」を継承させます。
