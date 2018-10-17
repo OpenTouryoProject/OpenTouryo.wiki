@@ -178,7 +178,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 1. 自動生成された SQL ファイル (.sql and .xml) を `C:\root\files\resource\Sql` にコピーします。
 
 1. 次に、Dao クラスとテーブルメンテナンス画面を配置します。
-    1. Visual Studio で、`C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` を開きます。
+    1. Visual Studio で、`C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` を開きます。
 
     1. ソリューション エクスプローラーで、自動生成された `ProductsTableAdapter.cs` を `App_Code\sample\3TierTableAdapter` にコピーします。
 
@@ -650,14 +650,14 @@ my_table テーブルのタイムスタンプ列は、timestamp 型です。time
 
 ## 5.2 my_table テーブルのメンテナンス画面のカスタマイズ
 ### 5.2.1 メニューのカスタマイズ
-1. Visual Studio で `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` を開きます。
+1. Visual Studio で `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` を開きます。
 
 1. ソリューション エクスプローラーから `Aspx\start\menu.aspx` を開き、以下のコードを追加します。
 
     ```html
     ● my_tableサンプル（３層データバインド・テスト）<br />
-         ・ <a href="/ProjectX_sample/Aspx/sample/3Tier/my_tableConditionalSearch.aspx">一覧→更新</a><br />
-         ・ <a href="/ProjectX_sample/Aspx/sample/3Tier/my_tableSearchAndUpdate.aspx">一覧＆更新</a><br /><br />
+         ・ <a href="/WebForms_Sample/Aspx/sample/3Tier/my_tableConditionalSearch.aspx">一覧→更新</a><br />
+         ・ <a href="/WebForms_Sample/Aspx/sample/3Tier/my_tableSearchAndUpdate.aspx">一覧＆更新</a><br /><br />
     ```
 
 ### 5.2.2 主キー列およびタイムスタンプ列の挙動のカスタマイズ
