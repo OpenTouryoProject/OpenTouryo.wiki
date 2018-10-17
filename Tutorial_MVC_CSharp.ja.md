@@ -684,7 +684,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                 this.RouteData.Values["controller"].ToString(),
                 this.RouteData.Values["action"].ToString(),
                 "GetOrders",
-                string.Empty,
+                "SQL",
                 new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
 
         // Model(業務ロジッククラス) のメソッドを実行
@@ -798,7 +798,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                     this.RouteData.Values["controller"].ToString(),
                     this.RouteData.Values["action"].ToString(),
                     "GetOrderById",
-                    string.Empty,
+                    "SQL",
                     new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
             param.OrderId = OrderId;
 
@@ -1167,7 +1167,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                 this.RouteData.Values["controller"].ToString(),
                 this.RouteData.Values["action"].ToString(),
                 "UpdateOrder",
-                string.Empty,
+                "SQL",
                 new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
         param.Orders = orderTable;
         param.OrderDetails = orderDetailTable;
