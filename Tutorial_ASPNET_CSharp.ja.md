@@ -92,7 +92,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。
 Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 ## 4.1 Visual Studio の起動
-1. `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` を開きます。
+1. `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` を開きます。
 
 1. Visual Studio が起動し、Open 棟梁テンプレート・ベース（Visual Studio 2015 用）に付属のサンプルプログラムが開かれていることを確認してください。
 
@@ -109,7 +109,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 1. マスターページに、Open 棟梁が使用する JavaScript、hidden タグを定義するために、`Aspx\Common\TestBlankScreen.master` を参考に、以下のようにマスターページを実装します。
 
     ```html
-    <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="TouryoMaster.master.cs" Inherits="ProjectX_sample.Aspx.Common.TouryoMaster" %>
+    <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="TouryoMaster.master.cs" Inherits="WebForms_Sample.Aspx.Common.TouryoMaster" %>
 
     <!-- All Rights Reserved, Copyright (C) 2007,2012 Hitachi Solutions,Ltd. -->
     <!DOCTYPE html>
@@ -280,9 +280,9 @@ Open 棟梁で画面遷移を制御する場合、画面遷移を `SCDefinition.
 1. `menu.aspx` の定義を以下のように修正します。
 
     ```xml
-    <Screen value="/ProjectX_sample/Aspx/start/menu.aspx" directLink="allow">
+    <Screen value="/WebForms_Sample/Aspx/start/menu.aspx" directLink="allow">
         <!-- 注文情報一覧画面への遷移を定義 -->
-        <Transition value="/ProjectX_sample/Aspx/sample/OrdersList.aspx" label="List"/>
+        <Transition value="/WebForms_Sample/Aspx/sample/OrdersList.aspx" label="List"/>
     </Screen>
     ```
 
@@ -290,13 +290,13 @@ Open 棟梁で画面遷移を制御する場合、画面遷移を `SCDefinition.
 
     ```xml
     <!-- 注文情報一覧画面を定義 -->
-    <Screen value="/ProjectX_sample/Aspx/sample/OrdersList.aspx" directLink="deny">
+    <Screen value="/WebForms_Sample/Aspx/sample/OrdersList.aspx" directLink="deny">
         <!-- 注文情報詳細画面への遷移を定義 -->
-        <Transition value="/ProjectX_sample/Aspx/sample/OrderDetails.aspx" label="Detail"/>
+        <Transition value="/WebForms_Sample/Aspx/sample/OrderDetails.aspx" label="Detail"/>
     </Screen>
 
     <!-- 注文情報詳細画面を定義 -->
-    <Screen value="/ProjectX_sample/Aspx/sample/OrderDetail.aspx" directLink="deny">
+    <Screen value="/WebForms_Sample/Aspx/sample/OrderDetail.aspx" directLink="deny">
     </Screen>
     ```
 
@@ -484,7 +484,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Db;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
     ```
 
 1. `ConsolidatedLayerD` クラスの宣言部分を以下のように修正し、Open 棟梁の「DAO 集約親クラス」を継承させます。
@@ -652,10 +652,10 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Util;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
 
     // DAO クラス
-    using ProjectX_sample.AppCode.sample.Dao;
+    using WebForms_Sample.AppCode.sample.Dao;
     ```
 
 1. `OrdersLogic` クラス宣言部分を以下のように修正し、Open 棟梁の「業務親クラス 2」を継承させます。
@@ -740,7 +740,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     protected string UOC_lbnShowDialog_Click(FxEventArgs eventArgs)
     {
         // ダイアログを表示する
-        this.ShowNormalScreen("/ProjectX_sample/Aspx/sample/test.pdf");
+        this.ShowNormalScreen("/WebForms_Sample/Aspx/sample/test.pdf");
 
         // 空文字を返す
         return string.Empty;
@@ -781,10 +781,10 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Util;
 
     // B 層クラス
-    using ProjectX_sample.AppCode.sample.Business;
+    using WebForms_Sample.AppCode.sample.Business;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
     ```
 
 1. クラス宣言部分を以下のように修正し、Open 棟梁の「画面親クラス 2」を継承させます。
@@ -1114,7 +1114,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
     <img src="./images/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
 
-1. ブラウザのアドレスバーに `http://localhost:9999/ProjectX_sample/Aspx/sample/OrdersList.aspx` と入力し、実行します。
+1. ブラウザのアドレスバーに `http://localhost:9999/WebForms_Sample/Aspx/sample/OrdersList.aspx` と入力し、実行します。
 
     <img src="./images/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
 
