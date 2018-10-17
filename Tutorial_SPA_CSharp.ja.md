@@ -285,7 +285,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     using Touryo.Infrastructure.Public.Db;
 
     // 引数・戻り値クラス
-    using ProjectX_sample.AppCode.sample.Common;
+    using SPA_Sample.Codes.Common;
     ```
 
 1. `ConsolidatedLayerD` クラスの宣言部分を以下のように修正し、Open 棟梁の「DAO 集約親クラス」を継承させます。
