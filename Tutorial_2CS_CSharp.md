@@ -634,7 +634,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     protected override void UOC_FormInit()
     {
       // Create an object of Parameter value class
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrders", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrders", "SQL" MyBaseControllerWin.UserInfo);
 
       // Define the variable of Return value class
       OrderReturnValue returnValue;
@@ -720,7 +720,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     protected override void UOC_FormInit()
     {
       // Create an object of Parameter value class
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrderById", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrderById", "SQL", MyBaseControllerWin.UserInfo);
       param.OrderId = ((OrdersForm)this.Owner).SelectedOrderId;
 
       // Define the variable of Return value class
@@ -774,7 +774,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
       DataTable orderDetailTable = (DataTable)this.dataGridView2.DataSource;
 
       // Create an object of Parameter value class
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "UpdateOrder", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "UpdateOrder", "SQL", MyBaseControllerWin.UserInfo);
 
       // Set the properties of Paramter value class to DataGridView data
       param.Orders = orderTable;
