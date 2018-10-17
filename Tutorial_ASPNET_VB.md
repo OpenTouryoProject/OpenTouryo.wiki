@@ -821,7 +821,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     Protected Overrides Sub UOC_FormInit()
         ' Create parameter class
         ' (Send "GetOrders" as parameter to call UOC_GetOrders in business logic class)
-        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrders", String.Empty, Me.UserInfo)
+        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrders", "SQL", Me.UserInfo)
 
         ' Create return value class
         Dim returnValue As OrderReturnValue
@@ -873,7 +873,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
         ' Create parameter class
         ' (Send "GetOrderById" as parameter to call UOC_GetOrderById in business logic class)
-        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrderById", String.Empty, Me.UserInfo)
+        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrderById", "SQL", Me.UserInfo)
 
         ' Send order id for search criteria
         param.OrderId = OrderId
@@ -1003,7 +1003,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
         Dim orderDetailTable As System.Data.DataTable = DirectCast(Session("OrderDetails"), System.Data.DataTable)
 
         ' Create parameter value class
-        rParameterValue(Me.Title, "", "UpdateOrder", String.Empty, Me.UserInfo)
+        rParameterValue(Me.Title, "", "UpdateOrder", "SQL", Me.UserInfo)
 
         ' Send the value of gridview to business logic class
         param.Orders = orderTable
