@@ -668,7 +668,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     ```vb
     Protected Overrides Sub UOC_FormInit()
         ' Create an object of parameter value class
-        Dim param As New OrderParameterValue(Me.Name, "", "GetOrders", "", MyBaseControllerWin.UserInfo)
+        Dim param As New OrderParameterValue(Me.Name, "", "GetOrders", "SQL", MyBaseControllerWin.UserInfo)
 
         ' Define the variable of return value class
         Dim returnValue As OrderReturnValue
@@ -740,7 +740,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     ```vb
     Protected Overrides Sub UOC_FormInit()
         ' Create an object of parameter value class
-        Dim param As New OrderParameterValue(Me.Name, "", "GetOrderById", "", MyBaseControllerWin.UserInfo)
+        Dim param As New OrderParameterValue(Me.Name, "", "GetOrderById", "SQL", MyBaseControllerWin.UserInfo)
         param.OrderId = DirectCast(Me.Owner, OrdersForm).SelectedOrderId
 
         ' Define the variable of return value class
@@ -787,7 +787,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
         Dim orderDetailTable As System.Data.DataTable = DirectCast(Me.dataGridView2.DataSource, System.Data.DataTable)
 
         ' Create an object of parameter value class
-        Dim param As New OrderParameterValue(Me.Name, "", "UpdateOrder", "", MyBaseControllerWin.UserInfo)
+        Dim param As New OrderParameterValue(Me.Name, "", "UpdateOrder", "SQL", MyBaseControllerWin.UserInfo)
 
         ' Set the properties of paramter value class to DataGridView data
         param.Orders = orderTable
