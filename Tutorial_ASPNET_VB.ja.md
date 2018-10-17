@@ -798,7 +798,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     Protected Overrides Sub UOC_FormInit()
         ' 引数クラスを生成
         ' (F層クラスでUOC_GetOrdersメソッドを呼び出すように、パラメータとして"GetOrders"を渡す)
-        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrders", String.Empty, Me.UserInfo)
+        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrders", "SQL", Me.UserInfo)
 
         ' 戻り値クラスを生成
         Dim returnValue As OrderReturnValue
@@ -850,7 +850,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
         ' 引数クラスを生成
         ' (F層クラスでUOC_GetOrderByIdメソッドを呼び出すように、パラメータとして"GetOrderById"を渡す)
-        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrderById", String.Empty, Me.UserInfo)
+        Dim param As New OrderParameterValue(Me.ContentPageFileNoEx, "", "GetOrderById", "SQL", Me.UserInfo)
 
         ' 検索条件としてOrderIdを渡す
         param.OrderId = OrderId
@@ -979,7 +979,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
         Dim orderTable As System.Data.DataTable = DirectCast(Session("Orders"), System.Data.DataTable)
         Dim orderDetailTable As System.Data.DataTable = DirectCast(Session("OrderDetails"), System.Data.DataTable)
         ' 引数クラスを生成
-        Dim param As New OrderParameterValue(Me.Title, "", "UpdateOrder", String.Empty, Me.UserInfo)
+        Dim param As New OrderParameterValue(Me.Title, "", "UpdateOrder", "SQL", Me.UserInfo)
 
         ' 業務ロジックに引数としてグリッドの値を渡す
         param.Orders = orderTable
