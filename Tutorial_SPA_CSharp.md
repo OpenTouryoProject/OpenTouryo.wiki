@@ -747,7 +747,7 @@ Next, create Web API controller class to receive the request from ViewModel and 
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrdersList", string.Empty, "GetOrders",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL", new MyUserInfo("user01", "192.168.1.1"));
 
                     // Create objects of Return Value class and Business logic class
                     OrderReturnValue orderReturnValue;
@@ -797,7 +797,7 @@ Next, create Web API controller class to receive the request from ViewModel and 
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrderInformation", string.Empty, "GetOrderById",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL" new MyUserInfo("user01", "192.168.1.1"));
 
                     // Send Order ID as search condition
                     orderParameterValue.OrderId = param.OrderId;
@@ -862,7 +862,7 @@ Next, create Web API controller class to receive the request from ViewModel and 
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrderInformation", string.Empty, "UpdateOrder",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL", new MyUserInfo("user01", "192.168.1.1"));
 
                     // Set the parameters of order summary information
                     orderParameterValue.OrderId = param.OrderId;
