@@ -697,7 +697,7 @@ In this tutorial, create new layout and define view in compliance with this layo
                 this.RouteData.Values["controller"].ToString(),
                 this.RouteData.Values["action"].ToString(),
                 "GetOrders",
-                string.Empty,
+                "SQL",
                 new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
 
         // Call the method in Model (business logic class)
@@ -811,7 +811,7 @@ Figure 4-1 Completed drawing of order details view
                 this.RouteData.Values["controller"].ToString(),
                 this.RouteData.Values["action"].ToString(),
                 "GetOrderById",
-                string.Empty,
+                "SQL",
                 new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
         param.OrderId = OrderId;
 
@@ -1179,7 +1179,7 @@ Figure 4-1 Completed drawing of order details view
                 this.RouteData.Values["controller"].ToString(),
                 this.RouteData.Values["action"].ToString(),
                 "UpdateOrder",
-                string.Empty,
+                "SQL",
                 new MyUserInfo("user01", this.Request.ServerVariables["REMOTE_ADDR"]));
         param.Orders = orderTable;
         param.OrderDetails = orderDetailTable;
