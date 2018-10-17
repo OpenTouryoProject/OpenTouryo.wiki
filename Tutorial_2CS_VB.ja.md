@@ -611,7 +611,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     ```vb
     Protected Overrides Sub UOC_FormInit()
       ' 引数クラスを生成
-      Dim param As New OrderParameterValue(Me.Name, "", "GetOrders", "", MyBaseControllerWin.UserInfo)
+      Dim param As New OrderParameterValue(Me.Name, "", "GetOrders", "SQL", MyBaseControllerWin.UserInfo)
 
       ' 戻り値クラスを生成
       Dim returnValue As OrderReturnValue
@@ -686,7 +686,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     ```vb
     Protected Overrides Sub UOC_FormInit()
       ' 引数クラスを生成
-      Dim param As New OrderParameterValue(Me.Name, "", "GetOrderById", "", MyBaseControllerWin.UserInfo)
+      Dim param As New OrderParameterValue(Me.Name, "", "GetOrderById", "SQL", MyBaseControllerWin.UserInfo)
       param.OrderId = DirectCast(Me.Owner, OrdersForm).SelectedOrderId
 
       ' 戻り値クラスを生成
@@ -736,7 +736,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
       Dim orderDetailTable As DataTable = Me.dataGridView2.DataSource
 
       ' 引数クラスを生成
-      Dim param As New OrderParameterValue(Me.Name, "", "UpdateOrder", "", MyBaseControllerWin.UserInfo)
+      Dim param As New OrderParameterValue(Me.Name, "", "UpdateOrder", "SQL", MyBaseControllerWin.UserInfo)
 
       ' 業務ロジックに引数としてグリッドの値を渡す
       param.Orders = orderTable
