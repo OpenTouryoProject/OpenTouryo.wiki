@@ -830,7 +830,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     {
         // Create parameter class
         // (Send "GetOrders" as parameter to call UOC_GetOrders in business logic class)
-        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrders", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrders", "SQL", this.UserInfo);
 
         // Create return value class
         OrderReturnValue returnValue;
@@ -885,7 +885,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
         // Create parameter class
         // (Send "GetOrderById" as parameter to call UOC_GetOrderById in business logic class)
-        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrderById", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrderById", "SQL", this.UserInfo);
 
         // Send order id for search criteria
         param.OrderId = OrderId;
@@ -1026,7 +1026,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
         System.Data.DataTable orderDetailTable = (System.Data.DataTable)Session["OrderDetails"];
 
         // Create parameter value class
-        OrderParameterValue param = new OrderParameterValue(this.Title, "", "UpdateOrder", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.Title, "", "UpdateOrder", "SQL", this.UserInfo);
 
         // Send the value of gridview to business logic class
         param.Orders = orderTable;
