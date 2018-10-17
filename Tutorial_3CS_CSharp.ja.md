@@ -656,7 +656,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     protected override void UOC_FormInit()
     {
       // 引数クラスを生成
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrders", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrders", "SQL", MyBaseControllerWin.UserInfo);
 
       // 戻り値クラスを生成
       OrderReturnValue returnValue;
@@ -739,7 +739,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     protected override void UOC_FormInit()
     {
       // 引数クラスを生成
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrderById", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "GetOrderById", "SQL" MyBaseControllerWin.UserInfo);
       param.OrderId = ((OrdersForm)this.Owner).SelectedOrderId;
 
       // 戻り値クラスを生成
@@ -790,7 +790,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
       DataTable orderDetailTable = (DataTable)this.dataGridView2.DataSource;
 
       // 引数クラスを生成
-      OrderParameterValue param = new OrderParameterValue(this.Name, "", "UpdateOrder", "", MyBaseControllerWin.UserInfo);
+      OrderParameterValue param = new OrderParameterValue(this.Name, "", "UpdateOrder", "SQL", MyBaseControllerWin.UserInfo);
 
       // 業務ロジックに引数としてグリッドの値を渡す
       param.Orders = orderTable;
