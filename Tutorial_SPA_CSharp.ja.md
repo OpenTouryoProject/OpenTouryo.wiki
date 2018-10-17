@@ -729,7 +729,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrdersList", string.Empty, "GetOrders",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL", new MyUserInfo("user01", "192.168.1.1"));
 
                     // Create objects of Return Value class and Business logic class
                     OrderReturnValue orderReturnValue;
@@ -783,7 +783,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrderInformation", string.Empty, "GetOrderById",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL", new MyUserInfo("user01", "192.168.1.1"));
 
                     // Send Order ID as search condition
                     orderParameterValue.OrderId = param.OrderId;
@@ -848,7 +848,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
                     // Create an object of Parameter Value class
                     OrderParameterValue orderParameterValue
                             = new OrderParameterValue("OrderInformation", string.Empty, "UpdateOrder",
-                                    string.Empty, new MyUserInfo("user01", "192.168.1.1"));
+                                    "SQL", new MyUserInfo("user01", "192.168.1.1"));
 
                     // Set the parameters of order summary information
                     orderParameterValue.OrderId = param.OrderId;
