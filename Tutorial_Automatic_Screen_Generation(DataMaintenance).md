@@ -461,7 +461,7 @@ This section describes how to use the features of generation data maintenance sc
     <img src="./images/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
 
 ### 5.1.4 Deploy data maintenance screen
-1. Open `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln`.
+1. Open `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln`.
 
 1. Copy all data maintenance screens that are generated in section 4.2.2.
 
@@ -907,7 +907,7 @@ Depending on the business requirements, relation check may be required. For exam
     using Touryo.Infrastructure.Public.Util;
 
     // B 層クラス
-    using ProjectX_sample.AppCode.sample.Business;
+    using WebForms_Sample.AppCode.sample.Business;
     ```
 
 1. By default, Open Touryo performs maintenance by using `_3TierEngine` class, that is provided by Open Touryo. Inherit `_3TierEngine` class to `My3TierEngine` class.
