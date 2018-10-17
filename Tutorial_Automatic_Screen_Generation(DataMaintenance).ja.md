@@ -452,7 +452,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
     <img src="./images/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
 
 ### 5.1.4 データメンテナンス画面の配置
-1. `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` を開きます。
+1. `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` を開きます。
 
 1. 4.2.2 項で生成したデータメンテナンス画面をすべてコピーします。
 
@@ -672,7 +672,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 ### 6.1.3 データメンテナンス画面の生成および配置
 1. 4.2.2 項および 4.2.3 項を参考に、DPQuery_Tool を使用して、`DaoTABL1_TABL2_TABL3_JOIN_S2_Select.xml` の結果セットをもとにしたデータメンテナンス画面を生成します。生成した画面は、`Aspx\sample\3Tier` フォルダーに配置します。
 
-1. ソリューション エクスプローラーで、`ProjectX_sample` を右クリックし、「Web アプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
+1. ソリューション エクスプローラーで、`WebForms_Sample` を右クリックし、「Web アプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
 
     <img src="./images/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
 
@@ -798,7 +798,7 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 1. 4.2.3 項を参考に、生成した画面を `Aspx\sample\3Tier` フォルダーに配置します。
 
-1. ソリューション エクスプローラーで、`ProjectX_sample` を右クリックし、「Webアプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
+1. ソリューション エクスプローラーで、`WebForms_Sample` を右クリックし、「Webアプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
 
     <img src="./images/JOINTABLE/ScreenCapture_6_2_3_2.png" width="25%" >
 
@@ -896,7 +896,7 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
     using Touryo.Infrastructure.Public.Util;
 
     // B 層クラス
-    using ProjectX_sample.AppCode.sample.Business;
+    using WebForms_Sample.AppCode.sample.Business;
     ```
 
 1. Open 棟梁は、既定では Open 棟梁が提供している `_3TierEngine` クラスを使用して、データメンテナンスを行います。ここで、先ほど作成した `My3TierEngine` クラスに、`_3TierEngine` クラスを継承させます。
