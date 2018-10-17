@@ -358,7 +358,7 @@ Open Touryo framework and sample programs provide features for each architecture
 ### 4.3.2 Change folder construction
 As mentioned in section 1, in the development using Open Touryo, developers progress the development by adding individual features to the sample program in template. So, it is necessary to correspond the project name, folder construction, and more of the sample program to actual development rules. When performing this step, we recommend using text replacement tools to prevent the correction leakage.
 
-1. Decide the project name and folder construction. By default, ASP.NET sample program is implemented in `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` and project name is *ProjectX_sample*. Here, change project name and folder construction as follows.
+1. Decide the project name and folder construction. By default, ASP.NET sample program is implemented in `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` and project name is *WebForms_Sample*. Here, change project name and folder construction as follows.
 
     - *Samples* folder -> *App* folder
     - Remove *_sample* from folder name and project name
