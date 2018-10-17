@@ -182,7 +182,7 @@ First, this chapter describes the basic usage of *screen generator*.
 1. Copy the generated sql files (.sql and .xml) to `C:\root\files\resource\Sql`.
 
 1. Copy the generated data access classes and table maintenance screen.
-    1. Open `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` with Visual Studio.
+    1. Open `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` with Visual Studio.
 
     1. Copy the generated `ProductsTableAdapter.cs` to `App_Code\sample\3TierTableAdapter` in the *Solution Explorer*.
 
@@ -654,14 +654,14 @@ By referring section 4.1.3, deploy data access classes, sql files, and table mai
 
 ## 5.2 Customize table maintenance screen for my_table table
 ### 5.2.1 Customize menu
-1. Open `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln` with Visual Studio.
+1. Open `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` with Visual Studio.
 
 1. In the *Solution Explorer*, open `Aspx\start\menu.aspx` and add the following code.
 
     ```html
     ● my_tableサンプル（３層データバインド・テスト）<br />
-         ・ <a href="/ProjectX_sample/Aspx/sample/3Tier/my_tableConditionalSearch.aspx">一覧→更新</a><br />
-         ・ <a href="/ProjectX_sample/Aspx/sample/3Tier/my_tableSearchAndUpdate.aspx">一覧＆更新</a><br /><br />
+         ・ <a href="/WebForms_Sample/Aspx/sample/3Tier/my_tableConditionalSearch.aspx">一覧→更新</a><br />
+         ・ <a href="/WebForms_Sample/Aspx/sample/3Tier/my_tableSearchAndUpdate.aspx">一覧＆更新</a><br /><br />
     ```
 
 ### 5.2.2 Customize the behavior for the primary key and timestamp column
