@@ -96,7 +96,7 @@ Figure 3-2 Screen transition diagram of tutorial
 The following section describes development flow using Open Touryo framework.
 
 ## 4.1 Launch Visual Studio
-1. Open `C:\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\ProjectX_sample.sln`.
+1. Open `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln`.
 
 1. Confirm that Visual Studio is launched and the sample program that bundled with Open Touryo template base is opened.
 
@@ -113,7 +113,7 @@ The following section describes development flow using Open Touryo framework.
 1. To add JavaScript and hidden tags used by Open Touryo in the master page, implement master page as follows referring to existing master page. (e.g. `Aspx\Common\TestBlankScreen.master`)
 
     ```html
-    <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="TouryoMaster.master.cs" Inherits="ProjectX_sample.Aspx.Common.TouryoMaster" %>
+    <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="TouryoMaster.master.cs" Inherits="WebForms_Sample.Aspx.Common.TouryoMaster" %>
 
     <!-- All Rights Reserved, Copyright (C) 2007,2012 Hitachi Solutions,Ltd. -->
     <!DOCTYPE html>
@@ -287,9 +287,9 @@ Define screen transition in `SCDefinition.xml` file when controlling screen tran
 1. Modify the definition of `menu.aspx` as follows:
 
     ```xml
-    <Screen value="/ProjectX_sample/Aspx/start/menu.aspx" directLink="allow">
+    <Screen value="/WebForms_Sample/Aspx/start/menu.aspx" directLink="allow">
         <!-- Define transition to orders list form -->
-        <Transition value="/ProjectX_sample/Aspx/sample/OrdersList.aspx" label="List"/>
+        <Transition value="/WebForms_Sample/Aspx/sample/OrdersList.aspx" label="List"/>
     </Screen>
     ```
 
@@ -297,13 +297,13 @@ Define screen transition in `SCDefinition.xml` file when controlling screen tran
 
     ```xml
     <!-- Orders list form -->
-    <Screen value="/ProjectX_sample/Aspx/sample/OrdersList.aspx" directLink="deny">
+    <Screen value="/WebForms_Sample/Aspx/sample/OrdersList.aspx" directLink="deny">
         <!-- Define transition to order details form -->
-        <Transition value="/ProjectX_sample/Aspx/sample/OrderDetails.aspx" label="Detail"/>
+        <Transition value="/WebForms_Sample/Aspx/sample/OrderDetails.aspx" label="Detail"/>
     </Screen>
 
     <!-- Order details form -->
-    <Screen value="/ProjectX_sample/Aspx/sample/OrderDetail.aspx" directLink="deny">
+    <Screen value="/WebForms_Sample/Aspx/sample/OrderDetail.aspx" directLink="deny">
     </Screen>
     ```
 
@@ -493,7 +493,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     using Touryo.Infrastructure.Public.Db;
 
     // Parameter and return value class
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
     ```
 
 1. Inherit *Data Access Parent Class* of Open Touryo framework to `ConsolidatedLayerD` class as shown below.
@@ -662,10 +662,10 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     using Touryo.Infrastructure.Public.Util;
 
     // Parameter and Return value class
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
 
     // Data access class
-    using ProjectX_sample.AppCode.sample.Dao;
+    using WebForms_Sample.AppCode.sample.Dao;
     ```
 
 1. Inherit *Business Parent Class* of Open Touryo framework to OrdersLogic class as shown below.
@@ -759,7 +759,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     protected string UOC_lbnShowDialog_Click(FxEventArgs eventArgs)
     {
         // Show modal dialog
-        this.ShowNormalScreen("/ProjectX_sample/Aspx/sample/test.pdf");
+        this.ShowNormalScreen("/WebForms_Sample/Aspx/sample/test.pdf");
 
         // Return empty string
         return string.Empty;
@@ -805,10 +805,10 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
     using Touryo.Infrastructure.Public.Util;
 
     // Parameter and return value class
-    using ProjectX_sample.AppCode.sample.Common;
+    using WebForms_Sample.AppCode.sample.Common;
 
     // Business logic class
-    using ProjectX_sample.AppCode.sample.Business;
+    using WebForms_Sample.AppCode.sample.Business;
     ```
 
 1. Inherit *Screen Parent Class* of Open Touryo to `OrdersList` class as shown below.
@@ -1137,7 +1137,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
     <img src="./images/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
 
-1. Move to `http://localhost:9999/ProjectX_sample/Aspx/sample/OrdersList.aspx` with browser.
+1. Move to `http://localhost:9999/WebForms_Sample/Aspx/sample/OrdersList.aspx` with browser.
 
     <img src="./images/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
 
