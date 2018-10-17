@@ -806,7 +806,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     {
         // 引数クラスを生成
         // (F層クラスでUOC_GetOrdersメソッドを呼び出すように、パラメータとして"GetOrders"を渡す)
-        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrders", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrders", "SQL", this.UserInfo);
 
         // 戻り値クラスを生成
         OrderReturnValue returnValue;
@@ -861,7 +861,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
         // 引数クラスを生成
         // (F層クラスでUOC_GetOrderByIdメソッドを呼び出すように、パラメータとして"GetOrderById"を渡す)
-        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrderById", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.ContentPageFileNoEx, "", "GetOrderById", "SQL", this.UserInfo);
 
         // 検索条件としてOrderIdを渡す
         param.OrderId = OrderId;
@@ -1001,7 +1001,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
         System.Data.DataTable orderDetailTable = (System.Data.DataTable)Session["OrderDetails"];
 
         // 引数クラスを生成
-        OrderParameterValue param = new OrderParameterValue(this.Title, "", "UpdateOrder", string.Empty, this.UserInfo);
+        OrderParameterValue param = new OrderParameterValue(this.Title, "", "UpdateOrder", "SQL", this.UserInfo);
 
         // 業務ロジックに引数としてグリッドの値を渡す
         param.Orders = orderTable;
