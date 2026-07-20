@@ -70,7 +70,7 @@ Microsoft Visual Studio 2010-2015、Microsoft Visual C#、Microsoft Visual Basic
 # <a name="structure"></a>2. フレームワークの全体構造
 本章では、フレームワークの全体構造について説明します。フレームワークの全体構造は、以下のようになっています。
 
-<img src="./images/userguide/UserGuide_Common/fig2.ja.gif" width="85%">
+<img src="./images/userguide/Common/fig2.ja.gif" width="85%">
 
 図 2　フレームワークの全体構造
 
@@ -86,7 +86,7 @@ Microsoft Visual Studio 2010-2015、Microsoft Visual C#、Microsoft Visual Basic
 ## <a name="bd-layer"></a>2.1 Ｂ、Ｄ層フレームワーク
 本節では、B 層、D 層フレームワークの構造について説明します。B、D 層の処理フローは次のようになっています。
 
-<img src="./images/userguide/UserGuide_Common/fig2-1.ja.gif" width="85%">
+<img src="./images/userguide/Common/fig2-1.ja.gif" width="85%">
 
 図 2.1　Ｂ、Ｄ層フレームワークの処理フロー
 
@@ -123,7 +123,7 @@ Microsoft Visual Studio 2010-2015、Microsoft Visual C#、Microsoft Visual Basic
 ### <a name="p-flow"></a>2.2.1 Ｐ層の処理フロー
 P 層の処理フローは次のようになっています。
 
-<img src="./images/userguide/UserGuide_Common/fig2-2.ja.gif" width="85%">
+<img src="./images/userguide/Common/fig2-2.ja.gif" width="85%">
 
 図 2.2　Ｐ層フレームワークの処理フロー
 
@@ -155,7 +155,7 @@ P 層の処理フローは次のようになっています。
 ### <a name="p-design"></a>2.2.2 Ｐ層デザイン部の構成
 P 層は、マスタ ページ・コンテンツ ページを組み合わせ、次のように作成されます。マスタ ページのネストにも対応しています。
 
-<img src="./images/userguide/UserGuide_Common/fig2-2-2.ja.gif" width="70%">
+<img src="./images/userguide/Common/fig2-2-2.ja.gif" width="70%">
 
 図 2.2.2　Ｐ層デザイン部の構成
 
@@ -164,7 +164,7 @@ P 層は、マスタ ページ・コンテンツ ページを組み合わせ、�
 ### <a name="p-eventpos"></a>2.2.3 コントロール、イベント ハンドラの実装位置関係
 コンテンツ ページのコード ビハインドである「画面コード クラス」は、「画面コード親クラス１」、「画面コード親クラス２」を継承しています。
 
-<img src="./images/userguide/UserGuide_Common/fig2-2-3.ja.gif" width="80%">
+<img src="./images/userguide/Common/fig2-2-3.ja.gif" width="80%">
 
 図 2.2.3　Ｐ層の構成（実装部）
 
@@ -329,7 +329,7 @@ P 層のイベント処理を実装する場合は、以下の名称付与基準
 ### <a name="exception-flow"></a>2.3.1 例外処理の処理フロー
 本項では、例外処理の処理フローを、シーケンス図を使用して示します。例外処理の処理フローは、プログラムの最下層で例外がスローされた場合、次の流れで例外が伝播し、最上位層に伝わるようになっています。ただし、実際は、フレームワークで用意した「例外の型」毎に、処理フローが個別に設計されています。
 
-<img src="./images/userguide/UserGuide_Common/fig2-3-1.ja.gif" width="85%">
+<img src="./images/userguide/Common/fig2-3-1.ja.gif" width="85%">
 
 図 2.3.1　例外処理の処理フロー
 
@@ -338,7 +338,7 @@ P 層のイベント処理を実装する場合は、以下の名称付与基準
 
 「例外の型」を決定する大きな区分として、「ユーザ定義エラー用」の例外と「ランタイム エラー用」の例外があります。このうち「ユーザ定義エラー用」の例外は、さらに「業務続行可能エラー」の例外と「業務続行不可能エラー」の例外に分けられます。以下の図に、其々の対応する「例外の型名」、「例外のデータ型名」を示します。
 
-<img src="./images/userguide/UserGuide_Common/fig2-3-2.ja.gif" width="90%">
+<img src="./images/userguide/Common/fig2-3-2.ja.gif" width="90%">
 
 図 2.3.2　「例外の型」の区分
 
