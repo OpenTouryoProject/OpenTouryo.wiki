@@ -1,0 +1,267 @@
+# Open 棟梁 利用ガイド (各機能編)
+
+2016年10月3日
+
+## はじめに
+### 本ドキュメントの対象
+- Open 棟梁を用いたアプリケーション開発を行う、SE・開発者
+
+### 本ドキュメントの概要
+本ドキュメントは、フレームワークの持つ各機能の利用方法について纏めています。
+
+### 他社所有名称に対する表示
+本ドキュメントに記載の会社名・商品名は、各社の商標または登録商標です。
+
+### ライセンス
+本ドキュメントは、[クリエイティブ・コモンズ CC BY 2.1 JP ライセンス](http://creativecommons.org/licenses/by/2.1/jp/legalcode)の下で利用可能です。
+
+> ※ 本ページには多数のコード図がありますが、大半は元 Word 資料から画像として抽出できなかったため、キャプションのみとしています。API・XML 定義の詳細は付属の「ユーザ利用 API 一覧.xls」「API リファレンス マニュアル.zip」および元資料を参照してください。
+
+## 目次
+[1. 共通 API](#api)
+
+[2. 子画面表示機能](#childscreen)
+
+[3. 共有情報、メッセージ取得機能](#shared-message)
+
+[4. 画面遷移制御機能](#screentransition)
+
+[5. トランザクション制御機能](#transaction)
+
+[6. 通信制御機能](#communication)
+
+[7. Ajax 連携機能](#ajax)
+
+[8. 制限事項](#limitation)
+
+# <a name="api"></a>1. 共通 API
+本章では、それぞれの名前空間が実装する共通 API について説明します。概要については付属の「ユーザ利用 API 一覧.xls」「API リファレンス マニュアル.zip」を参照してください。
+
+## 1.1 Public 名前空間
+表 1.1　Public 名前空間の共通 API（主なクラス／メソッド）
+
+|機能|クラス|主なメソッド|
+|:--|:--|:--|
+|ファイルの読み込み|ResourceLoader / EmbeddedResourceLoader|ファイル／埋め込みリソースの読み込み|
+|ログ出力処理|LogIF|DebugLog、InfoLog、WarnLog、ErrorLog、FatalLog|
+|コンフィグからのパラメタ取得|GetConfigParameter|GetConfigValue (appSettings)、GetConnectionString (connectionStrings)|
+|エンコーディング処理|CustomEncode [1]|StringToByte、ByteToString、HtmlEncode [2]、UrlEncode [3]、ToBase64String、FromBase64String|
+|JIS2004 チェック処理|JIS2k4Checker|CheckSurrogatesPairChar、DeleteSurrogatesPairChar、CheckCharAddedWithJIS2k4、DeleteCharAddedWithJIS2k4|
+|文字列編集処理|StringConverter / StringChecker / FormatConverter / FormatChecker|全半角・平片仮名変換、各種チェック、西暦和暦変換、郵便・電話番号チェック 等|
+
+## 1.2 Framework 名前空間
+表 1.2-1　Framework 名前空間の共通 API － P層フレームワーク（主なメソッド）
+
+|機能|クラス|主なメソッド|
+|:--|:--|:--|
+|子画面表示機能 [4]|BaseController|ShowOKMessageDialog、ShowYesNoMessageDialog、UOC_YesNoDialog_X/Yes/No_Click、ShowModalScreen、GetScriptToShowModalScreen、CloseModalScreen(_NoPostback/_WithAllParent)、UOC_ModalDialog_End、ShowNormalScreen、GetScriptToShowNormalScreen|
+|セッション管理機能 [5]|BaseController / SubsysInfoHandle / UserInfoHandle|SetDataToModalInterface 系、SetDataToBrowserWindow 系、SetSubsysInformation 系、SetUserInformation 系（設定／取得／削除）|
+|画面遷移機能 (4 章参照)|BaseController|FxTransfer (Server.Transfer)、FxRedirect (Response.Redirect)、ScreenTransition、TransitionMethod (プロパティ)|
+|その他|BaseController|GetFxWebControl、GetMasterWebControl、GetContentWebControl、RootMasterPageFileNoEx、ContentPageFileNoEx、CurrentScriptManager、AjaxExtensionStatus、IsClientCallback|
+
+表 1.2-2　Framework 名前空間の共通 API － B、D層フレームワーク（主なメソッド）
+
+|機能|クラス|主なメソッド|
+|:--|:--|:--|
+|B層フレームワーク|BaseLogic|SetDam、GetDam、GetTransactionPatterns、InitDam|
+|D層フレームワーク|BaseDao|BaseDao (コンストラクタ)、GetDam、SetSqlByFile、SetSqlByFile2、SetSqlByCommand、SetParameter、GetParameter、SetUserParameter、ExecSelectFill_DT、ExecSelectFill_DS、ExecSelect_DR、ExecSelectScalar、ExecInsUpDel_NonQuery|
+
+表 1.2-3　Framework 名前空間の共通 API － その他
+
+|機能|クラス|主なメソッド|
+|:--|:--|:--|
+|共有情報取得 (3 章参照)|GetSharedProperty|GetSharedPropertyValue|
+|メッセージ取得 (3 章参照)|GetMessage|GetMessageDescription|
+|通信制御 (6 章参照) クライアント側|CallController|Invoke、Context、ProxyUrl、NetworkCredentialToProxy、NetworkCredentialToWAS|
+|通信制御 サーバ側 (サービス インターフェイス)|ServiceForFx (.NET バイナリ) / ServiceForMu (REST 汎用) / ServiceForWSB (.NET WSB 用 [6])|－|
+
+# <a name="childscreen"></a>2. 子画面表示機能
+## 2.1 利用準備
+P 層の子画面表示機能では、JavaScript 関数を利用して、フレームワークの用意する子画面を起動します。子画面の利用準備として、サンプル付属の「OK メッセージ ダイアログ」(`myOKMessageDialog.aspx(.cs)`)、「YES・NO メッセージ ダイアログ」(`myYesNoMessageDialog.aspx(.cs)`) の実装を参考にします。モジュール名称を変更した場合は、web.config の「FxYesNoMessageDialogPath」「FxOKMessageDialogPath」パラメタの値を変更する必要があります。
+
+## 2.2 利用方法
+- **OK メッセージ ダイアログ**：「ShowOKMessageDialog」メソッドを P 層のイベント処理から呼び出す。引数：messageID、message、iconType、dialogName、dialogStyle (オプション)。（図2.2.1）
+- **YES・NO メッセージ ダイアログ**：「ShowYesNoMessageDialog」メソッドを呼び出す。引数：messageID、message、dialogName、dialogStyle (オプション)。[YES]・[NO]・[×] ボタンに対応した後処理は「UOC_YesNoDialog_Yes/No/X_Click」メソッドを「画面コード クラス」でオーバーライドして実装する。引数の「親画面のボタン履歴情報」(`parentFxEventArgs.ButtonID`) をスイッチ文で判別して後処理を実装する。（図2.2.2-1〜2.2.2-5）
+- **業務モーダル ダイアログ**：サーバ側イベントからは「ShowModalScreen」、クライアント側イベントからは「GetScriptToShowModalScreen」を使用する (引数：screenURL、dialogStyle)。閉じるには「CloseModalScreen」「CloseModalScreen_NoPostback」「CloseModalScreen_WithAllParent」を使い分ける (閉じた後の動作が異なる)。後処理は「UOC_ModalDialog_End」に実装する。（図2.2.3-1〜2.2.3-4）
+
+<img src="./images/userguide/IndividualFunctions/fig2-2-3-5.ja.gif" width="80%">
+
+図 2.2.3-5　業務モーダル ダイアログを閉じた際の後処理の実装例
+
+- **業務モードレス画面**：「ShowNormalScreen」メソッドを呼び出す (引数：screenURL、screenStyle)。（図2.2.5）
+
+## 2.3 業務モーダル ダイアログとの情報受け渡しメソッド
+親画面と業務モーダル ダイアログとの情報受け渡しには 4 種類のメソッドを使用します（図2.3）。受け渡しの情報を保持する領域は「親画面別セッション領域」となるため、セッションの重複 (競合) を考慮する必要はありません。利用後は必ず消去するか、大きなデータを格納しないようにしてメモリ リークを防ぎます。
+
+# <a name="shared-message"></a>3. 共有情報、メッセージ取得機能
+- **共有情報取得機能**：XML 定義ファイルに「キー」「共有情報」を定義し、API から「キー」を指定して「共有情報」を取得するオプション機能。
+- **メッセージ取得機能**：XML 定義ファイルに「メッセージ ID」「メッセージ」を定義し、API から「メッセージ ID」を指定して「メッセージ」を取得するオプション機能。
+
+## 3.1 XML 定義
+`SharedProp` タグの key 属性にキー、value 属性に共有情報を定義します。`Message` タグの id 属性にメッセージ ID、description 属性にメッセージを定義します (フォーマットの詳細は DTD に従う)。
+
+<img src="./images/userguide/IndividualFunctions/fig3-1.ja.gif" width="80%">
+
+図 3.1　メッセージ取得機能の XML 定義ファイル
+
+## 3.2 外部パラメタ
+- 共有情報取得機能：app.config の `FxXMLSPDefinition` パラメタにファイルへのパスを指定する。（図3.2-1）
+- メッセージ取得機能：app.config の `FxXMLMSGDefinition` パラメタにファイルへのパスを指定する。（図3.2-2）
+- クライアント側で利用する場合は、XML 定義ファイルを埋め込みリソースとしてコンパイルし、ファイル名を「名前空間 ＋ ファイル名」で指定する。（図3.2-3）
+
+## 3.3 メソッド
+- 共有情報取得：「GetSharedProperty」クラスの「GetSharedPropertyValue」メソッド。（図3.3-1）
+- メッセージ取得：「GetMessage」クラスの「GetMessageDescription」メソッド。（図3.3-2）
+
+# <a name="screentransition"></a>4. 画面遷移制御機能
+画面遷移制御機能は、XML 定義ファイルに画面遷移を定義し、定義した画面遷移ラベルにより画面遷移をするオプション機能です。画面遷移チェック機能を有効にすると、定義されない画面遷移をエラーにできます。
+
+<img src="./images/userguide/IndividualFunctions/fig4-1.ja.gif" width="70%">
+
+図 4.1　画面遷移例
+
+## 4.2 XML 定義
+- **Screen タグ**：value 属性に当該画面の仮想パス、directLink 属性に直リン (Get) の許可 (`allow`)・不許可 (`deny`) を指定する。
+- **Transition タグ** (Screen の子要素)：value 属性に遷移先画面の仮想パス、label 属性に「画面遷移ラベル」(API に渡す)、mode 属性に画面遷移方法 (T：Transfer、R：Redirect) を指定する。
+- **CmnTransition タグ** (Screen と同列)：共通的な遷移を定義する。value・label・mode 属性を持つ。
+
+（図4.2。※ value 属性値は Query String を含めて定義できるが、XML 中では「＆」を `&amp;` とエスケープする必要がある）
+
+## 4.3 外部パラメタ
+- `FxScreenTransitionMode`：機能の有効・無効と既定の画面遷移方法 (T or R) を指定。OFF で機能無効。
+- `FxScreenTransitionCheck`：画面遷移チェック機能の有効・無効。ON で未定義の画面遷移をエラーにできる。機能が OFF の場合はチェックも OFF。
+- `FxXMLSCDefinition`：XML 定義ファイルへのパス。（図4.3）
+
+## 4.4 メソッド
+画面遷移制御機能を使用する場合は「BaseController」クラスの「ScreenTransition」メソッドを使用します (指定する Label 文字列には Query String を含められる)。機能を使用しないで画面遷移する場合は「FxTransfer」「FxRedirect」メソッドを使用します (URL 文字列に Query String を含められる)。（図4.4-1〜4.4-4）
+
+# <a name="transaction"></a>5. トランザクション制御機能
+トランザクション制御機能は、XML 定義ファイルにトランザクション パターンを定義し、定義したパターンでデータ アクセス制御クラス (以降 DAM) を初期化するオプション機能です。複数の DAM を初期化する場合は、トランザクション グループで複数パターンをグループ化できます。
+
+## 5.1 XML 定義
+`TransactionPattern` タグの id 属性にパターン ID、connkey 属性に接続する DB の Connection String を取得するキー [11]、isolevel 属性に分離レベルを指定します。`TransactionGroup` タグの id 属性にグループ ID、value 属性にパターンのカンマ区切りリストを指定します（図5.1）。
+
+isolevel 属性の値：`nc` (コネクションしない)、`nt` (ノー トランザクション)、`uc` (リード アン コミット)、`rc` (リード コミット)、`rr` (リピータブル リード)、`sz` (シリアライザブル)、`ss` (スナップ ショット)、`df` (デフォルト)。
+
+## 5.2 外部パラメタ
+app.config の `FxXMLTCDefinition` パラメタにファイルへのパスを指定します。（図5.2）
+
+## 5.3 メソッド
+定義したパターンで DAM を初期化するには、BaseLogic クラスの「InitDam」メソッドを使用します。トランザクション グループで複数の DAM を初期化するには「GetTransactionPatterns」でパターンを取得し「InitDam」で初期化します。
+
+<img src="./images/userguide/IndividualFunctions/fig5-3-1.ja.gif" width="80%">
+
+図 5.3-1　DAM の初期化（サンプル コード）
+
+（複数 DAM の初期化：図5.3-2）
+
+## 5.4 属性の利用
+通信制御などでサービス化する場合は、トランザクション パターンを、属性ベース プログラミングの作法に習い「業務コード クラス」に属性 (属性クラス) として持たせる方式が良いです。属性クラスとして `[Touryo].Infrastructure.Business.Util` 名前空間の「MyAttribute」クラスを使用します。クラスに設定された属性クラスを取得するには `MyAttribute.GetCustomAttributes(this)` メソッドを使用します。（図5.4）
+
+# <a name="communication"></a>6. 通信制御機能
+通信制御機能は、XML 定義ファイルに「サービス論理名」に対応する「呼び出し先 (プロトコル、アドレス)」と「呼び出しモジュール (アセンブリ、クラス)」を定義し、定義した「サービス論理名」で処理を呼び出し実行するオプション機能です。
+
+## 6.1 サービス インターフェイスの準備
+呼び出し先の大分類として、インプロセスと、サービス インターフェイスがあります。サポートされるサービス インターフェイスのプロトコルは、ASP.NET Web Service (WS-I Basic Profile v1.1)、WCF (HTTP、TCP/IP) です。テンプレートは `～\root\programs\C#\Frameworks\Infrastructure\ServiceInterface\ASPNETWebService` に配置されています。
+
+- **ServiceForFx.asmx(.cs)**：.NET 言語用の Web メソッド (.NET オブジェクト I/F) を持つ。プロジェクト個別にサーバ側の認証処理を実装する必要がある。
+
+<img src="./images/userguide/IndividualFunctions/fig6-1-1.ja.gif" width="80%">
+
+図 6.1-1　ServiceForFx.asmx(.cs)
+
+- **ServiceForMu.asmx(.cs)**：その他の言語用の汎用 Web メソッド (文字列 I/F) を持つ。コンテキスト情報・引数情報の .NET オブジェクト化の処理、およびサーバ側の認証処理を実装する必要がある。
+
+<img src="./images/userguide/IndividualFunctions/fig6-1-2.ja.gif" width="80%">
+
+図 6.1-2　ServiceForMu.asmx(.cs)
+
+## 6.2 業務処理の実装
+### 6.2.1 アセンブリの分割方法
+業務処理は従来の B/D 層と同じ方法で実装可能です。ポイントは、クライアント側・サーバ側の両方で必要となる引数・戻り値の「型情報」を個別のアセンブリとしてビルドするため、プロジェクトを分割しておくことです。「型情報」は、クライアント プログラム・サービス インターフェイス・B/D 層プログラムのそれぞれで参照可能にしておく必要があります。
+
+<img src="./images/userguide/IndividualFunctions/fig6-2-1.ja.gif" width="80%">
+
+図 6.2.1　型情報専用のプロジェクトを作成
+
+### 6.2.2 アセンブリの配置方法
+クライアント プログラムからインプロセス呼び出しする場合、フレームワーク類・型情報アセンブリは参照設定、B/D 層アセンブリはレイトバインドでデプロイします (配置先はクライアントの種別による)。
+
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-1.ja.gif" width="80%">
+
+図 6.2.2-1　クライアントでのインプロセス呼び出し（Web アプリケーション、Web サービス）
+
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-2.ja.gif" width="80%">
+
+図 6.2.2-2　クライアントでのインプロセス呼び出し（Windows／Console アプリケーション）
+
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-3.ja.gif" width="80%">
+
+図 6.2.2-3　サービス インターフェイス経由でのインプロセス呼び出し
+
+## 6.3 XML 定義
+通信制御機能には 2 つの XML 定義ファイルがあります。
+
+- **「呼び出し先 (プロトコル、アドレス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、protocol 属性にインプロセス (`1`)・ASP.NET Web Service (`2`) を指定。インプロセス以外は url・timeout 属性を定義。`Url` タグ・`Prop` タグで URL と接続オプション情報を定義。（図6.3.1、接続オプションは表6.3.1 参照）
+- **「呼び出しモジュール (アセンブリ、クラス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、assemblyName 属性にアセンブリ名、className 属性にクラス名 (完全限定名) を指定。（図6.3.2）
+
+表 6.3.1　接続時のオプション情報（主なもの）
+
+|項番|プロパティ|説明|
+|:--|:--|:--|
+|１|認証資格情報 (UserName／Password／Domain)|WAS [13] 認証の資格情報|
+|２|プロキシ情報 (ProxyUrl／PUserName／PPassword／PDomain)|プロキシ経由の要求とプロキシ認証|
+|３|クライアント証明書 (CertFile／CertPassword)|Authenticode X.509 v.3 証明書 (複数指定不可)|
+|４|Compression|HTTP 圧縮の有効・無効 (true/false)|
+|５|UserAgent|ユーザ エージェント ヘッダの値|
+|６|ConnGroupName|使用する接続グループの名前|
+
+配置先：「呼び出し先」の定義はクライアント プログラム、「呼び出しモジュール」の定義はクライアント (Web アプリケーション) とサーバ (サービス インターフェイス) に配置します。
+
+## 6.4 外部パラメタ
+app.config の `FxXMLTMProtocolDefinition` (呼び出し先)、`FxXMLTMInProcessDefinition` (呼び出しモジュール) パラメタにパスを指定します。（図6.4）
+
+## 6.5 メソッド
+定義した「サービス論理名」で処理を呼び出し実行するには「CallController」クラスの「Invoke」メソッドを使用します（図6.5-1）。通信制御機能を利用した場合も、開発者編 4.2 節の「業務コード クラス」のメソッド呼び出し処理と殆ど違いがありません。「CallController」には Context、ProxyUrl、NetworkCredentialToProxy、NetworkCredentialToWAS プロパティ (書き込み専用) を指定でき、実行時はこちらの値が優先されます（図6.5-2）。
+
+# <a name="ajax"></a>7. Ajax 連携機能
+Ajax 連携機能は、Client Callback や ASP.NET 2.0 AJAX Extensions などの Ajax 機能と連携する機能です (いずれも aspx のポストバックとして動作します)。
+
+## 7.1 Client Callback
+サンプル コードを参考に Client Callback 機能を利用できます（図7.1-1〜7.1-3）。
+
+<img src="./images/userguide/IndividualFunctions/fig7-1-1.ja.gif" width="80%">
+
+図 7.1-1　Client Callback の利用準備
+
+ポイントは、サーバ側の処理関数の入り口は 1 つしか用意できないという点です (クライアント側の結果受信関数は処理区分毎に複数用意できる)。「PageLoad」イベントなどでは `this.IsClientCallback` プロパティで、通常のポストバックか Client Callback によるものかを判別できます。
+
+## 7.2 ASP.NET 2.0 AJAX Extensions
+Extensions では、イベントハンドラを P 層フレームワークのイベント処理機能と同じ実装方法で実装可能です。利用するには、マスタ ページ上にスクリプト マネージャを配置し (図7.2-1)、必要であればコンテンツ ページ上にスクリプト マネージャ プロキシを配置します (図7.2-2)。Extensions の対象とするコントロールをアップデート パネルで囲みます (図7.2-3〜7.2-5)。コード ビハインドでは、スクリプト マネージャ (`this.CurrentScriptManager`) を使用してコントロールをポストバック対象 ⇔ Extensions 対象に変更できます (図7.2-6)。
+
+現在の要求が通常のポストバックか Extensions のものかは、`this.CurrentScriptManager.IsInAsyncPostBack` や `this.AjaxExtensionStatus` プロパティで判別できます。`AjaxExtensionStatus` (`FxEnum.AjaxExtStat`) は、`IsNotAjaxExtension` (通常のポストバック)、`IsAjaxExtension` (Extensions のポストバック)、`NoAjaxExtension` (Extensions をサポートしない画面) の 3 状態を判別できます。
+
+# <a name="limitation"></a>8. 制限事項
+- **クロスブラウザ対応（ダイアログ表示機能 [16]）**：IE、Sleipnir では問題ない。Firefox (ver2 以前) はダイアログ系機能がサポートされない。Firefox (ver3 以降)・Safari・Chrome では「業務モーダル ダイアログ」が表示できない (Chrome はポップアップブロックを解除できない問題もある)。Opera はダイアログ系がサポートされない。
+- **画面遷移関連**：ページ間ポスティング [17] はサポートしていない。Transfer 使用時は Form 情報などの引継ぎを行わない (推奨の情報受け渡し方法は Transfer：HTTP コンテキスト、Redirect：HTTP セッション)。フレームワーク提供のメソッドを使用せずに画面遷移する場合は「ウィンドウ別セッション領域」を使用できない。
+
+## 脚注
+1. エンコーディングに関する処理。
+2. HTML エンコーディング。
+3. URL エンコーディング。
+4. 子画面表示機能 (メッセージ ダイアログ、業務モーダル／モードレス画面)。
+5. セッション管理機能。
+6. .NET WSB (Web サービス ブリッジ) 用。
+7. 表示する業務モーダル ダイアログの URL。
+8. DTD を変更すれば directLink のデフォルト値を deny に変更できる。
+9. 画面遷移チェック機能を OFF にするとチェック処理を実行しない。
+10. 画面遷移制御機能のメソッド。
+11. connectionStrings セクションのキー。
+12. 接続時のオプション情報を文字列で指定する。
+13. WAS (Web Application Server)。
+14. コントロールをポストバック対象に変更する。
+15. コントロールを Extensions 対象に戻す。
+16. ダイアログ表示機能のクロスブラウザ制限。
+17. ページ間ポスティング (Cross-Page Posting)。
+
+－以上－
