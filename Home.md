@@ -3,12 +3,12 @@ This is a English page.
 Click [here](./Home.ja) for Japanese version of this file.
 
 ## UserGuide
-- [Japanese version](./userguide/UserGuide.ja)
-- [English version](./userguide/UserGuide)
+- [Japanese version](./UserGuide.ja)
+- [English version](./UserGuide)
 
 ## Tutorial
-- [Japanese version](./tutorial/Tutorial.ja)
-- [English version](./tutorial/Tutorial)
+- [Japanese version](./Tutorial.ja)
+- [English version](./Tutorial)
 
 ## Create NuGet Packages
 - [Japanese version](./HowToCreateOpenTouryoNuGetPackages.ja)
