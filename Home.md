@@ -1,4 +1,6 @@
 # Welcome to the OpenTouryoProject / OpenTouryo Wiki!
+This is a English page.  
+Click [here](./Home.ja) for Japanese version of this file.
 
 ## Tutorial
 - [Japanese version](./Tutorial.ja)
