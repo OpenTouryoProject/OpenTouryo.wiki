@@ -76,6 +76,7 @@
 
 
 図 1-2　「Open 棟梁」により標準化されたアプリケーション
+<img src="./images/userguide/Index/UserGuide_Index_fig1-2.ja.png" width="75%">
 
 表 1-2　アプリケーションの標準化による諸問題の解決と、その効果
 
@@ -90,17 +91,19 @@
 
 
 図 1-3　「Open 棟梁」の機能
+<img src="./images/userguide/Index/UserGuide_Index_fig1-3.ja.png" width="75%">
 
 # <a name="configuration"></a>2. 構成と処理
 「Open 棟梁」は、次のような構成・処理フローで動作します。
 
 
 図 2-1　構成と処理フロー
+<img src="./images/userguide/Index/UserGuide_Index_fig2-1.ja.png" width="75%">
 
 「Open 棟梁」のレイヤ構成について説明します。「Open 棟梁」は P・B・D の (横の) ３層から構成されており、更に各層が「ベースクラス１・２」、「サブクラス」の (縦の) ３層から構成されています。以下、縦の各層の役割について説明します。
 
-
 図 2-2　各層の構成
+<img src="./images/userguide/Index/UserGuide_Index_fig2-2.ja.png" width="75%">
 
 表 2-1　各層の役割
 
@@ -129,6 +132,7 @@
 
 
 図 2-3　「ベースクラス２」に実装する処理の例
+<img src="./images/userguide/Index/UserGuide_Index_fig2-3.ja.png" width="75%">
 
 開発を進める上で利用する「利用ガイド」と「利用者」の関係を以下に示します。
 
