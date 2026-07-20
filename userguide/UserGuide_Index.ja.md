@@ -92,6 +92,7 @@
 
 <div style="display: flex; gap: 20px;">
 <div style="flex: 1;">
+
 - 画面遷移制御機能
   - 画面遷移、遷移チェック機能
   - 二重送信、不正操作の防止
@@ -109,8 +110,10 @@
 - ログ出力機能
   - アクセス トレース ログ
   - SQLトレース ログ
+
 </div>
 <div style="flex: 1;">
+
 - RIA化：3層C/S、Ajax対応
   - 通信制御機能
   - ASP.NET非同期ポストバック
@@ -125,6 +128,7 @@
   - 2層C/S方式、組込み
   - Mobile Webアプリケーション 
   - ,etc.
+
 </div>
 </div>
 
