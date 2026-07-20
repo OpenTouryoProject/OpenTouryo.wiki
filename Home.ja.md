@@ -1,4 +1,6 @@
 # OpenTouryoProject / OpenTouryo Wiki へようこそ!
+このページは日本語のページです。  
+このページの英語版は[こちら](./Home)から。
 
 ## チュートリアル
 - [日本語版](./Tutorial.ja)
