@@ -2,6 +2,14 @@
 This is a English page.  
 Click [here](./Home.ja) for Japanese version of this file.
 
+## UserGuide
+- [Japanese version](./UserGuide.ja)
+- [English version](./UserGuide)
+
+## Tutorial
+- [Japanese version](./Tutorial.ja)
+- [English version](./Tutorial)
+
 ## Tutorial
 - [Japanese version](./Tutorial.ja)
 - [English version](./Tutorial)
