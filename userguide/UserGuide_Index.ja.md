@@ -60,7 +60,7 @@
 
 以下、標準化されていないアプリケーションと、その問題点を説明します。
 
-図 1-1　標準化されていないアプリケーション
+図 1-1　標準化されていないアプリケーション  
 <img src="./images/userguide/Index/UserGuide_Index_fig1-1.ja.png" width="75%">
 
 表 1-1　標準化されていないアプリケーションの問題点と、その影響
@@ -74,8 +74,7 @@
 
 以下のように「Open 棟梁」を使用してアプリケーションを標準化することで、これらの問題を解決できます。
 
-
-図 1-2　「Open 棟梁」により標準化されたアプリケーション
+図 1-2　「Open 棟梁」により標準化されたアプリケーション  
 <img src="./images/userguide/Index/UserGuide_Index_fig1-2.ja.png" width="75%">
 
 表 1-2　アプリケーションの標準化による諸問題の解決と、その効果
@@ -89,20 +88,18 @@
 
 「Open 棟梁」は以下の機能を有しています。
 
-
-図 1-3　「Open 棟梁」の機能
+図 1-3　「Open 棟梁」の機能  
 <img src="./images/userguide/Index/UserGuide_Index_fig1-3.ja.png" width="75%">
 
 # <a name="configuration"></a>2. 構成と処理
 「Open 棟梁」は、次のような構成・処理フローで動作します。
 
-
-図 2-1　構成と処理フロー
+図 2-1　構成と処理フロー  
 <img src="./images/userguide/Index/UserGuide_Index_fig2-1.ja.png" width="75%">
 
 「Open 棟梁」のレイヤ構成について説明します。「Open 棟梁」は P・B・D の (横の) ３層から構成されており、更に各層が「ベースクラス１・２」、「サブクラス」の (縦の) ３層から構成されています。以下、縦の各層の役割について説明します。
 
-図 2-2　各層の構成
+図 2-2　各層の構成  
 <img src="./images/userguide/Index/UserGuide_Index_fig2-2.ja.png" width="75%">
 
 表 2-1　各層の役割
@@ -130,8 +127,7 @@
 
 「ベースクラス２」には、次のような処理が実装されます。
 
-
-図 2-3　「ベースクラス２」に実装する処理の例
+図 2-3　「ベースクラス２」に実装する処理の例  
 <img src="./images/userguide/Index/UserGuide_Index_fig2-3.ja.png" width="75%">
 
 開発を進める上で利用する「利用ガイド」と「利用者」の関係を以下に示します。
@@ -159,10 +155,12 @@
 # <a name="procedure"></a>3. 開発手順
 開発手順は、次のようなドキュメント標準を「テーラリング・策定」し作業を進めます。
 
-
 図 3　ドキュメント標準化ワークフローの例
+<img src="./images/userguide/Index/UserGuide_Index_fig3.ja.png" width="75%">
 
 「Open 棟梁」では、「Doxygen」・「A Hot Document」などのドキュメント生成ツールを活用したリバース プロセスを提案しています。この場合、設計の要は、上記図中の「イベント詳細定義書」になり、「クラス・メソッド定義書」は、「イベント詳細定義書」を補足するものとし、ドキュメント生成ツールにより自動生成します。
+
+※ [ドキュメント標準のポイント - Open 棟梁 Wiki](https://opentouryo.osscons.jp/index.php?%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A8%99%E6%BA%96%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88)
 
 # <a name="functions"></a>4. 各機能・ツール
 「Open 棟梁」は、以下のような機能やツールを有しています。アドイン的に利用可能な機能に加え、RAD ツールである Visual Studio デザイナを活用しつつ、フレームワーク提供のツールを活用可能です。これにより、プロジェクトの QCDF を向上させることができます。
