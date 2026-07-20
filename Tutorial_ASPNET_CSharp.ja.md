@@ -32,7 +32,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open棟梁のクラス構成図を図 1-1 に示します。
 
-<img src="./images/ASPNET/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/ASPNET/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open棟梁のクラス構成図
 
@@ -72,7 +72,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Open 棟梁テンプレート・ベースに付属のサンプルプログラムに、画面・ロジックを追加する形で演習を行っていきます。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/ASPNET/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/ASPNET/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1　サンプルプログラムの構成
 
@@ -84,7 +84,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。
 |共通 DAO|Open 棟梁提供の DAO クラス。複数テーブルを結合した結果を取得する場合など、D 層自動生成ツールで自動生成できない処理を行う場合に利用する。|
 |DAO 集約クラス|D 層部分のファサードクラス。1 トランザクションで複数 DAO クラスを利用する場合に、B 層からのリクエストを集約させる場合に利用する。|
 
-<img src="./images/ASPNET/ScreenTransitionDiagram.ja.png" width="50%">
+<img src="./images/tutorial/ASPNET/ScreenTransitionDiagram.ja.png" width="50%">
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -96,13 +96,13 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. Visual Studio が起動し、Open 棟梁テンプレート・ベース（Visual Studio 2015 用）に付属のサンプルプログラムが開かれていることを確認してください。
 
-    <img src="./images/ASPNET/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 P層（画面デザイン）の作成
 ### 4.2.1 マスターページの作成
 1. Visual Studio のソリューション エクスプローラーで `Aspx\Common` フォルダを選択し、ツールバーの「プロジェクト(P)」-「新しい項目の追加(W)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. 「Web フォームのマスター ページ」を選択し、`TouryoMaster.master` という名前の、新しいマスターページを追加します。
 
@@ -181,7 +181,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 ### 4.2.2 注文情報一覧画面の作成
 1. Visual Studio のソリューション エクスプローラーで `Aspx\sample` フォルダを選択し、ツールバーの「プロジェクト(P)」-「新しい項目の追加(W)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. 「マスター ページを含む Web フォーム」を選択し、`OrdersList.aspx` という名前の、新しい Windows フォームを追加します。
 
@@ -189,35 +189,35 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. `OrdersList.aspx` に、GridView コントロールを追加し、ID を **gvwOrdersList** とします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_2.png" width="25%" >
 
     【注意】コントロール名のプレフィックス (”gvw” など) を適切に設定しないと、Open 棟梁からコントロールが正しく認識されません。(詳しくは Open 棟梁の利用ガイド (共通編) をご覧ください)
 
 1. 「GridViewタスク」メニューの「列の編集…」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_3.png" width="25%" >
 
 1. 使用できるフィールドから「ButtonField」を選択して「追加」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_4.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_4.png" width="25%" >
 
 1. ButtonField のプロパティを、以下のように設定します。
     - ButtonType: Button
     - Text: 選択
     - 上記以外はデフォルトのまま
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_5.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_5.png" width="25%" >
 
 1. GridView に「選択」ボタンが追加されたことを確認します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_6.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_6.png" width="25%" >
 
 ### 4.2.3 注文詳細情報画面の作成
 1. 4.2.2 項と同じように、`Aspx\sample` フォルダ以下に、注文の詳細情報を表示する Web フォームを作成します。ここでは、フォームの名前は `OrderDetails.aspx` としてください。
 
 1. `OrderDetails.aspx` に、以下の図のように Label コントロールを 2 つ、GridView コントロールを 2 つ、Button コントロールを 1 つ追加します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_3_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_3_1.png" width="50%" >
 
     追加したコントロールには、それぞれ以下のようにプロパティを設定します。
     - Label (上部)
@@ -237,13 +237,13 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 ### 4.2.4 ダイアログ画面に表示する PDF ファイルの設定
 1. Visual Studio のソリューション エクスプローラーで `Aspx\sample` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存項目の追加(W)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
 
 1. 既存項目の追加ダイアログで、`C:\root\files\resource\Test\test.pdf` を選択し、「追加」ボタンをクリックします。
 
 1. `Aspx\sample` フォルダに、`test.pdf` ファイルが追加されたことを確認します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_4_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_4_2.png" width="25%" >
 
 ### 4.2.5 メニュー画面の修正
 1. Visual Studio のソリューション エクスプローラーで、`Aspx\start\menu.aspx` ファイルを開きます。
@@ -259,7 +259,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. `menu.aspx` のデザインビューで、追加したリンクボタンが表示されていることを確認します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_5_1.png" width="25%" >
 
 ## 4.3 画面遷移に関する各種定義ファイルの設定
 ### 4.3.1 アプリケーション構成ファイル (app.config) の設定
@@ -307,7 +307,7 @@ Open 棟梁で画面遷移を制御する場合、画面遷移を `SCDefinition.
 ### 4.4.1 引数クラスの作成
 1. Visual Studio のソリューション エクスプローラーで `AppCode\sample\Common` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
 
 1. `OrderParameterValue.cs` という名前のクラスを追加します。
 
@@ -381,38 +381,38 @@ Open 棟梁で画面遷移を制御する場合、画面遷移を `SCDefinition.
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - プルダウン: 概要情報
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_3.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_3.png" width="50%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 1. Northwind データベース内のテーブル／ビューがリストに表示されます。本チュートリアルでは Orders テーブルと Order Details テーブルのみ使用しますので、Orders テーブル、Order Details テーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_4.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_4.png" width="50%" >
 
 1. リスト内の項目が、Orders テーブルと Order Details テーブルのみになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_5.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_6.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_6.png" width="50%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_7.png" width="15%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_7.png" width="15%" >
 
 1. 「STEP2へ遷移」ボタンをクリックします。  
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_8.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_8.png" width="50%" >
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -420,21 +420,21 @@ Open 棟梁で画面遷移を制御する場合、画面遷移を `SCDefinition.
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_9.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_9.png" width="50%" >
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_10.png" width="15%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_10.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_11.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_11.png" width="50%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
 1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`AppCode\sample\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
 
 1. 既存項目の追加ダイアログで、`C:\root\DaoOrders.cs` と `C:\root\DaoOrder_Details.cs` ファイルを選択し、「追加(A)」ボタンをクリックします。
 
@@ -472,7 +472,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. Visual Studio のソリューション エクスプローラーで、`AppCode\sample\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
 
 1. `ConsolidatedLayerD.cs` という名前のクラスを追加します。
 
@@ -616,7 +616,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ## 4.6 B層の作成
 1. Visual Studio のソリューション エクスプローラーで、`AppCode\sample\Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
 
 1. `OrdersLogic.cs` という名前のクラスを追加します。
 
@@ -795,7 +795,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. 電球マークをクリックし、「抽象クラスの実装」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_3_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_3_1.png" width="50%" >
 
 1. 自動生成された Page_Load メソッドを削除します。
 
@@ -893,11 +893,11 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. 注文情報 (サマリ) を表示するための `gvwOrderSummary` コントロールを選択し、プロパティウィンドウの「イベント」アイコンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_4_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_4_1.png" width="25%" >
 
 1. イベントの一覧から、`RowEditing` `RowCancelingEdit` イベントをダブルクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_4_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_4_2.png" width="25%" >
 
 1. `OrderDetails.aspx.cs` に `gvwOrderSummary_RowEditing` メソッド、`gvwOrderSummary_RowCancelingEdit` メソッドが生成されますので、以下のように実装します。
 
@@ -1036,37 +1036,37 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.9.1 ASP.NET 状態サービスの開始
 1. スタートメニューの「プログラムとファイルの検索」ボックスで `services.msc` を実行します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_1.png" width="25%" >
 
 1. サービス画面から「ASP.NET 状態サービス」を右クリックし、「開始」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_2.png" width="25%" >
 
 1. 「ASP.NET 状態サービス」の状態が「開始」になったことを確認します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_3.png" width="25%" >
 
 ### 4.9.2 イントラネット セキュリティ設定の変更
 1. スタートメニューの「プログラムとファイルの検索」ボックスで `inetcpl.cpl` を実行します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_1.png" width="25%" >
 
 1. インターネットのプロパティダイアログで、「セキュリティ」タブを選択します。表示されたゾーンの中で、「ローカル イントラネット」を選択し、「サイト」ボタンをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_2.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_2.png" width="50%" >
 
 1. ローカル イントラネットダイアログで、以下のように設定し、「OK」ボタンを押下クリックします。
     - イントラネットのネットワークを自動的に検出する: チェックなし
     - 上記以外: チェックあり
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_3.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_3.png" width="50%" >
 
 1. 「OK」ボタンをクリックし、インターネット オプションダイアログを閉じます。
 
 ### 4.9.3 Visual Studio によるデバッグ実行
 1. Visual Studio のソリューション エクスプローラーで、`Aspx\start\menu.aspx` を右クリックし、「スタート ページに設定」を選択します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_1.png" width="25%" >
 
 1. Visual Studio でサンプルプログラムをデバッグ実行します。
 
@@ -1074,27 +1074,27 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - ユーザID: 空でない任意の文字列
     - パスワード: 任意の文字列 (空でもよい)
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_2.png" width="25%" >
 
 1. メニュー画面が表示されるので、「注文情報の一覧を取得」リンクを押下します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_3.png" width="25%" >
 
 1. `OrdersList.aspx` に遷移し、注文情報の一覧が表示されることを確認し、任意の行の「選択」ボタンを押下します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_4.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_4.png" width="25%" >
 
 1. `OrderDetails.aspx` に遷移し、注文情報の詳細が表示されることを確認し、修正したい行の「編集」リンクをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_5.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_5.png" width="25%" >
 
 1. 「編集」リンクをクリックした行が編集モードになりますので、任意の値に修正します。修正が完了したら、「更新」リンクをクリックして修正内容を保存します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_6.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_6.png" width="25%" >
 
 1. 「修正内容を反映」ボタンを押下して、修正した内容を DB に反映させます。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_7.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_7.png" width="25%" >
 
 1. 以下のコマンドを実行し、修正した内容で DB の値が更新されていることを確認します。なお、以下のコマンドの中で【選択した注文番号】の箇所は、先ほど選択した注文番号 (OrderID) に置き換えてください。
 
@@ -1104,22 +1104,22 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. 「メニュー画面」リンクをクリックして、メニュー画面に戻ります。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_8.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_8.png" width="25%" >
 
 1. 「モーダルダイアログを表示」リンクをクリックします。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_9.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_9.png" width="25%" >
 
 1. ダイアログ画面上で PDF ファイルが表示されることを確認し、ダイアログを閉じます。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
 
 1. ブラウザのアドレスバーに `http://localhost:9999/WebForms_Sample/Aspx/sample/OrdersList.aspx` と入力し、実行します。
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
 
 1. Open 棟梁のエラーメッセージが表示されることを確認します。  
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_12.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_12.png" width="50%" >
 
     【注意】  
     このエラーメッセージは、`OrdersList.aspx` に対する Get メソッドでの画面遷移が許可されていないことを示している。これは、4.3.2 項で注文情報一覧画面・詳細画面を `SCDefinitions.xml` に定義したとき、`directLink=”deny”` と定義したためです。(詳しくは Open 棟梁の利用ガイド (各機能編) をご覧ください)

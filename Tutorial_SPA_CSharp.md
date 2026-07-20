@@ -34,7 +34,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework. Compared to traditional ASP.NET, configuration of B layer (business logic layer) and D layer (data access layer) part of existing Open Touryo framework does not change even in ASP.NET SPA. Thus developers, who are experienced in using Open Touryo framework in ASP.NET, can use know-how development of B layer and D layer part.
 
-<img src="./images/SPA/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/SPA/ClassDiagram.png" width="75%" >
 
 Figure 1-1    Class diagram of Single Page Application using Open Touryo framework
 
@@ -71,7 +71,7 @@ Next, set up Open Touryo Template Base and database.
 # <a name="about"></a>3. Exercises in this tutorial
 Users of this tutorial can practice by adding screen or logic to the sample program that bundled with Open Touryo template base. Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the screen transition diagram of the tutorial.
 
-<img src="./images/SPA/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/SPA/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1    Configuration of sample program
 
@@ -83,7 +83,7 @@ When the exercise of this tutorial is completed, three types of class, indicated
 |Common DAO|DAO class that is provided by Open Touryo framework. This class is used when D layer auto generation tool can not be used, such as the case of obtaining the result based on joined tables.|
 |DAO summary class|Facade class in D layer. This class is used for summarizing requests from business logic class when using multiple DAO classes in one transaction.|
 
-<img src="./images/SPA/ScreenTransitionDiagram.png" width="50%">
+<img src="./images/tutorial/SPA/ScreenTransitionDiagram.png" width="50%">
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -95,7 +95,7 @@ The following section describes development flow of single page application usin
 
 1. Confirm that Visual Studio is launched and the sample program that bundled with Open Touryo template base is opened.
 
-    <img src="./images/SPA/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 Create Model (Parameter and Return value class)
 ### 4.2.1 Create Parameter Value class
@@ -107,7 +107,7 @@ Create the *Parameter class* and the *Return class* in this section.
 
 1. Select `Codes\Common` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add new class named `OrderParameterValue.cs`.
 
@@ -181,41 +181,41 @@ Perform the following steps to generate data access class and SQL files that imp
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_2.png" width="25%" >
 
     Click *Close* to close the dialog box.
 
 1. Click *Get Table List*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 
 1. Tables and views in *Northwind* database are shown in list box. Since *Orders* table and *Order Details* table will be used in this tutorial, select all tables and views except *Order* table and *Order Details* table, and click *Delete*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Order* table and *Order Details* table, and click *Load*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_5.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_6.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_6.png" width="50%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_7.png" width="15%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_8.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_8.png" width="50%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - D layer definition file: C:\root\Info.csv
@@ -223,24 +223,24 @@ Perform the following steps to generate data access class and SQL files that imp
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_9.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_9.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_10.png" width="15%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_10.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_11.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
 1. To add generated data access class to sample program, select `Dao` folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_12.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_12.png" width="25%" >
 
 1. In the *Add Existing Item* screen, select `DaoOrders.cs` and `DaoOrder_Details.cs` in `C:\root` folder. Click *Add*.
 
@@ -277,7 +277,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Select `Dao` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. Add class named `ConsolidatedLayerD.cs`.
 
@@ -421,7 +421,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ## 4.4 Create Model (Business logic class)
 1. Select `Codes\Business` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add class named `OrdersLogic.cs`.
 
@@ -621,7 +621,7 @@ Perform the following steps to create POCO (Plain Old CLR Object) to store JSON 
 
 1. Create an object to store JSON data defined in previous step. Here, if the name of property is reconciled with the name of JSON data, transferred JSON data is stored in this object automatically. Select `Models` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add new class named `WebApiOrderParams.cs`.
 
@@ -687,13 +687,13 @@ The following steps describe how to create the controller class to display order
 
 1. Right-click `Controllers` folder and click *Add* -> *Controller* option.
 
-    <img src="./images/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
 
 1. In the *Add Controller* dialog, set the properties as follows and click *Add*.
     - Controller name: OrderController
     - Template: Empty MVC controller
 
-    <img src="./images/SPA/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_1_2.png" width="25%" >
 
 Next, create Web API controller class to receive the request from ViewModel and call business logic class.
 
@@ -921,7 +921,7 @@ Perform the following steps to create ViewModel that defines properties and comm
 
 1. Select `Scripts\app` folder in the *Solution Explorer*. And click *Project* -> *Add New Item* in toolbar.
 
-    <img src="./images/SPA/ScreenCapture_4_5_2_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_2_1.png" width="25%" >
 
 1. Add new JavaScript file named `Order.viewmodel.js`.
 
@@ -1148,7 +1148,7 @@ Perform the following steps to create ViewModel that defines properties and comm
 ### 4.5.3 Create View
 1. In code view of Visual Studio, right-click somewhere of Index method of `OrderController` class and select *Add View*.
 
-    <img src="./images/SPA/ScreenCapture_4_5_3_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_3_1.png" width="25%" >
 
 1. In the *Add View* dialog, set the properties as follows and click *Add*.
     - View name: Index
@@ -1157,7 +1157,7 @@ Perform the following steps to create ViewModel that defines properties and comm
     - Create as a partial view: Uncheck the box
     - Use a layout or master page: Check the box
 
-    <img src="./images/SPA/ScreenCapture_4_5_3_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_3_2.png" width="25%" >
 
 1. Add the following code in `Index.cshtml` to display list of orders, order summary and order details information and to update order summary and order details information.
 
@@ -1420,15 +1420,15 @@ Perform the following steps to create ViewModel that defines properties and comm
 ### 4.6.1 Start ASP.NET state service
 1. Run `services.msc` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_1.png" width="25%" >
 
 1. In *Services* window, right-click *ASP.NET state service* and select *Start*.
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_2.png" width="25%" >
 
 1. Confirm that the status of ASP.NET state services has been changed to *Started*.
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_3.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_3.png" width="25%" >
 
 ### 4.6.2 Debug the sample application
 1. In *Solution Explorer*, right-click `SPA_Sample` project and click *Properties*.
@@ -1437,32 +1437,32 @@ Perform the following steps to create ViewModel that defines properties and comm
     - Start Action: Spacific Page
     - Page: Order
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_1.png" width="50%" >
 
 1. Debug the sample application with Visual Studio.
 
 1. Confirm that the List of orders is displayed.
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_2.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_2.png" width="50%" >
 
 1. Click the particular Order ID in the List of Orders and confirm that the Order Summary and Order Details information are displayed for selected Order ID.
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_3.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_3.png" width="50%" >
 
 1. Click the Edit link to update the Order Summary and particular Order Details information.
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_4.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_4.png" width="25%" >
 
     *Note: *  
     If the value of *Ship Region* is null, Open Touryo error occurs during the update record. So, select the order information that the value of *Ship Region* is not null. To enable update record in any cases, modify sql file generated in section 4.3.1. For details, refer Open Touryo user guide (Dynamic Parameterized Query Analytical Tool version).
 
 1. Confirm that the update screen of Order Summary and Order Details information are displayed. Edit the fields of Order Summary and Order Details information and click *Update Order Information*.
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_5.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_5.png" width="50%" >
 
 1. Confirm that the Order Summary and Order Details information are updated with the succes message.
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_6.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_6.png" width="50%" >
 
 ### 4.6.3 Confirm trace log
 1. Open log file - `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` (where, yyyy-mm-dd is executed date) in Notepad.

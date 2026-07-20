@@ -35,7 +35,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework.
 
-<img src="./images/3CS/ClassDiagram.png" width="75%" >  
+<img src="./images/tutorial/3CS/ClassDiagram.png" width="75%" >  
 Figure 1-1 Class diagram of Open Touryo framework
 
 This tutorial explains how to create Screen / Business logic class / Data access class to be implemented by developer according to Class configuration diagram - Figure 1-1.
@@ -71,7 +71,7 @@ Next, set up Open Touryo Template Base and database.
 Users of this tutorial can practice by adding screen or logic to the sample program that bundled with Open Touryo template base.
 Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the Screen transition diagram of the tutorial.
 
-<img src="./images/3CS/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/3CS/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1 Configuration of sample program
 
@@ -83,7 +83,7 @@ When the exercise of this tutorial is completed, three types of class, indicated
 |Common DAO|DAO class that is provided by Open Touryo framework. This class is used when D layer auto generation tool can not be used, such as the case of obtaining the result based on joined tables.|
 |DAO summary class|Facade class in D layer. This class is used for summarizing requests from business logic class when using multiple DAO classes in one transaction.|
 
-<img src="./images/3CS/ScreenTransitionDiagram.png" width="50%">
+<img src="./images/tutorial/3CS/ScreenTransitionDiagram.png" width="50%">
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -99,7 +99,7 @@ The following section describes development flow using Open Touryo framework.
 ### 4.2.1 Create Parameter Value class
 1. Select `WSIFType_sample` project in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
 
 1. Add new class named `OrderParameterValue.vb`.
 
@@ -183,39 +183,39 @@ Perform the following steps to generate data access class and SQL files that imp
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_2.png" width="25%" >
 
     Click *Close* to close the dialog box.
 1. Click *Get Table List*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_3.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 1. Tables and views in *Northwind* database are shown in list box. Since *Orders* table and *Order Details* table will be used in this tutorial, select all tables and views except *Order* table and *Order Details* table, and click *Delete*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_4.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Order* table and *Order Details* table, and click *Load*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_5.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_6.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_6.png" width="50%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_7.png" width="15%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_8.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_8.png" width="50%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - Language: VB
@@ -224,24 +224,24 @@ Perform the following steps to generate data access class and SQL files that imp
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_9_VB.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_9_VB.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_10.png" width="15%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_10.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_11.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
 1. To add generated data access class to sample program, select `Dao` folder in `WSServer_sample` project in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
-    <img src="./images/3CS/ScreenCapture_4_5_1_12.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_1_12.png" width="25%" >
 
 1. In the *Add Existing Item* screen, select `DaoOrders.vb` and `DaoOrder_Details.vb` in `C:\root` folder. Click *Add*.
 
@@ -278,7 +278,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Select `Dao` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
 
 1. Add class named `ConsolidatedLayerD.vb`.
 
@@ -419,7 +419,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ## 4.4 Create business logic class
 1. Select `Business` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_3_1_1.png" width="25%" >
 
 1. Add class named `OrdersLogic.vb`.
 
@@ -523,7 +523,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ### 4.5.2 Update reference settings
 1. In the *Solution Explorer*, right-click `ASPNETWebService` project and click *Add reference*.
 
-    <img src="./images/3CS/ScreenCapture_4_5_2_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_5_2_1.png" width="25%" >
 
 1. Add the references to `WSIFType_sample.dll` and `WSServer_sample.dll` in `C:\root\programs\VB\Samples\WS_sample\WSServer_sample\bin\Release` folder.
 
@@ -577,13 +577,13 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ### 4.7.2 Create orders list form
 1. In Visual Studio, click *Project* -> *Add Windows Forms* in toolbar.
 
-    <img src="./images/3CS/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add new windows form named `OrdersForm.vb`.
 
 1. Add Button control and DataGridView control to OrdersForm.vb as following image.
 
-    <img src="./images/3CS/ScreenCapture_4_2_1_2.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_2_1_2.png" width="50%" >
 
     Set the properties respectively as follows:
     - Button
@@ -601,7 +601,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Add two Label controls, two DataGridView controls and Button control to `OrderDetailsForm` as following image.
 
-    <img src="./images/3CS/ScreenCapture_4_2_2_1.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_2_2_1.png" width="50%" >
 
     Set it as below respectively.
     - Label (Upper part)
@@ -618,7 +618,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ### 4.7.4 Implement code behind of order list form
 1. In the *Solution Explorer*, right-click `OrdersForm.vb` and select *View Code* option.
 
-    <img src="./images/3CS/ScreenCapture_4_7_1_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_7_1_1.png" width="25%" >
 
 1. Add the following namespaces to OrdersForm.vb to import the classes provided by Open Touryo, and parameter and return value class and business logic class.
 
@@ -839,21 +839,21 @@ Perform the following steps to display `OrdersForm.vb` when the sample applicati
 
 1. At the login form, enter the arbitrary alphanumeric characters. (By default, the password authentication is not executed.)
 
-    <img src="./images/3CS/ScreenCapture_4_9_2_1.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_9_2_1.png" width="25%" >
 
     Click *ログイン* (*Login* in Japanese).
 
 1. Confirm that the order information is displayed. Select any row and click *Display order details*.
 
-    <img src="./images/3CS/ScreenCapture_4_9_2_2.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_9_2_2.png" width="50%" >
 
 1. Confirm that order information and order details information are displayed. Edit order information and order details information. (OrderId, CustomerId, EmployeeId and ProductId cannot be edited) Click *Update order information*.
 
-    <img src="./images/3CS/ScreenCapture_4_9_2_3.png" width="50%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_9_2_3.png" width="50%" >
 
 1. Confirm that the message "Updated database successfully" is shown. Click *OK*.
 
-    <img src="./images/3CS/ScreenCapture_4_9_2_4.png" width="25%" >
+    <img src="./images/tutorial/3CS/ScreenCapture_4_9_2_4.png" width="25%" >
 
 1. Execute the following command and confirm that database is updated successfully. In the following command, replace order number (OrderId) that has been selected in previous step from [Selected order no.].
 

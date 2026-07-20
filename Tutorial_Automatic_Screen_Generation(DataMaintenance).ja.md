@@ -36,7 +36,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open 棟梁のクラス構成図を図 1-1 に示します。
 
-<img src="./images/JOINTABLE/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/JOINTABLE/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open 棟梁のクラス構成図
 
@@ -44,7 +44,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 
 データメンテナンス画面自動生成機能の概要を、以下に示します。
 
-<img src="./images/JOINTABLE/DataMaintainance.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/DataMaintainance.png" width="50%" >
 
 # 2. <a name="environment"></a>環境設定
 本チュートリアルでは、以下の環境を前提としています。
@@ -260,11 +260,11 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Visual Studio 2015 向け Open 棟梁テンプレート・ベースに付属のサンプルプログラムにデータメンテナンス画面自動生成機能で生成した画面・ロジックを追加・改修する形で演習を行います。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/JOINTABLE/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/JOINTABLE/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1 サンプルプログラムの構成図
 
-<img src="./images/JOINTABLE/ScreenTransitionDiagram.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenTransitionDiagram.png" width="50%" >
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -279,40 +279,40 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - プルダウン: 概要情報
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_3.png" width="50%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 1. 本チュートリアルでは、「Categories」「Products」「TABL1 ～ TABL6」テーブルを使用します。これらのテーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_4.png" width="50%" >
 
 1. リスト内の項目が、以下の図のようになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_6.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_6.png" width="25%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_7.png" width="15%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_7.png" width="15%" >
 
 1. 「STEP2へ遷移」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_8.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_8.png" width="25%" >
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -320,15 +320,15 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_9.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_9.png" width="50%" >
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_10.png" width="15%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_10.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_11.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_11.png" width="50%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
@@ -337,7 +337,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 
 `C:\root\files\resource\Sql` に、自動生成された SQL ファイル、 XML ファイルをコピーします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_2_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_2_1.png" width="50%" >
 
 # 5. <a name="exercise1"></a>演習 1: データメンテナンス画面の生成
 Open 棟梁のデータメンテナンス画面自動生成機能の利用方法 (ツールの使用方法、クラスのカスタマイズ方法、実行結果の確認方法) を、順を追って説明します。
@@ -405,7 +405,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. DPQuery_Tool が起動し、下の図のような画面が表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_1.png" width="50%" >
 
 1. 以下のように設定し、「接続」ボタンをクリックします。
     - データプロバイダ: SQL Server - sqlClient
@@ -415,21 +415,21 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. 「開く」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_2.png" width="25%" >
 
 1. ファイルを開くダイアログで、4.2.1 項で作成した `DaoCategories_Products_JOIN_S2_Select.xml` を選択します。
 
 1. ツール画面中央に、`DaoCategories_Products_JOIN_S2_Select.xml` ファイルの内容が表示されることを確認し、「クエリ実行」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_3.png" width="50%" >
 
 1. 以下の図のようなメッセージボックスが表示され、クエリの実行に成功したことを確認し、「OK」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_4.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_4.png" width="25%" >
 
 1. 「結果Table1」画面が開き、クエリの実行結果が表示されることを確認し、「Generate」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_5.png" width="50%" >
 
 1. 「結合SELECT文をするための画面を生成する」画面が表示されるので、以下のように設定し、「ステップ２」タブをクリックします。
     - D層定義情報ファイル: C:\root\Info2.csv
@@ -437,53 +437,53 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
     - 出力ファイル: C:\root\files\AutoGeneratedFiles
     - 上記以外はデフォルトのまま
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_6.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_6.png" width="50%" >
 
 1. データプロバイダとして、「SQL Server Client」が選択されていることを確認し、「－ Dao・SQL、DTOファイルを生成します －1」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_7.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_7.png" width="50%" >
 
 1. 以下の図のようなメッセージボックスが表示され、画面の生成に成功したことを確認し、「OK」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_8.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_8.png" width="25%" >
 
 1. 出力先として指定したフォルダーに、データメンテナンス画面が生成されていることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
 
 ### 5.1.4 データメンテナンス画面の配置
 1. `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln` を開きます。
 
 1. 4.2.2 項で生成したデータメンテナンス画面をすべてコピーします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_1.png" width="50%" >
 
 1. ソリューション エクスプローラーで、`Aspx\sample\3Tier` フォルダーを右クリックし、「貼り付け」を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_2.png" width="25%" >
 
 1. `3Tier` フォルダーに、データメンテナンス画面が追加されたことを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_3.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_3.png" width="25%" >
 
     【注意】  
     DPQuery_Tool のデータメンテナンス画面自動生成機能を使用すると、HTML コードを記述する ASPX ファイルと、そのコードビハインドを記述する C# ファイルが生成されます。Web アプリケーション プロジェクトの場合、これらの他に Visual Studio のデザイナーが出力するコードである「.designer.cs」というファイルが必要になります。Open 棟梁テンプレート・ベースに含まれる Web アプリケーションのサンプルプロジェクトも Web アプリケーション プロジェクトのため、この「.designer.cs」ファイルを追加する必要があります。
 
 1. ソリューション エクスプローラーで、プロジェクト名の部分を右クリックし、「Web アプリケーションに変換」を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
 
 1. 以下の図のような確認ダイアログが表示されますので、「はい」をクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_5.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_5.png" width="25%" >
 
 1. `3Tier` フォルダーの下に、「.designer.cs」ファイルが生成されていることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_6.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_6.png" width="25%" >
 
 1. ソリューション エクスプローラーで、`Aspx\sample\3Tier\Categories_Products_JOIN_Screen_ConditionalSearch.aspx` を右クリックし、「スタート ページに設定」を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_7.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_7.png" width="25%" >
 
 1. アプリケーションをビルドします。
 
@@ -491,11 +491,11 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 ### 5.2.1 ASP.NET 状態サービスの開始
 1. スタートメニューの「プログラムとファイルの検索」ボックスから、 `services.msc` を実行します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_1_1.png" width="25%" >
 
 1. サービス画面から「ASP.NET 状態サービス」を右クリックし、「開始」を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_1_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_1_2.png" width="25%" >
 
     【注意】  
     初期状態では、「ASP.NET 状態サービス」のスタートアップの種類は「無効」になっています。このため、ASP.NET 状態サービスのプロパティ画面から、スタートアップの種類を「手動」などに変える必要があります。
@@ -507,11 +507,11 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
     - ユーザID: 空でない任意の文字列
     - パスワード: 任意の文字列 (空でもよい)
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
 
 1. 以下の図のような画面が表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_2.png" width="25%" >
 
 1. ここで、検索条件を入力し、「Search Result」ボタンをクリックすると、画面の下部に結果が表示されます。この画面の仕様は以下のとおりです。
 
@@ -522,7 +522,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. 全件検索の結果が表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_3.png" width="50%" >
 
     【メモ】  
     上の図のように、主キーとして設定されている列 (今回のサンプルでは、Catetories テーブルの CategoryID 列および Products テーブルの ProductID 列) はグレーアウトされ、編集不可となります。
@@ -531,28 +531,28 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. CategoryID 列が 1 のレコードのみが表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_4.png" width="50%" >
 
 1. 次に、AND 検索の確認として、CategoryID に 1 を、ProductID に 2 を入力して、「Search Result」ボタンをクリックします。
 
 1. AND 検索が実行され、CategoryID が 1 で、かつ ProductID が 2 のレコードのみが表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_5.png" width="50%" >
 
 ### 5.2.3 詳細画面の動作確認
 1. 4.3.2 項の手順を実行後、結果セットの「Select」ボタンをクリックします。
 
 1. 以下の図のような画面が表示されることを確認し、「Edit Record」ボタンをクリックします。(初期状態では、図のようにすべての項目が編集不可となります)
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_1.png" width="25%" >
 
 1. 主キー列以外が編集可能になったことを確認し、いくつかの項目を編集し、「Update Record」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_2.png" width="25%" >
 
 1. データベースの更新に成功すると、以下の図のように「n Table Data Updated Successfully」と表示されます。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_3.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_3.png" width="25%" >
 
     【メモ】  
     ここで、内部的には Products テーブルに対する更新と、Categories テーブルに対する更新がそれぞれ行われます。このことは、Open 棟梁の SQL トレースログでも確認できます。
@@ -567,7 +567,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 ### 5.2.4 バッチ更新画面の動作確認
 1. ソリューション エクスプローラーで、`Aspx\sample\3Tier\Categories_Products_JOIN_Screen_SearchAndUpdate.aspx` を右クリックし、「スタート ページに設定」を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_1.png" width="25%" >
 
 1. アプリケーションをデバッグ実行します。
 
@@ -575,11 +575,11 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
     - ユーザID: 空でない任意の文字列
     - パスワード: 任意の文字列 (空でもよい)
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
 
 1. 以下の図のような画面が表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_2.png" width="25%" >
 
 1. ここで、検索条件を入力し、「Search Record」ボタンをクリックすると、画面の下部に結果が表示されます。この画面の仕様は以下のとおりです。
 
@@ -590,14 +590,14 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. 以下の図のように、検索結果が表示されることを確認します。レコードの値を更新する場合は、テキストボックスに新しい値を入力して「Update」リンクをクリックします。レコードを削除する場合は、削除したいレコードの「Delete」リンクをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_3.png" width="50%" >
 
     【メモ】  
     この段階では、まだデータベースへは変更内容は反映されていません。次の「Update the Result Set Using Batch Update」ボタンにより、変更内容がデータベースに反映されます。
 
 1. 「Update the Result Set Using Batch Update」ボタンが活性化されたことを確認し、「Update the Result Set Using Batch Update」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_4.png" width="50%" >
 
     【メモ】  
     4.3.3 項と同様、ここでも内部的には Products テーブルに対する更新と、Categories テーブルに対する更新がそれぞれ行われます。このことは、Open 棟梁の SQL トレースログでも確認できます。
@@ -612,7 +612,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 本節で使用するテーブルの関連を図 6-1 に示します。TABL3 テーブルの A 列は TABL2 テーブルの A 列を参照し、TABL2 テーブルの AX 列は TABL1 テーブルの A 列を参照しています。つまり、TABL1 テーブルと TABL2 テーブルでは、TABL1 テーブルが親であり、TABL2 テーブルが子となります。また、TABL2 テーブルと TABL3 テーブルでは、TABL2 テーブルが親であり、TABL3 テーブルが子となります。
 
-<img src="./images/JOINTABLE/ScreenCapture_6_1_1.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_1.png" width="50%" >
 
 図 6-1　テスト用テーブルの関連図 (ER図)
 
@@ -674,18 +674,18 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. ソリューション エクスプローラーで、`WebForms_Sample` を右クリックし、「Web アプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
 
 ### 6.1.4 削除処理のカスタマイズ
 1. ソリューション エクスプローラーで、`TABL1_TABL2_TABL3_JOIN_Screen_Detail.aspx.cs` を開きます。
 
 1. コードエディター上部のドロップダウンリストから、`UOC_btnDelete_Click` を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_1.png" width="50%" >
 
 1. `UOC_btnDelete_Click` メソッドが表示されることを確認します。さらに、`UOC_btnDelete_Click` メソッドの中で、「Delete the data from the XXXX table」と名前のつけられたコードブロックを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_2.png" width="25%" >
 
     【メモ】  
     この図では、上記の「XXXX」の部分が「TABL1」「TABL2」「TABL3」の順番になっています。これは、この順番にレコードの削除処理が実行されることを示しています。しかし、図 6-1 に示しましたように、TABL1 は TABL2 の親テーブルのため、基本的には子テーブルから順番に削除する必要があります。
@@ -693,18 +693,18 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 1. 削除処理の実行順序を、「TABL3」「TABL2」「TABL1」(子テーブルから親テーブルへ) になるように、コードを修正します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_3.png" width="50%" >
 
 1. 同様に、`TABL1_TABL2_TABL3_JOIN_Screen_SearchAndUpdate.aspx.cs` の「UOC_btnBatUpd_Click」メソッドも、削除処理の順番が「TABL3」「TABL2」「TABL1」になるようにコードを修正します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_4.png" width="50%" >
 
 ### 6.1.5 動作確認
 1. 4.3 節を参考に、`TABL1_TABL2_TABL3_JOIN_Screen_ConditionalSearch.aspx` をスタートページに指定し、デバッグ実行します。
 
 1. 任意のレコードを検索し、「Delete Record」をクリックし、「3 Data is Deleted from the table Successfully」のメッセージが表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_5_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_5_1.png" width="25%" >
 
 1. SQL トレースログを開き、「TABL3」「TABL2」「TABL1」の順番に削除処理が実行されていることを確認します。
 
@@ -719,7 +719,7 @@ Open 棟梁のデータメンテナンス画面自動生成機能の利用方法
 
 タイムスタンプを使用した、楽観的排他制御の仕組みを図 6-2 に示します。
 
-<img src="./images/JOINTABLE/ScreenCapture_6_2_1.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_1.png" width="50%" >
 
 図 6-2　楽観的排他制御の仕組み
 
@@ -727,7 +727,7 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 本節で使用するテーブルの関連を図 6-3 に示します。大きくは図 6-1 と変わりませんが、各テーブルに、タイムスタンプ値を格納するための「TimeStamp」列がある点が異なります。
 
-<img src="./images/JOINTABLE/ScreenCapture_6_2_2.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_2.png" width="50%" >
 
 図 6-3　テスト用テーブルの関連図 (ER図)
 
@@ -790,7 +790,7 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 ### 6.2.3 データメンテナンス画面の生成および配置
 1. 4.2.2 項を参考に、DPQuery_Tool を使用して、`DaoTABL4_TABL5_TABL6_JOIN_S2_Select.xml` の結果セットをもとにしたデータメンテナンス画面を生成します。ここで、楽観的排他制御のための処理も自動生成させるため、「ステップ２」タブで以下のように設定して、「－ Dao・SQL、DTOファイルを生成する －1」ボタンをクリックします。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_3_1.png" width="50%" >
 
     - タイムスタンプ列名: TimeStamp
     - 更新方法: SYSDATETIME()
@@ -800,14 +800,14 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 1. ソリューション エクスプローラーで、`WebForms_Sample` を右クリックし、「Webアプリケーションに変換」を選択し、「.designer.cs」ファイルが生成されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_3_2.png" width="25%" >
 
 ### 6.2.4 更新処理のカスタマイズ
 1. ソリューション エクスプローラーで、`TABL4_TABL5_TABL6_JOIN_Screen_SearchAndUpdate.aspx.cs` を開きます。
 
 1. コードエディター上部のドロップダウンリストから、`UOC_btnBatUpd_Click` を選択します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_4_1.png" width="50%" >
 
 1. 以下のコードを検索します。
 
@@ -847,19 +847,19 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 1. 任意のレコードの値を更新し、「Update Record」ボタンをクリックし、「3 Data is Deleted from the table Successfully」のメッセージが表示されることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_1.png" width="25%" >
 
 1. 次に、楽観的排他制御をテストするため、ブラウザを 2 つ起動し、同じレコードを参照させます。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_2.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_2.png" width="50%" >
 
 1. 片方のブラウザで値を更新します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_3.png" width="50%" >
 
 1. もう片方のブラウザで値を更新します。ただし、すでにそのレコードは他のブラウザ (ユーザー) によって更新されていますので、楽観的排他制御により、レコードが更新されないことを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_4.png" width="50%" >
 
 ## 6.3 値の関連チェックの実装
 業務要件によっては、更新する値の関連チェックが必要になる場合があります。たとえば、「開始日」「終了日」のカラムがあった場合、「終了日は開始日よりも後でなければならない」などです。本節では、自動生成されたメンテナンス画面に、値の関連チェックを追加する方法を紹介します。
@@ -956,7 +956,7 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 1. `UOC_RelatedCheck` メソッドにブレークポイントを置きます
  
-    <img src="./images/JOINTABLE/ScreenCapture_6_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_3_1.png" width="50%" >
 
 1. `TABL1_TABL2_TABL3_JOIN_Screen_Detail.aspx.cs` を開き、`UOC_btnUpdate_Click` メソッドおよび `UOC_btnDelete_Click` メソッドの中で、`_3TierEngine` クラスを参照している箇所を検索します。
 
@@ -976,4 +976,4 @@ Open 棟梁には、この楽観的排他制御を含む、データメンテナ
 
 1. レコード更新時に、ブレークポイントを設置した `UOC_RelatedCheck` メソッドでブレークすることを確認します。
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_3_2.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_3_2.png" width="50%" >

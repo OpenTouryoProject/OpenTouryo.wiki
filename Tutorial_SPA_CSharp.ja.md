@@ -33,7 +33,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open 棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET と比べて、SPA であっても、Open 棟梁既存の B 層、D 層部分の構成は変わりません。したがって、これまでに ASP.NET で Open 棟梁を利用したことのある開発者にとっては、B 層、D 層部分の開発ノウハウを活かすことができます。
 
-<img src="./images/SPA/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/SPA/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open 棟梁のクラス構成図
 
@@ -71,7 +71,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET �
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Open 棟梁テンプレート・ベースに付属のサンプルプログラムに、画面・ロジックを追加する形で演習を行っていきます。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/SPA/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/SPA/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1　サンプルプログラムの構成
 
@@ -83,7 +83,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET �
 |共通 DAO|Open 棟梁提供の DAO クラス。複数テーブルを結合した結果を取得する場合など、D 層自動生成ツールで自動生成できない処理を行う場合に利用する。|
 |DAO 集約クラス|D 層部分のファサードクラス。1 トランザクションで複数 DAO クラスを利用する場合に、B 層からのリクエストを集約させる場合に利用する。|
 
-<img src="./images/SPA/ScreenTransitionDiagram.png" width="50%">
+<img src="./images/tutorial/SPA/ScreenTransitionDiagram.png" width="50%">
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -95,7 +95,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. Visual Studio が起動し、Open 棟梁テンプレート・ベース（Visual Studio 2015 用）に付属のサンプルプログラムが開かれていることを確認してください。
 
-    <img src="./images/SPA/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 Model (引数クラス・戻り値クラス) の作成
 ### 4.2.1 引数クラスの作成
@@ -107,7 +107,7 @@ SPA では、図 1-1 に示しましたように、画面 (View) から JSON 形
 
 1. Visual Studio のソリューション エクスプローラーで `Codes\Common` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `OrderParameterValue.cs` という名前のクラスを追加します。
 
@@ -181,40 +181,40 @@ SPA では、図 1-1 に示しましたように、画面 (View) から JSON 形
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - プルダウン: 概要情報
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_3.png" width="50%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 
 1. Northwind データベース内のテーブル／ビューがリストに表示されます。本チュートリアルでは Orders テーブルと Order Details テーブルのみ使用しますので、Orders テーブル、Order Details テーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_4.png" width="50%" >
 
 1. リスト内の項目が、Orders テーブルと Order Details テーブルのみになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_5.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_6.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_6.png" width="50%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_7.png" width="15%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_7.png" width="15%" >
 
 1. 「STEP2へ遷移」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_8.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_8.png" width="50%" >
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -222,21 +222,21 @@ SPA では、図 1-1 に示しましたように、画面 (View) から JSON 形
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_9.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_9.png" width="50%" >
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_10.png" width="15%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_10.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_11.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_11.png" width="50%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
 1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`AppCode\sample\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_3_1_12.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_3_1_12.png" width="25%" >
 
 1. 既存項目の追加ダイアログで、`C:\root\DaoOrders.cs` と `C:\root\DaoOrder_Details.cs` ファイルを選択し、「追加(A)」ボタンをクリックします。
 
@@ -273,7 +273,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. Visual Studio のソリューション エクスプローラーで、`Logic\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `ConsolidatedLayerD.cs` という名前のクラスを追加します。
 
@@ -417,7 +417,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ## 4.4 Model (業務ロジッククラス) の作成
 1. Visual Studio のソリューション エクスプローラーで、`Logic\Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `OrdersLogic.cs` という名前のクラスを追加します。
 
@@ -607,7 +607,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. 先ほど定義した JSON データを格納するためのオブジェクトを作成します。ここで、定義した JSON データの名前と、プロパティの名前を合わせておくと、自動的に送信された JSON データがオブジェクトに格納されます。Visual Studio のソリューション エクスプローラーで、`Models` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_2_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_2_1_1.png" width="50%" >
 
 1. `WebApiOrderParams.cs` という名前のクラスを追加します。
 
@@ -671,13 +671,13 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. 次に、注文情報画面 (View) を表示するためのコントローラークラスを作成します。Visual Studio で、`Controllers` フォルダを右クリックし、「追加」-「コントローラー」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_1_1.png" width="50%" >
 
 1. コントローラーの追加ダイアログで、以下のように設定し、「追加」ボタンをクリックします。
     - コントローラー名: OrderController
     - テンプレート: 空の MVC コントローラー
 
-    <img src="./images/SPA/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_1_2.png" width="25%" >
 
 1. 次に、ViewModel からのリクエストを受け取り、業務ロジッククラスを呼び出す Web API コントローラークラスを作成します。`OrderController.cs` に以下のコードを追加し、Open棟梁が提供している名前空間をインポートします。
 
@@ -905,7 +905,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.5.2 ViewModel を追加
 1. Visual Studio のソリューション エクスプローラーで、`Scripts\app` フォルダを選択し、ツールバーの「プロジェクト(P)」-「新しい項目の追加(W)」を選択します。  
 
-    <img src="./images/SPA/ScreenCapture_4_5_2_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_2_1.png" width="25%" >
 
 1. `Order.viewmodel.js` という名前の JavaScript ファイルを追加します。
 
@@ -1132,7 +1132,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.5.3 Viewを追加
 1. `OrderController` クラスの Index メソッド (のどこか) で右クリックし、「ビューの追加」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_5_3_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_3_1.png" width="25%" >
 
 1. ビューの追加ダイアログで以下のように設定し、「追加」ボタンをクリックします。
     - ビュー名: Index
@@ -1141,7 +1141,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - 部分ビューとして作成する: チェックなし
     - レイアウトまたはマスターページを使用する: チェックあり
 
-    <img src="./images/SPA/ScreenCapture_4_5_3_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_5_3_2.png" width="25%" >
 
 1. 注文情報の一覧、および注文情報と注文詳細情報を表示し、注文情報と注文詳細情報を更新するようにビューを定義します。(ここでは、ViewModel に定義した、画面表示可・不可を判定用の CanDisplayOrders メソッド、CanDisplayOrderInfo メソッド、CanEditOrderInfo メソッドの結果をもとに、画面表示を切り替えています)
 
@@ -1404,15 +1404,15 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.6.1 Start ASP.NET state service
 1. スタートメニューの「プログラムとファイルの検索」ボックスで `services.msc` を実行します。
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_1.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_1.png" width="25%" >
 
 1. サービス画面から「ASP.NET 状態サービス」を右クリックし、「開始」を選択します。
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_2.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_2.png" width="25%" >
 
 1. 「ASP.NET 状態サービス」の状態が「開始」になったことを確認します。
 
-    <img src="./images/SPA/ScreenCapture_4_6_1_3.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_1_3.png" width="25%" >
 
 ### 4.6.2 Visual Studio によるデバッグ実行
 1. Visual Studio のソリューション エクスプローラーで、`SPA_Sample` プロジェクトを右クリックし、「プロパティ」を選択します。
@@ -1421,32 +1421,32 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - 開始動作: ページを指定する
     - ページ: Order
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_1.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_1.png" width="50%" >
 
 1. Visual Studio でサンプルプログラムをデバッグ実行します。
 
 1. 注文情報の一覧が表示されることを確認します。
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_2.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_2.png" width="50%" >
 
 1. Order ID 列のリンクをクリックし、選択した Order ID の注文情報と注文詳細情報が表示されることを確認します。
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_3.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_3.png" width="50%" >
 
 1. 注文詳細情報の「Edit」リンクをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_4.png" width="25%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_4.png" width="25%" >
 
     【注意】  
     ここで、「Ship Region」の値が NULL の場合、レコード更新時に Open 棟梁のエラーが発生します。したがって、ここでは、「Ship Region」が NULL でないデータを選択してください。「Ship Region」の値が NULL のデータに対しても更新可能にするには、4.3.1 項で自動生成した SQL ファイルを修正する必要があります。詳細については Open 棟梁の利用ガイド (動的パラメタライズドクエリ編) を参照してください。
 
 1. 注文情報と注文詳細情報の編集画面が表示されることを確認します。注文情報と注文詳細情報を編集し、「Update Order Information」ボタンをクリックします。
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_5.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_5.png" width="50%" >
 
 1. 以下のように、成功を示すメッセージが表示され、注文情報と注文詳細情報が更新されたことを確認する。
 
-    <img src="./images/SPA/ScreenCapture_4_6_2_6.png" width="50%" >
+    <img src="./images/tutorial/SPA/ScreenCapture_4_6_2_6.png" width="50%" >
 
 ### 4.6.3 トレースログの確認
 1. `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` をメモ帳などで開きます。(yyyy-mm-dd には、実行日付が入ります)

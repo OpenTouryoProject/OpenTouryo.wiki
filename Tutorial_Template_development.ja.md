@@ -34,7 +34,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open 棟梁のクラス構成図を図 1-1 に示します。図 1-1 のように、Open 棟梁のアーキテクチャは P 層 (Presentation) / B 層 (Business Logic) / D 層 (Data Access) の 3 層構造を基本とし、それぞれ Open 棟梁提供クラスを継承します。トランザクション管理や共通例外処理など、アプリケーションで共通的な処理を Open 棟梁側に任せることで、開発者は個別の業務処理の開発に注力できます。これにより、コーディング量の削減、および開発者のスキルによるコーディング品質のばらつきを抑えることができます。
 
-<img src="./images/TEMPLATE/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/TEMPLATE/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open棟梁のクラス構成図
 
@@ -81,7 +81,7 @@ Open 棟梁では、SQL Server 向けのテンプレート・ベース (テン�
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、図 3-1 のように、既存の Open 棟梁テンプレート・ベースから、DBMS に Oracle を用いた、Web 2 層 (ASP.NET) アプリケーション向けテンプレートを作成する形で演習を行います。Open 棟梁テンプレートの作成手順を表 3-1 に示します。
 
-<img src="./images/TEMPLATE/ScreenCapture_3_1.ja.png" width="75%" >
+<img src="./images/tutorial/TEMPLATE/ScreenCapture_3_1.ja.png" width="75%" >
 
 図 3-1　既存のテンプレート・ベースおよび本チュートリアルで作成するテンプレート (図中の数字は表 3-1 の項番に対応)
 
@@ -112,35 +112,35 @@ Open 棟梁では、SQL Server や Oracle などの DBMS 向けのデータア�
 
 1. ソリューションエクスプローラーで、`AllComponent` ソリューションを右クリックし、「追加(D)」-「既存のプロジェクト(E)」を選択します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_1.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_1.png" width="50%" >
 
 1. 既存プロジェクトの追加ダイアログで、`C:\root\programs\C#\Frameworks\Infrastructure\Public\Db\DamOraOdp\DamOraOdp.csproj` を選択し、Oracle 向けのデータアクセス部品をソリューションに追加します。
 
 1. ソリューションエクスプローラーで、`DamOraOdp` プロジェクトの「参照設定」-「Oracle.DataAccess」を削除します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_2.png" width="25%" >
 
 1. ソリューションエクスプローラーで、`DamOraOdp` プロジェクトを右クリックし、「参照の追加(R)」を選択します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_3.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_3.png" width="25%" >
 
 1. 参照するファイルの選択ダイアログで、ODAC インストールフォルダ内の Oracle.DataAccess.dll を選択し、「追加」ボタンをクリックします。
 
 1. Oracle.DataAccess.dll にチェックが入っていることを確認し、「OK」ボタンを押下します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_4.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_4.png" width="50%" >
 
 1. ソリューション エクスプローラーから、`Business` プロジェクトを右クリックし、「参照の追加(R)」を選択します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_5.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_5.png" width="25%" >
 
 1. 参照マネージャーダイアログで、「ソリューション」を選択し、一覧の中から、先ほど追加した「DamOraOdp」にチェックを入れて「OK」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_6.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_6.png" width="50%" >
 
 1. ソリューション エクスプローラーから、`Business` プロジェクトの `Business\MyFcBaseLogic.cs` を開きます。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_7.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_7.png" width="25%" >
 
 1. `MyFcBaseLogic.cs` の「データ プロバイダ選択」region を、以下のように編集します。
 
@@ -163,7 +163,7 @@ Open 棟梁では、SQL Server や Oracle などの DBMS 向けのデータア�
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Open 棟梁のフレームワーク本体をビルドします。
     1. `C:\root\programs\C#\1_DeleteDir.bat` を実行し、Open 棟梁のフレームワーク本体のアセンブリファイル格納フォルダを削除します。
@@ -182,11 +182,11 @@ Open 棟梁では、SQL Server や Oracle などの DBMS 向けのデータア�
 
 1. ソリューション エクスプローラーで、`Business.RichClient` プロジェクトを右クリックし、「参照の追加(R)」を選択します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_3_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_3_1.png" width="25%" >
 
 1. 参照マネージャーダイアログで、`C:\root\programs\C#\Frameworks\Infrastructure\Build\DamOraOdp.dll` を追加します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_3_2.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_3_2.png" width="50%" >
 
 1. 4.1.2 項と同様、`Business.RichClient` プロジェクトの `Business\MyFcBaseLogicTEMPLATE.cs` の「データ プロバイダ選択」region を、Oracle のデータアクセス部品を使用するように書き換えます。
 
@@ -197,7 +197,7 @@ Open 棟梁では、SQL Server や Oracle などの DBMS 向けのデータア�
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. 再度 `C:\root\programs\C#\3_Build_Framework.bat` を実行し、Open 棟梁のフレームワーク本体 (リッチクライアント部分) をビルドします。今度は、フレームワーク本体、リッチクライアント向けフレームワークともにビルドが通ることを確認します。
 
@@ -208,11 +208,11 @@ Open 棟梁では、SQL Server や Oracle などの DBMS 向けのデータア�
 
 1. ソリューション エクスプローラーで、`DPQuery_Tool` プロジェクトを右クリックし、「参照の追加(R)」を選択します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_4_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_4_1.png" width="25%" >
 
 1. 参照マネージャーダイアログで、`Oracle.DataAccess.dll`、`DamOraOdp.dll` を追加します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_4_2.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_4_2.png" width="50%" >
 
 1. ソリューション エクスプローラーから、`DummyDaps.cs` を開き、`DamOraOdp` クラス部分、`Oracle.DataAccess.Client` 名前空間部分を削除またはコメントアウトします。
 
@@ -221,7 +221,7 @@ Open 棟梁は SQL Server や Oracle など、複数の DBMS をサポートし�
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 ### 4.1.5 Open 棟梁データアクセス部品の差し替え (D 層自動生成ツール)
 1. `C:\root\programs\C#\Frameworks\Tools\DaoGen_Tool\DaoGen_Tool.sln` を開きます。
@@ -230,7 +230,7 @@ Open 棟梁は SQL Server や Oracle など、複数の DBMS をサポートし�
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. `C:\root\programs\C#\4_Build_Framework_Tool.bat` を実行し、Open 棟梁付属のツールをビルドします。
 
@@ -324,7 +324,7 @@ protected override void UOC_AfterQuery(string sql)
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. `C:\root\programs\C#\3_Build_Framework.bat` を実行し、Open 棟梁のフレームワーク本体をビルドします。
 
@@ -367,7 +367,7 @@ Open 棟梁のフレームワーク本体およびサンプルプログラムは
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. `C:\root\programs\C#\10_Build_WebApp_sample.bat` を実行し、サンプルプログラムをビルドします。
 
@@ -381,37 +381,37 @@ Open 棟梁のフレームワーク本体およびサンプルプログラムは
     - 接続文字列: Oracle データベースへの接続文字列
     - プルダウン: 概要情報
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_1.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_3.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_3.png" width="50%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 
 1. SHIPPERS テーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_4.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_4.png" width="50%" >
 
 1. リスト内の項目が、SHIPPERS テーブルのみになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_5.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_6.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_6.png" width="50%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_7.png" width="15%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_7.png" width="15%" >
 
 1. 「STEP2へ遷移」ボタンをクリックします。
 
@@ -421,20 +421,20 @@ Open 棟梁のフレームワーク本体およびサンプルプログラムは
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_8.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_8.png" width="50%" >
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_9.png" width="15%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_9.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_10.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_10.png" width="25%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがあります。（詳しくは Open 棟梁の説明書をご覧ください）
 
 1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。  
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_11.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_11.png" width="25%" >
 
 1. 既存項目の追加ダイアログで、`C:\root\DaoSHIPPERS.cs` ファイルを選択し、「追加(A)」ボタンをクリックします。
 
@@ -450,7 +450,7 @@ Open 棟梁のフレームワーク本体およびサンプルプログラムは
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. `C:\root\programs\C#\10_Build_WebApp_sample.bat` を実行し、サンプルプログラムをビルドします。
 
@@ -486,7 +486,7 @@ Open 棟梁適用プロジェクトの処理方式に従い、アプリケーシ
 
 1. ツールバーの「すべてを保存」アイコンをクリックし、変更内容を保存します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. `C:\root\programs\C#\10_Build_WebApp_sample.bat` を実行し、サンプルプログラムをビルドします。
 
@@ -497,19 +497,19 @@ Open 棟梁適用プロジェクトの処理方式に従い、アプリケーシ
     - ユーザID: 空でない任意の文字列
     - パスワード: 任意の文字列 (空でもよい)
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_1.png" width="25%" >
 
 1. メニュー画面が表示されるので、「ノーマル」リンクをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_2.png" width="25%" >
 
 1. サンプル画面で、画面下部の「件数取得」ボタンをクリックします。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_3.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_3.png" width="50%" >
 
 1. メッセージエリアにデータ件数が表示され、正常にデータベースにアクセスできていることを確認します。
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_4.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_4.png" width="25%" >
 
 1. `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` をメモ帳などで開きます。(yyyy-mm-dd には、実行日付が入ります)
 

@@ -34,7 +34,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework. Open Touryo is implemented with three-tier architectures, that is presentation tier, business logic tier, and data access tier. And Open Touryo provides the *parent class* for each tiers. By implementing the common logic for application in the *parent class*, developers can focus their attention on implementing the individual business logic. Therefore, Open Touryo reduces the coding quantity and suppress variation in coding quality due to the skills of the developers.
 
-<img src="./images/TEMPLATE/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/TEMPLATE/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class diagram of Open Touryo framework
 
@@ -84,7 +84,7 @@ Next, set up Open Touryo Template Base and database.
 # <a name="about"></a>3. Exercises in this tutorial
 As shown in figure 3-1, this tutorial describes how to customize template base and develop the template for the project that is ASP.NET two-tier application and uses Oracle database. Table 3-1 shows the development procedure of the template.
 
-<img src="./images/TEMPLATE/ScreenCapture_3_1.png" width="75%" >
+<img src="./images/tutorial/TEMPLATE/ScreenCapture_3_1.png" width="75%" >
 
 Figure 3-1　Original template base and template that will be developed in this tutorial (Each numbers in this figure correspond to the numbers in table 3-1)
 
@@ -115,35 +115,35 @@ Open Touryo provides the data access parts using various DBMS, such as SQL Serve
 
 1. Right-click `AllComponent` solution in the *Solution Explorer*, and select *Add* -> *Existing project*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_1.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_1.png" width="50%" >
 
 1. Select `C:\root\programs\C#\Frameworks\Infrastructure\Public\Db\DamOraOdp\DamOraOdp.csproj` in *Add existing project* dialog to add the data access part using Oracle to solution.
 
 1. Remove *References* -> *Oracle.DataAccess* in `DamOraOdp` project in the *Solution Explorer*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_2.png" width="25%" >
 
 1. Right-click `DamOraOdp` project in the *Solution Explorer* and select *Add reference*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_3.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_3.png" width="25%" >
 
 1. In *Select files* dialog, select `Oracle.DataAccess.dll` in ODAC installation folder and click *Add*.
 
 1. Confirm that `Oracle.DataAccess.dll` is checked and click *OK*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_4.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_4.png" width="50%" >
 
 1. Right-click `Business` project in the *Solution Explorer* and select *Add reference*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_5.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_5.png" width="25%" >
 
 1. In *Reference Manager* dialog, select *Solution* and check `DamOraOdp`. Click *OK*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_6.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_6.png" width="50%" >
 
 1. Open `Business\MyFcBaseLogic.cs` in `Business` project in the *Solution Explorer*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_7.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_7.png" width="25%" >
 
 1. Modify the *データ プロバイダ選択* region in `MyFcBaseLogic.cs` as follows.
 
@@ -166,7 +166,7 @@ Open Touryo provides the data access parts using various DBMS, such as SQL Serve
 
 1. Click `Save All` icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Build Open Touryo framework.
     1. Run `C:\root\programs\C#\1_DeleteDir.bat` to remove the folders for storing the assemblies of Open Touryo framework.
@@ -185,11 +185,11 @@ Next, replace the data access part that is used by rich client framework to the 
 
 1. Right-click `Business.RichClient` project in the *Solution Explorer* and select *Add references*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_3_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_3_1.png" width="25%" >
 
 1. Add `C:\root\programs\C#\Frameworks\Infrastructure\Build\DamOraOdp.dll` in *Reference Manager* dialog.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_3_2.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_3_2.png" width="50%" >
 
 1. In the same way to section 4.1.2, rewrite *データ プロバイダ選択* region in `Business\MyFcBaseLogicTEMPLATE.cs` in `Business.RichClient` project to use the data provider using Oracle.
 
@@ -200,7 +200,7 @@ Next, replace the data access part that is used by rich client framework to the 
 
 1. Click *Save All* icon in toolbar to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Run `C:\root\programs\C#\3_Build_Framework.bat` again to build rich client framework. Confirm that the builds of Open Touryo framework and rich client framework finish successfully.
 
@@ -211,11 +211,11 @@ Next, replace the data access part that is used by the tools bundled in Open Tou
 
 1. Right-click `DPQuery_Tool` project in the *Solution Explorer*, select *Add references*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_4_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_4_1.png" width="25%" >
 
 1. Add `Oracle.DataAccess.dll` and `DamOraOdp.dll` in *Reference Manager* dialog.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_4_2.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_4_2.png" width="50%" >
 
 1. Open `DummyDaps.cs` in the *Solution Explorer* and comment out or remove `DamOraOdp` class part and `Oracle.DataAccess.Client` namespace part.
 
@@ -224,7 +224,7 @@ Open Touryo supports the various DBMSs, such as SQL Server and Oracle. So Open T
 
 1. Click *Save All* icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 ### 4.1.5 Open Replace Open Touryo data access part (D layer auto generation tool)
 1. Open `C:\root\programs\C#\Frameworks\Tools\DaoGen_Tool\DaoGen_Tool.sln`.
@@ -233,7 +233,7 @@ Open Touryo supports the various DBMSs, such as SQL Server and Oracle. So Open T
 
 1. Click *Save All* icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Run `C:\root\programs\C#\4_Build_Framework_Tool.bat` to build the tools bundled in Open Touryo.
 
@@ -326,7 +326,7 @@ When finishing implementing common logic, build framework and tools.
 
 1. Click *Save All* icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Run `C:\root\programs\C#\3_Build_Framework.bat` to build Open Touryo framework.
 
@@ -369,7 +369,7 @@ As mentioned in section 1, in the development using Open Touryo, developers prog
 
 1. Click *Save All* icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Run `C:\root\programs\C#\10_Build_WebApp_sample.bat` to build sample program.
 
@@ -383,37 +383,37 @@ Change the data provider that is used in original sample program to ODP.NET.
     - Connection string: Connection string to Oracle database
     - Drop down list: Summary
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_1.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_2.png" width="25%" >
 
 Click *Close* to close the dialog box.
 
 1. Click *Get Table List*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_3.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 
 1. Select tables except *SHIPPERS*, click *Delete* button.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_4.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *SHIPPERS* table, and click *Load*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_5.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_6.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_6.png" width="50%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_7.png" width="15%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
@@ -423,24 +423,24 @@ Click *Close* to close the dialog box.
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_8.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_8.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_9.png" width="15%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_9.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_10.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_10.png" width="25%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
 1. To add generated data access class to sample program, select `Dao` folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_4_11.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_4_11.png" width="25%" >
 
 1. In the *Add Existing Item* screen, select `DaoSHIPPERS.cs` and `DaoOrder_Details.cs` in `C:\root` folder. Click *Add*.
 
@@ -457,7 +457,7 @@ Click *Close* to close the dialog box.
 
 1. Click *Save All* icon to save changes.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_1_2_8.png" width="25%" >
 
 1. Run `C:\root\programs\C#\10_Build_WebApp_sample.bat` to build sample program.
 
@@ -500,19 +500,19 @@ Set properties in application configuration file (web.config or app.config) acco
     - ユーザID (*User Id* in Japanese): Arbitrary string, *NOT* allowed empty string
     - パスワード (*Password* in Japanese): Arbitrary string, allowed empty string
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_1.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_1.png" width="25%" >
 
 1. Since menu screen is shown, click *ノーマル* (*Normal* in Japanese).
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_2.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_2.png" width="25%" >
 
 1. Click *件数取得* (*Get record count* in Japanese) button in sample screen.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_3.png" width="50%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_3.png" width="50%" >
 
 1. Confirm that the record count is shown in message area and sample program accesses to Oracle database successfully.
 
-    <img src="./images/TEMPLATE/ScreenCapture_4_6_4.png" width="25%" >
+    <img src="./images/tutorial/TEMPLATE/ScreenCapture_4_6_4.png" width="25%" >
 
 1. Open log file - `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` (where, yyyy-mm-dd is executed date) in Notepad.
 

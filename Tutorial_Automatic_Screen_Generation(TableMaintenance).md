@@ -47,13 +47,13 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework.
 
-<img src="./images/TABLEMAINTENANCE/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class diagram of Open Touryo framework
 
 This tutorial describes how to use *screen generator* to generate table maintenance screen. The following figure shows the overview of the feature of *screen generator*.
 
-<img src="./images/TABLEMAINTENANCE/TableMaintainance.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/TableMaintainance.png" width="50%" >
 
 # 2. <a name="environment"></a>Set up the environment
 The followings are the prerequisites for this tutorial.
@@ -92,11 +92,11 @@ Next, set up Open Touryo Template Base and database.
 Users of this tutorial can practice by adding screen and logic, generated with *screen generator*, to the sample program that bundled with Open Touryo template base.
 Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the Screen transition diagram of the tutorial.
 
-<img src="./images/TABLEMAINTENANCE/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/TABLEMAINTENANCE/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1 Configuration of sample program
 
-<img src="./images/TABLEMAINTENANCE/ScreenTransitionDiagram.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ScreenTransitionDiagram.png" width="50%" >
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -112,42 +112,42 @@ First, this chapter describes the basic usage of *screen generator*.
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_2.png" width="25%" >
 
     Click *Close* to close the dialog box.
 
 1. Click *Get Table List*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_3.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_3.png" width="25%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 
 1. Tables and views in *Northwind* database are shown in list box. Since *Products* table, *Categories* table, and *Supplier* table will be used in this tutorial, select all tables and views except *Products* table, *Categories* table, and *Supplier* table, and click *Delete*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_4.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Products* table, *Categories* table, and *Supplier* table, and click *Load*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_5.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_6.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_6.png" width="25%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_7.png" width="15%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_7.png" width="15%" >
 
 ### 4.1.2 Generate data access class, sql files, and table maintenance screens
 1. Click *Go to STEP 2*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_8.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_8.png" width="25%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - D layer definition file: C:\root\Info.csv
@@ -155,7 +155,7 @@ First, this chapter describes the basic usage of *screen generator*.
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_9.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_9.png" width="50%" >
 
 1. Click *Options*.
 
@@ -163,17 +163,17 @@ First, this chapter describes the basic usage of *screen generator*.
     - Select Data Provider: SQL Server Client
     - Generate table maintenance screen: *Set checked*
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_9_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_9_2.png" width="50%" >
 
 1. Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_10.png" width="15%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_10.png" width="15%" >
 
 1. Confirm that data access classes, sql files, and table maintenance screens are generated in `C:\root` folder.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_11.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are sql files. (For more details, refer to the Open Touryo framework user guide)
@@ -228,7 +228,7 @@ By default, all columns are freely editable. However, foreign key column should 
 1. Change the controls for *SupplierID* column and *CategoryID* column to dropdown list.
     1. Find the controls for *SupplierID* column and *CategoryID* column.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_2_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_2_1.png" width="50%" >
 
     The controls for *SupplierID* column and *CategoryID* column are implemented in four areas, that is *AND = 条件* area, *AND Like 条件* area, *OR = 条件* area, and *OR Like 条件* area. For example, in *AND = 条件* area, the controls are implemented as follows.
 
@@ -256,7 +256,7 @@ By default, all columns are freely editable. However, foreign key column should 
         </tr>
         ```
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_2_2.png" width="25%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_2_2.png" width="25%" >
 
     1. Same as the above, change the controls to *WebCustomDropDownList* in *AND Like 条件* area, *OR = 条件* area, and *OR Like 条件* area.
 
@@ -553,15 +553,15 @@ Here, *Products* table fits these conditions. So it is unnecessary to customize 
 
 1. Run `services.msc` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_1.png" width="25%" >
 
 1. In *Services* window, right-click *ASP.NET state service* and select *Start*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_2.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_2.png" width="25%" >
 
 1. Confirm that the status of ASP.NET state services has been changed to *Started*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_3.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_3.png" width="25%" >
 
 1. Right-click `Aspx\start\menu.aspx` and select *Set as start page*.
 
@@ -571,23 +571,23 @@ Here, *Products* table fits these conditions. So it is unnecessary to customize 
     - ユーザID (*User Id* in Japanese): Arbitrary string, *NOT* allowed empty string
     - パスワード (*Password* in Japanese): Arbitrary string, allowed empty string
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_4.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_4.png" width="25%" >
 
 1. Show `ProductsConditionSearch.aspx` by clicking *一覧→更新* link.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_5.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_5.png" width="25%" >
 
 1. Confirm that the controls for *SupplierID* and *CategoryID* have been changed to dropdown list.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_6.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_6.png" width="50%" >
 
 1. Confirm that the dropdown list for *SupplierID* has the items of *Suppliers* table.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_7.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_7.png" width="25%" >
 
 1. Same as the above, confirm that the dropdown list for *CategoryID* has the items of *Categories* table.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_8.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_8.png" width="25%" >
 
 ## 4.3 Check operation for generated screen
 ### 4.3.1 Check operation for ProductsConditionalSearch screen
@@ -595,40 +595,40 @@ Here, *Products* table fits these conditions. So it is unnecessary to customize 
 
 1. Input nothing and click *上記の条件で検索* and confirm that all records are shown.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. Input the search condition and click *上記の条件で検索*. By default, inputted search conditions are combined in order.
     1. When searching using *And equals search*, input the search condition in textboxes in *AND = 条件* area.
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_2.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_2.png" width="50%" >
 
     1. When searching using *And equals search* and *Or equals search*, input the search condition in textboxes in *AND = 条件* area and *OR = 条件* area. Here, users can input the several search conditions by splitting with a space.
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_3.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_3.png" width="50%" >
 
     1. When searching using *Or like search*, input the search condition in textboxes in *OR Like 条件* area. Here, users can use wildcard.
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_4.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_4.png" width="50%" >
 
 ### 4.3.2 Check operation for ProductsDetail screen
 1. By referring section 4.2.5, debug the application and show `ProductsDetail.aspx`.
 
 1. When inserting new record, click *レコードを追加する。*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_2_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_2_1.png" width="50%" >
 
 1. When updating or deleting the existing record, click *上記の条件で検索* and click *選択*. By default, all textboxes are read-only. When updating the record, click *編集を可能にする*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_2_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_2_2.png" width="50%" >
 
 ### 4.3.3 Check operation for ProductsSearchAndUpdate screen
 1. By referring section 4.2.5, debug the application and show `ProductsSearchAndUpdate.aspx`. In `ProductsSearchAndUpdate.aspx`, users can batch update for the several records.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_3_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_3_1.png" width="50%" >
 
 1. When updating the record, edit the value and click *更新* link. When deleting the record click *削除* link. By clicking *更新* link or *削除* link, *下記の結果セットをバッチ更新する* button has been activated.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_3_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_3_2.png" width="50%" >
 
 1. Click *下記の結果セットをバッチ更新する* to batch update.
 
@@ -644,7 +644,7 @@ By referring section 4.1.2, generate data access class, sql files, and table mai
 
 In this tutorial, input "Timestamp" in *タイムスタンプ列名* textbox.
 
-<img src="./images/TABLEMAINTENANCE/ScreenCapture_5_1_2_1.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_1_2_1.png" width="50%" >
 
 *Note:*  
 The type of timestamp column in *my_table* table is *timestamp*. Because timestamp column is updated automatically, it is unnecessary to input *更新方法* textbox. If the type of timestamp column is not updated automatically, set update method in *更新方法* textbox. For example, if the type of timestamp column is *datetime*, input *SYSDATETIME()* in *更新方法* textbox.
@@ -865,14 +865,14 @@ Next, customize `my_tableSearchAndUpdate.aspx`.
 ### 5.3.1 Check operation of my_tableDetail screen
 1. By referring section 4.2.5, debug the application and show `my_tableDetail.aspx`.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_1.png" width="50%" >
 
 1. Click *レコードを追加する* and add new record with the following values.
     - ID: 2
     - ID2: 3
     - Val: 4
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_2.png" width="50%" >
 
 1. To check operation of optimistic locking, run the following command. (A case of updating the record by somebody else is supposed.)
 
@@ -884,7 +884,7 @@ Next, customize `my_tableSearchAndUpdate.aspx`.
 
 1. Edit the value of *Val* and click *編集結果で更新する*.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_3.png" width="50%" >
 
 1. Confirm that *0件更新しました* message has been shown. In the previous step, somebody else updated the record. Because timestamp value has been updated, update processing fails. (Optimistic locking is working normally.)
 
@@ -996,7 +996,7 @@ This section describes how to implement relation check and automatic numbering p
 
 1. Set a breakpoint to `UOC_RelatedCheck` method.
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_6_1.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_6_1.png" width="25%" >
 
 1. Open `my_tableDetail.aspx.cs` and search the code that refers `_3TierEngine` class in `UOC_btnUpdate_Click` method and `UOC_btnDelete_Click` method.
 

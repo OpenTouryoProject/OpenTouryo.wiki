@@ -32,7 +32,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open棟梁のクラス構成図を図 1-1 に示します。
 
-<img src="./images/2CS/ClassDiagram.ja.png" width="75%">
+<img src="./images/tutorial/2CS/ClassDiagram.ja.png" width="75%">
 
 図 1-1　Open棟梁のクラス構成図
 
@@ -68,7 +68,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Open 棟梁テンプレート・ベースに付属のサンプルプログラムに、画面・ロジックを追加する形で演習を行っていきます。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/2CS/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/2CS/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1　サンプルプログラムの構成
 
@@ -80,7 +80,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。
 |共通 DAO|Open 棟梁提供の DAO クラス。複数テーブルを結合した結果を取得する場合など、D 層自動生成ツールで自動生成できない処理を行う場合に利用する。|
 |DAO 集約クラス|D 層部分のファサードクラス。1 トランザクションで複数 DAO クラスを利用する場合に、B 層からのリクエストを集約させる場合に利用する。|
 
-<img src="./images/2CS/ScreenTransitionDiagram.ja.png" width="50%">
+<img src="./images/tutorial/2CS/ScreenTransitionDiagram.ja.png" width="50%">
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -92,19 +92,19 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. Visual Studio が起動し、Open 棟梁テンプレート・ベース（Visual Studio 2015 用）に付属のサンプルプログラムが開かれていることを確認してください。
 
-    <img src="./images/2CS/ScreenCapture_4_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_1_1.png" width="25%">
 
 ## 4.2 P層（画面デザイン）の作成
 ### 4.2.1 注文情報一覧画面の作成
 1. Visual Studio のツールバーから、「プロジェクト(P)」-「Windows フォームの追加(F)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_2_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_2_1_1.png" width="25%">
 
 1. `OrdersForm.cs` という名前の、新しい Windows フォームを追加します。
 
 1. `OrdersForm.cs` に、以下の図のように Button コントロールと DataGridView コントロールを追加します。
 
-    <img src="./images/2CS/ScreenCapture_4_2_1_2.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_2_1_2.png" width="50%">
 
     追加した Button と DataGridView には、それぞれ以下のようにプロパティを設定します。
     - Button
@@ -121,7 +121,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. `OrderDetailsForm.cs` に、以下の図のように Label コントロールを 2 つ、DataGridView コントロールを 2 つ、Button コントロールを 1 つ追加します。
 
-    <img src="./images/2CS/ScreenCapture_4_2_2_1.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_2_2_1.png" width="50%">
 
     追加したコントロールには、それぞれ以下のようにプロパティを設定します。
     - Label (上部)
@@ -139,7 +139,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 ### 4.3.1 引数クラスの作成
 1. Visual Studio のソリューション エクスプローラーで `Common` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_3_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_3_1_1.png" width="25%">
 
 1. `OrderParameterValue.cs` という名前のクラスを追加します。
 
@@ -234,40 +234,40 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - プルダウン: 概要情報
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_1.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_1.png" width="50%">
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_2.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_2.png" width="25%">
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_3.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_3.png" width="50%">
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 
 1. Northwind データベース内のテーブル／ビューがリストに表示されます。本チュートリアルでは Orders テーブルと Order Details テーブルのみ使用しますので、Orders テーブル、Order Details テーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_4.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_4.png" width="50%">
 
 1. リスト内の項目が、Orders テーブルと Order Details テーブルのみになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_5.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_5.png" width="50%">
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_6.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_6.png" width="50%">
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_7.png" width="15%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_7.png" width="15%">
 
 1. 「STEP2へ遷移」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_8.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_8.png" width="50%">
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -275,21 +275,21 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_9.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_9.png" width="50%">
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_10.png" width="15%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_10.png" width="15%">
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_11.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_11.png" width="50%">
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがあります。（詳しくは Open 棟梁の説明書をご覧ください）
 
 1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_5_1_12.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_5_1_12.png" width="25%">
 
 1. 既存項目の追加ダイアログで、`C:\root\DaoOrders.cs` と `C:\root\DaoOrder_Details.cs` ファイルを選択し、「追加(A)」ボタンをクリックします。
 
@@ -326,7 +326,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. Visual Studio のソリューション エクスプローラーで、`Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_3_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_3_1_1.png" width="25%">
 
 1. `ConsolidatedLayerD.cs` という名前のクラスを追加します。
 
@@ -470,7 +470,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ## 4.6 B層の作成
 1. Visual Studio のソリューション エクスプローラーで、`Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_3_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_3_1_1.png" width="25%">
 
 1. `OrdersLogic.cs` という名前のクラスを追加します。
 
@@ -564,7 +564,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.7.1 注文情報一覧画面の画面コードクラス (OrdersForm.cs) の作成
 1. Visual Studio のソリューション エクスプローラーで、`OrdersForm.cs` ファイルを右クリックし、「コードの表示(C)」を選択します。
 
-    <img src="./images/2CS/ScreenCapture_4_7_1_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_7_1_1.png" width="25%">
 
 1. 以下のコードを `OrdersForm.cs` に追加し、Open 棟梁が提供するクラス、引数・戻り値クラス、B 層クラスをインポートします。
 
@@ -823,19 +823,19 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - 上部のテキストボックス: 空でない任意の文字列
     - 下部のテキストボックス: 任意の文字列 (空でもよい)
 
-    <img src="./images/2CS/ScreenCapture_4_9_2_1.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_9_2_1.png" width="25%">
 
 1. 注文情報一覧画面が表示され、注文情報がグリッドに表示されていることを確認します。どこかの行を選択し、「注文詳細の情報を表示する」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_9_2_2.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_9_2_2.png" width="50%">
 
 1. 注文情報の詳細が表示されますので、画面上で修正したい箇所を編集します。(ただし、OrderId 列、CustomerId 列、Employee 列、ProductId 列は編集できません) 編集終了後、「修正内容を反映」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_9_2_3.png" width="50%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_9_2_3.png" width="50%">
 
 1. 正常にDBを更新したというメッセージが表示されることを確認し、「OK」ボタンをクリックします。
 
-    <img src="./images/2CS/ScreenCapture_4_9_2_4.png" width="25%">
+    <img src="./images/tutorial/2CS/ScreenCapture_4_9_2_4.png" width="25%">
 
 1. 以下のコマンドを実行し、修正した内容で DB の値が更新されていることを確認します。なお、以下のコマンドの中で【選択した注文番号】の箇所は、先ほど選択した注文番号 (OrderID) に置き換えてください。
 

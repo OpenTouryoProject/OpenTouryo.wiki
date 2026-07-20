@@ -38,7 +38,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework.
 
-<img src="./images/JOINTABLE/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/JOINTABLE/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class diagram of Open Touryo framework
 
@@ -46,7 +46,7 @@ This tutorial describes how to use *dynamic parameterized query analytical tool 
 
 The following figure shows the overview of the feature of generating data maintenance screen.
 
-<img src="./images/JOINTABLE/DataMaintainance.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/DataMaintainance.png" width="50%" >
 
 # 2. <a name="environment"></a>Set up the environment
 The followings are the prerequisites for this tutorial.
@@ -265,11 +265,11 @@ Next, set up Open Touryo Template Base and database.
 Users of this tutorial can practice by adding screen and logic, generated with the feature of generation data maintenance screen, to the sample program that bundled with Open Touryo template base.
 Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the Screen transition diagram of the tutorial.
 
-<img src="./images/JOINTABLE/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/JOINTABLE/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1 Configuration of sample program
 
-<img src="./images/JOINTABLE/ScreenTransitionDiagram.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenTransitionDiagram.png" width="50%" >
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -284,41 +284,41 @@ Preceding exercise, generate data access class and SQL files that implement simp
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_2.png" width="25%" >
 
     Click *Close* to close the dialog box.
 
 1. Click *Get Table List*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 
 1. Tables and views in *Northwind* database are shown in list box. Since *Categories* table and *Products* table, and from *TABL1* table to *TABL6* table will be used in this tutorial, select all tables and views except these tables, and click *Delete*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Categories* table and *Products* table, and from *TABL1* table to *TABL6* table, and click *Load*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_6.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_6.png" width="25%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_7.png" width="15%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_8.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_8.png" width="25%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - D layer definition file: C:\root\Info.csv
@@ -326,17 +326,17 @@ Preceding exercise, generate data access class and SQL files that implement simp
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_9.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_9.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_10.png" width="15%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_10.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/JOINTABLE/ScreenCapture_4_1_11.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_4_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
@@ -346,7 +346,7 @@ Deploy sql files that are generated in section 4.1 to the folder that is prescri
 
 Copy generated sql files (.sql) and xml files (.xml) to `C:\root\files\resource\Sql`.
 
-<img src="./images/JOINTABLE/ScreenCapture_4_2_1.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_4_2_1.png" width="50%" >
 
 # 5. Exercise 1: Generate data maintenance screen
 This section describes how to use the features of generation data maintenance screen, that is how to use the tools, customize generated class, and confirm the result.
@@ -414,7 +414,7 @@ This section describes how to use the features of generation data maintenance sc
 
 1. Confirm that DPQuery_Tool is launched.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_1.png" width="50%" >
 
 1. Set the properties as follows and click *Connect*.
     - Data provider: SQL Server - sqlClient
@@ -424,21 +424,21 @@ This section describes how to use the features of generation data maintenance sc
 
 1. Click *Open*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_2.png" width="25%" >
 
 1. Select `DaoCategories_Products_JOIN_S2_Select.xml`, is created in section 4.2.1, in *Open file* dialog.
 
 1. Confirm that the content of `DaoCategories_Products_JOIN_S2_Select.xml` are shown in the textbox in the screen center, and click *Execute Query*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_3.png" width="50%" >
 
 1. Confirm that the query has executed successfully by displaying the following dialog, and click *OK*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_4.png" width="50%" >
 
 1. Confirm that the execution result is shown in *結果Table1* screen, and click *Generate*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_5.png" width="50%" >
 
 1. Set the properties in *結合SELECT文をするための画面を生成する* screen as follows, and click *ステップ２* tab.
     - D layer definition file: C:\root\Info2.csv
@@ -446,53 +446,53 @@ This section describes how to use the features of generation data maintenance sc
     - Output file: C:\root\files\AutoGeneratedFiles
     - Leave the other fields as default.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_6.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_6.png" width="50%" >
 
 1. Confirm the *SQL Server Client* is selected as data provider, click *－ Dao・SQL、DTOファイルを生成します －1*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_7.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_7.png" width="50%" >
 
 1. Confirm that data maintenance screens are generated successfully. Click *OK*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_8.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_8.png" width="25%" >
 
 1. Confirm that data maintenance screen files are generated in the folder that is specified as the output folder.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_3_9.png" width="50%" >
 
 ### 5.1.4 Deploy data maintenance screen
 1. Open `C:\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\WebForms_Sample.sln`.
 
 1. Copy all data maintenance screens that are generated in section 4.2.2.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_1.png" width="50%" >
 
 1. Right-click `Aspx\sample\3Tier` folder and select *Paste* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_2.png" width="25%" >
 
 1. Confirm that data maintenance screens are added in `3Tier` folder.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_3.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_3.png" width="25%" >
 
     *Note:*  
     When using generating data maintenance screen feature of DPQuery_Tool, ASPX files, that are implemented HTML code, and C# files, that are implemented code behind, are generated. When developing web application project (not *web site project*), *.designer.cs* files, that are generated by Visual Studio designer, are necessary. Because the sample project bundled in template base is web application project, *.designer.cs* files should be added.
 
 1. Right-click project name and select *Convert to Web Application* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
 
 1. Click *Yes* in the following dialog.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_5.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_5.png" width="25%" >
 
 1. Confirm that *.designer.cs* files are generated in `3Tier` folder.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_6.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_6.png" width="25%" >
 
 1. Right-click `Aspx\sample\3Tier\Categories_Products_JOIN_Screen_ConditionalSearch.aspx` and select *Set as Start Page* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_7.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_7.png" width="25%" >
 
 1. Build the application.
 
@@ -500,11 +500,11 @@ This section describes how to use the features of generation data maintenance sc
 ### 5.2.1 Start ASP.NET state service
 1. Run `services.msc` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_1_1.png" width="25%" >
 
 1. In *Services* window, right-click *ASP.NET state service* and select *Start*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_1_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_1_2.png" width="25%" >
 
     *Note:*  
     By default, the startup type of *ASP.NET state service* is *Disabled*. So, change the startup type to *Manual* in *ASP.NET state service properties*.
@@ -516,11 +516,11 @@ This section describes how to use the features of generation data maintenance sc
 - ユーザID (*User Id* in Japanese): Arbitrary string, *NOT* allowed empty string
 - パスワード (*Password* in Japanese): Arbitrary string, allowed empty string
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
 
 1. Confirm that the following screen is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_2.png" width="25%" >
 
 1. When inputting the search criteria and clicking *Search Result*, the result is shown in the lower part of the screen. The specification of this screen is the following.
 
@@ -531,7 +531,7 @@ This section describes how to use the features of generation data maintenance sc
 
 1. Confirm that all records are shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_3.png" width="50%" >
 
     *Note:*  
     As shown in the above, primary key columns, that is *CategoryID* column in *Category* table and *ProductID* column in *Products* table in this sample, are read-only.
@@ -540,28 +540,28 @@ This section describes how to use the features of generation data maintenance sc
 
 1. Confirm that the records, that the value of *CategoryID* is "1", are shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_4.png" width="50%" >
 
 1. Next, by confirming AND search, input "1" in *CategoryID* textbox and input "2" in *ProductID* textbox, and click *Search Result*.
 
 1. Confirm that the record, that the value of *CategoryID* is "1" and the value of *ProductID* is "2", is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_5.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_5.png" width="50%" >
 
 ### 5.2.3 Check operation of detail screen
 1. After performing the steps in section 4.3.2, click *Select* in the result set.
 
 1. Confirm that the following screen is shown, and click *Edit Record*. (By default all items are read-only.)
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_1.png" width="25%" >
 
 1. Edit any text and click *Update Record*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_2.png" width="25%" >
 
 1. When updating database Successfully, the message "n Table Data Updated Successfully" is shown as the following figure.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_3_3.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_3_3.png" width="25%" >
 
     *Note:*  
     Internally, *Products* table and *Categories* table are updated. Users can confirm by the sql trace log.
@@ -576,7 +576,7 @@ This section describes how to use the features of generation data maintenance sc
 ### 5.2.4 Check operation of batch update screen
 1. Right-click `Aspx\sample\3Tier\Categories_Products_JOIN_Screen_SearchAndUpdate.aspx` and select *Set as start page* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_1.png" width="25%" >
 
 1. Debug the application.
 
@@ -584,11 +584,11 @@ This section describes how to use the features of generation data maintenance sc
 - ユーザID (*User Id* in Japanese): Arbitrary string, *NOT* allowed empty string
 - パスワード (*Password* in Japanese): Arbitrary string, allowed empty string
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_2_1.png" width="25%" >
 
 1. Confirm that the following screen is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_2.png" width="25%" >
 
 1. When inputting the search criteria and clicking *Search Result*, the result is shown in the lower part of the screen. The specification of this screen is the following.
 
@@ -599,14 +599,14 @@ This section describes how to use the features of generation data maintenance sc
 
 1. Confirm that all records are shown. When updating record, input new value in textbox and click *Update*. When deleting record, click *Delete* in the record that you want to delete.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_3.png" width="50%" >
 
     *Note:*  
     Changes are not yet reflected to database. By clicking *Update the Result Set Using Batch Update*, changes are reflected to database.
 
 1. Confirm that *Update the Result Set Using Batch Update* button is activated, click *Update the Result Set Using Batch Update*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_2_4_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_2_4_4.png" width="50%" >
 
     *Note:*  
     Same as section 4.3.3, *Products* table and *Categories* table are updated. Users can confirm by the sql trace log.
@@ -619,7 +619,7 @@ This section describes how to customize the generated deletion program. When del
 
 This section uses the test tables. Figure 6-1 shows the relationship of the test tables that are used in this section. *A* column in *TABL3* table references *A* column in *TABL2* table, and *AX* column in *TABL2* table references *A* column in *TABL1* table. That is, *TABL1* table is the parent and *TABL2* table is the child. *TABL2* table is the parent and *TABL3* table is the child.
 
-<img src="./images/JOINTABLE/ScreenCapture_6_1_1.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_1.png" width="50%" >
 
 Figure 6-1 ER diagram of the test tables
 
@@ -681,7 +681,7 @@ Figure 6-1 ER diagram of the test tables
 
 1. Right-click project name and select *Convert to Web Application* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_5_1_4_4.png" width="25%" >
 
     Confirm that *.designer.cs* files are generated in `3Tier` folder.
 
@@ -690,11 +690,11 @@ Figure 6-1 ER diagram of the test tables
 
 1. Select `UOC_btnDelete_Click` in the dropdown list in the upper part of code editor.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_1.png" width="50%" >
 
 1. Confirm that `UOC_btnDelete_Click` method is shown in code editor. Find *Delete the data from the XXXX table* code block in `UOC_btnDelete_Click` method.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_2.png" width="25%" >
 
     *Note:*  
     In this figure, the order of code block is *TABL1*, *TABL2*, and *TABL3*. This means that the deletion programs will be executed in this order. However, *TABL1* table is the parent of *TABL2* table. So, the deletion programs should be executed in the order of *TABL3*, *TABL2*, and *TABL1*.  
@@ -702,18 +702,18 @@ Figure 6-1 ER diagram of the test tables
 
 1. Modify the program to change the order of deletion program to *TABL3*, *TABL2*, and *TABL1*. (From child table to parent table)
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_3.png" width="50%" >
 
 1. Same as the previous step, modify `UOC_btnBatUpd_Click` method in `TABL1_TABL2_TABL3_JOIN_Screen_SearchAndUpdate.aspx.cs` to change the order of deletion program to *TABL3*, *TABL2*, and *TABL1*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_4_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_4_4.png" width="50%" >
 
 ### 6.1.5 Check operation
 1. By referring section 4.3, set `TABL1_TABL2_TABL3_JOIN_Screen_ConditionalSearch.aspx` as start page and debug application.
 
 1. Search any record and click *Delete Record*. Confirm that *3 Data is Deleted from the table Successfully* message is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_1_5_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_1_5_1.png" width="25%" >
 
 1. Open sql trace log and the deletion programs are executed in order of *TABL3*, *TABL2*, and *TABL1*.
 
@@ -730,7 +730,7 @@ Figure 6-2 shows the overview of optimistic locking with timestamp.
 
 タイムスタンプを使用した、楽観的排他制御の仕組みを図 6-2 に示します。
 
-<img src="./images/JOINTABLE/ScreenCapture_6_2_1.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_1.png" width="50%" >
 
 Figure 6-2　Overview of optimistic locking
 
@@ -738,7 +738,7 @@ Data maintenance screen with optimistic locking can be generated with DPQuery_To
 
 Figure 6-3 shows the relationship of the test tables that are used in this section. Each tables have timestamp column, compared with Figure 6-1.
 
-<img src="./images/JOINTABLE/ScreenCapture_6_2_2.png" width="50%" >
+<img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_2.png" width="50%" >
 
 Figure 6-3 ER diagram of the test tables
 
@@ -801,7 +801,7 @@ Figure 6-3 ER diagram of the test tables
 ### 6.2.3 Generate and deploy data maintenance screen
 1. By referring section 4.2.2, generate data maintenance screen based on the result set of `DaoTABL4_TABL5_TABL6_JOIN_S2_Select.xml` with DPQuery_Tool. Here, to generate program for optimistic locking, set the items in *Step 2* tab as follows and click *Generate Screens*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_3_1.png" width="50%" >
 
     - Timestamp column name: TimeStamp
     - How to Update: SYSDATETIME()
@@ -811,14 +811,14 @@ Figure 6-3 ER diagram of the test tables
 
 1. Right-click project name and select *Convert to Web Application* in the *Solution Explorer*.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_3_2.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_3_2.png" width="25%" >
 
 ### 6.2.4 Customize deletion program
 1. Open `TABL4_TABL5_TABL6_JOIN_Screen_SearchAndUpdate.aspx.cs` in the *Solutions Explorer*.
 
 1. Select `UOC_btnBatUpd_Click` in the dropdown list in the upper part of code editor.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_4_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_4_1.png" width="50%" >
 
 1. Search the following code.
 
@@ -858,19 +858,19 @@ Figure 6-3 ER diagram of the test tables
 
 1. Search any record and click *Delete Record*. Confirm that *3 Data is Deleted from the table Successfully* message is shown.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_1.png" width="25%" >
 
 1. Next, to test optimistic locking, launch two browsers and search same record.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_2.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_2.png" width="50%" >
 
 1. Update the record with one browser.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_3.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_3.png" width="50%" >
 
 1. Update the record with the other browser. However, the record already has been updated by other browser (other user). So, confirm that the record is *NOT* updated for optimistic locking.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_2_5_4.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_2_5_4.png" width="50%" >
 
 ## 6.3 Implement the relation check
 Depending on the business requirements, relation check may be required. For example, when updating *Start date* and *End date*, *End date should be after start date*. This section describes how to add relation check to the generated data maintenance screen.
@@ -967,7 +967,7 @@ Depending on the business requirements, relation check may be required. For exam
 
 1. Set a breakpoint to `UOC_RelatedCheck` method.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_3_1.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_3_1.png" width="50%" >
 
 1. Open `TABL1_TABL2_TABL3_JOIN_Screen_Detail.aspx.cs` and search the code that refers `_3TierEngine` class in `UOC_btnUpdate_Click` method and `UOC_btnDelete_Click` method.
 
@@ -987,4 +987,4 @@ Depending on the business requirements, relation check may be required. For exam
 
 1. Confirm that the breakpoint, that is set at `UOC_RelatedCheck` method, is hit during update program.
 
-    <img src="./images/JOINTABLE/ScreenCapture_6_3_2.png" width="50%" >
+    <img src="./images/tutorial/JOINTABLE/ScreenCapture_6_3_2.png" width="50%" >

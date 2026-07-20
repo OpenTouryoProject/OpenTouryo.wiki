@@ -32,7 +32,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework.
 
-<img src="./images/DPQ/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/DPQ/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class diagram of Open Touryo framework
 
@@ -77,12 +77,12 @@ This tutorial does not describe the details of the Open Touryo dynamic parameter
 
 1. Confirm that the analytical tool is launched.
 
-    <img src="./images/DPQ/ScreenCapture_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_1_1.png" width="50%" >
 
 ## 3.2 Connect to database
 1. Confirm that the *Select Data Provider* drop down list of the analytical tool is set to *SQL Server - sqlClient*.
 
-    <img src="./images/DPQ/ScreenCapture_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_1.png" width="25%" >
 
 1. Input the following connection string in the *Set the Connection String* textbox.
 
@@ -92,11 +92,11 @@ This tutorial does not describe the details of the Open Touryo dynamic parameter
 
 1. Click *Connect* button to connect to database.
 
-    <img src="./images/DPQ/ScreenCapture_3_2_2.png" width="15%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_2.png" width="15%" >
 
 1. Confirm that database connection finished successfully, and *Connect* button get disable, and *Execute Query* button get enable.
 
-    <img src="./images/DPQ/ScreenCapture_3_2_3.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_3.png" width="50%" >
 
 ## 3.3 Create and execute static sql
 ### 3.3.1 Execute static sql without criteria
@@ -108,19 +108,19 @@ This tutorial does not describe the details of the Open Touryo dynamic parameter
 
 1. Click *Execute Query*.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. Click *OK* in *Execute from TextBox* dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_2.png" width="25%" >
 
 1. Confirm that all records of Shippers table are displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_3.png" width="25%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.3.2 Execute static sql with criteria
 1. To execute query with criteria, edit sql statement in the upper part of analytical tool as follows.
@@ -131,11 +131,11 @@ This tutorial does not describe the details of the Open Touryo dynamic parameter
 
 1. In the same way to section 3.3.1, click *Execute Query* to execute query. Confirm that the record, that the value of ShipperId is "1", of Shipper table is only displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.3.3 Execute static sql with parameterized criteria
 1. Next, parameterize the sql statement in the upper part of analytical tool as follows. (Analytical tool analyze `/*PARAM* p1, Int32, 1 *PARAM*/`, and set 1 (Int32) to parameter *p1*.)
@@ -147,11 +147,11 @@ This tutorial does not describe the details of the Open Touryo dynamic parameter
 
 1. Click *Execute Query* and confirm that the record, that the value of ShipperId is "1", of Shipper table is only displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ## 3.4 Create and execute dynamic sql
 ### 3.4.1 Convert static sql to dynamic sql
@@ -161,7 +161,7 @@ In this section, convert static sql with parameterized criteria, created in sect
 
 1. Right-click textbox and select *TEMPLATE* in tag list.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_1.png" width="25%" >
 
 1. Xml template is inserted in textbox. Edit the query statement as follows.
 
@@ -189,31 +189,31 @@ In this section, convert static sql with parameterized criteria, created in sect
 
 1. Click *Execute Query*.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. Click *OK* in *Execute from TextBox* dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_2.png" width="25%" >
 
 1. Confirm that the record, that the value of ShipperId is "1", of Shipper table is only displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 1. Click *SQL* tab to confirm the executed sql.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_3.png" width="25%" >
 
 1. Click *LOG* tab to confirm the execution log.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_4.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_4.png" width="25%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.4.2 Add criteria to where phrase
 1. Edit the sql statement in textbox in upper part of analytical tool to select Shippers table with ShipperId and CompanyName. (As follows, use `<DIV/>` for the separator of the parameters.)
@@ -236,15 +236,15 @@ In this section, convert static sql with parameterized criteria, created in sect
 
 1. Confirm that the record, that the value of ShipperId is "1" and the value of CompanyName is "Speedy Express", of Shipper table is only displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="50%" >
 
 1. Click *SQL* tab to confirm the executed sql.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_1.png" width="50%" >
 
 1. Click *LOG* tab to confirm the execution log.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_2.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_2.png" width="50%" >
 
 1. Next, comment out the criteria for parameter *p1* to confirm the behavior when the parameter is not set.
 
@@ -266,19 +266,19 @@ In this section, convert static sql with parameterized criteria, created in sect
 
 1. Click *Execute Query*.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. Click *SQL* tab to confirm that the criteria contains *CompanyName* only and does not contain *ShipperId*.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_3.png" width="25%" >
 
 1. Click *Log* tab to confirm that the criteria does not contain *ShipperId*.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_4.png" width="50%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 1. Next, comment out the criteria for parameter *p2*.
 
@@ -300,19 +300,19 @@ In this section, convert static sql with parameterized criteria, created in sect
 
 1. Click *Execute Query*.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. Click *SQL* tab to confirm that the criteria contains *ShipperId* only and does not contain *CompanyName*.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_5.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_5.png" width="50%" >
 
 1. Click *LOG* tab to confirm that the criteria does not contain *CompanyName*.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_6.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_6.png" width="50%" >
 
 1. Click *Close* to close dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.4.3 List criteria
 This section describes how to select records with *In* clause.
@@ -335,15 +335,15 @@ This section describes how to select records with *In* clause.
 
 1. Click *Execute Query* to confirm that the record, that the value of ShipperId is "1" or "2", of Shipper table is only displayed in result dialog.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_1.png" width="50%" >
 
 1. Click *SQL* tab to confirm that the query with *In* clause has been executed.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_2.png" width="25%" >
 
 1. Click *LOG* tab to confirm that the query with *In* clause has been executed.
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_3.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_3.png" width="50%" >
 
 ## 3.5 Use dynamic parameterized query from application
 ### 3.5.1 Save query file

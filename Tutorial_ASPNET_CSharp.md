@@ -35,7 +35,7 @@ Open Touryo framework is an application framework for .NET. Open Touryo framewor
 
 Figure 1-1 shows the class configuration of Open Touryo framework.
 
-<img src="./images/ASPNET/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/ASPNET/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class diagram of Open Touryo framework
 
@@ -76,7 +76,7 @@ Next, set up Open Touryo Template Base and database.
 Users of this tutorial can practice by adding screen or logic to the sample program that bundled with Open Touryo template base.
 Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the Screen transition diagram of the tutorial.
 
-<img src="./images/ASPNET/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/ASPNET/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1 Configuration of sample program
 
@@ -88,7 +88,7 @@ When the exercise of this tutorial is completed, three types of class, indicated
 |Common DAO|DAO class that is provided by Open Touryo framework. This class is used when D layer auto generation tool can not be used, such as the case of obtaining the result based on joined tables.|
 |DAO summary class|Facade class in D layer. This class is used for summarizing requests from business logic class when using multiple DAO classes in one transaction.|
 
-<img src="./images/ASPNET/ScreenTransitionDiagram.png" width="50%">
+<img src="./images/tutorial/ASPNET/ScreenTransitionDiagram.png" width="50%">
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -100,13 +100,13 @@ The following section describes development flow using Open Touryo framework.
 
 1. Confirm that Visual Studio is launched and the sample program that bundled with Open Touryo template base is opened.
 
-    <img src="./images/ASPNET/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 Create presentation layer (Screen design)
 ### 4.2.1 Create master page
 1. In *Solution Explorer*, select `Aspx\Common` folder. Click *Project* -> *Add New Item* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Select *Web Forms Master Page* and add new master page named `TouryoMaster.master`.
 
@@ -185,7 +185,7 @@ The following section describes development flow using Open Touryo framework.
 ### 4.2.2 Create orders list form
 1. In *Solution Explorer*, select `Aspx\sample` folder. Click *Project* -> *Add New Item* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Select *Web Form with Master Page* and add new web form named `OrdersList.aspx`.
 
@@ -193,36 +193,36 @@ The following section describes development flow using Open Touryo framework.
 
 1. Add GridView control to `OrdersList.aspx`, and set the `ID` property to `gvwOrdersList`.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_2.png" width="25%" >
 
     *Note:*  
     If the prefix of control name, e.g. "gvw", is set incorrectly, the control is not recognized correctly by Open Touryo. For details, refer Open Touryo user guide (Leader edition).
 
 1. Click *Edit Columns* in *GridView Tasks* menu.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_3.png" width="25%" >
 
 1. Select *ButtonField* in *Available fields* list and click *Add*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_4.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_4.png" width="25%" >
 
 1. Set the properties of ButtonField as follows:
     - ButtonType: Button
     - Text: Select
     - Leave the other fields as default.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_5.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_5.png" width="25%" >
 
 1. Confirm that *Select* buttons have been added to GridView.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_2_6.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_2_6.png" width="25%" >
 
 ### 4.2.3 Create order details form
 1. In the same way to section 4.2.2, create a web form that displays the order details. Here, name the form `OrderDetails.aspx`.
 
 1. Add two Label controls, two GridView controls and Button control to `OrderDetails.aspx` as following image.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_3_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_3_1.png" width="50%" >
 
     Set it as below respectively.
     - Label (Upper part)
@@ -242,13 +242,13 @@ The following section describes development flow using Open Touryo framework.
 ### 4.2.4 Configure PDF file that displays in dialog window
 1. In *Solution Explorer*, select `Aspx\sample` folder. Click *Project* -> *Add Existing Item* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_4_1.png" width="25%" >
 
 1. In *Add Existing Item* dialog, select `C:\root\files\resource\Test\test.pdf` and click *Add*.
 
 1. Confirm that `test.pdf` file has been add to `Aspx\sample` folder.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_4_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_4_2.png" width="25%" >
 
 ### 4.2.5 Modify menu screen
 1. In *Solution Explorer*, open `Aspx\start\menu.aspx`.
@@ -266,7 +266,7 @@ The following section describes development flow using Open Touryo framework.
 
 1. Confirm that added LinkButtons are shown in the design view of `menu.aspx`.
 
-    <img src="./images/ASPNET/ScreenCapture_4_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_2_5_1.png" width="25%" >
 
 ## 4.3 Configure screen transition
 ### 4.3.1 Configure application configuration file (app.config)
@@ -314,7 +314,7 @@ Define screen transition in `SCDefinition.xml` file when controlling screen tran
 ### 4.4.1 Create Parameter Value class
 1. In *Solution Explorer*, select `AppCode\sample\Common` folder. Click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_4_1_1.png" width="25%" >
 
 1. Add new class named `OrderParameterValue.cs`.
 
@@ -388,38 +388,38 @@ Perform the following steps to generate data access class and SQL files that imp
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_1.png" width="50%" >
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_2.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_2.png" width="50%" >
 
     Click *Close* to close the dialog box.
 1. Click *Get Table List*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_3.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 1. Tables and views in *Northwind* database are shown in list box. Since *Orders* table and *Order Details* table will be used in this tutorial, select all tables and views except *Order* table and *Order Details* table, and click *Delete*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_4.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Order* table and *Order Details* table, and click *Load*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_5.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_6.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_6.png" width="50%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_7.png" width="15%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_8.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_8.png" width="50%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - D layer definition file: C:\root\Info.csv
@@ -427,24 +427,24 @@ Perform the following steps to generate data access class and SQL files that imp
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_9.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_9.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_10.png" width="15%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_10.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_11.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
 1. To add generated data access class to sample program, select *Dao* folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_5_1_12.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_5_1_12.png" width="50%" >
 
 1. In the *Add Existing Item* screen, select `DaoOrders.cs` and `DaoOrder_Details.cs` in `C:\root` folder. Click *Add*.
 
@@ -481,7 +481,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Select *Dao* folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. Add class named `ConsolidatedLayerD.cs`.
 
@@ -625,7 +625,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ## 4.6 Create business logic class
 1. In *Solution Explorer*, select `AppCode\sample\Business` folder. Click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/ASPNET/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. Add class named `OrdersLogic.cs`.
 
@@ -819,7 +819,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Click light bulbs and select *Implement Abstract Class*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_3_1.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_3_1.png" width="50%" >
 
 1. Remove auto-generated `Page_Load` method.
 
@@ -917,11 +917,11 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Select `gvwOrderSummary` control and click event icon in the property window.
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_4_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_4_1.png" width="25%" >
 
 1. Double click `RowEditing` event and `RowCancelingEdit` event in event list.
 
-    <img src="./images/ASPNET/ScreenCapture_4_7_4_2.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_7_4_2.png" width="50%" >
 
 1. Since `gvwOrderSummary_RowEditing` method and `gvwOrderSummary_RowCancelingEdit` method have been generated in `OrderDetails.aspx.cs`, implement as follows:  
 
@@ -1061,63 +1061,63 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ### 4.9.1 Start ASP.NET state service
 1. Run `services.msc` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_1.png" width="25%" >
 
 1. In *Services* window, right-click *ASP.NET state service* and select *Start*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_2.png" width="25%" >
 
 1. Confirm that the status of ASP.NET state services has been changed to *Started*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_1_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_1_3.png" width="25%" >
 
 ### 4.9.2 Confiture intranet security
 1. Run `inetcpl.cpl` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_1.png" width="25%" >
 
 1. Select *Security* tab in *Internet Properties* dialog. And, select *Local intranet* and click *Sites*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_2.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_2.png" width="50%" >
 
 1. In *Local intranet* dialog, set the properties as follows and click *OK*.
     - Automatically detect intranet network: uncheck
     - Other than the above: check
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_2_3.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_2_3.png" width="50%" >
 
 1. Click *OK* to close *Internet Properties* dialog.
 
 ### 4.9.3 Debug the sample application
 1. In *Solution Explorer*, right-click `Aspx\start\menu.aspx` and select *Set As Start Page*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_1.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_1.png" width="25%" >
 
 1. Debug the sample application with Visual Studio.
 
 1. Since the browser is launched and login form is shown, input the value as follows and click *ログイン* (*Login* in Japanese).
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_2.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_2.png" width="25%" >
 
 1. Since menu screen is shown, click *Get order information list*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_3.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_3.png" width="25%" >
 
 1. Confirm that orders are displayed and click *Select* in any row.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_4.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_4.png" width="25%" >
 
 1. Confirm that order detail is displayed and click *Edit* in the row that will be modified.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_5.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_5.png" width="25%" >
 
 1. Since the clicked row is switched to *Edit mode*, edit the value in the row. When completing editing, click *Update* to save the changes.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_6.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_6.png" width="25%" >
 
 1. Click *Update order Information* to reflect the changes on database.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_7.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_7.png" width="25%" >
 
 1. Execute the following command and confirm that database is updated successfully. In the following command, replace order number (OrderId) that has been selected in previous step from [Selected order no.].
 
@@ -1127,23 +1127,23 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Click *メニュー画面* to back to menu screen.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_8.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_8.png" width="25%" >
 
 1. Click *Display modal dialog*.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_9.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_9.png" width="25%" >
 
 1. Confirm that pdf file is displayed in dialog and close dialog.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_10.png" width="25%" >
 
 1. Move to `http://localhost:9999/WebForms_Sample/Aspx/sample/OrdersList.aspx` with browser.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_11.png" width="50%" >
 
 1. Confirm that the error message of Open Touryo is shown.
 
-    <img src="./images/ASPNET/ScreenCapture_4_9_3_12.png" width="50%" >
+    <img src="./images/tutorial/ASPNET/ScreenCapture_4_9_3_12.png" width="50%" >
 
     *Note:*  
     This error message shows that the screen transition to `OrdersList.aspx` with *GET* method is not permitted. This is because `directLink` property of orders list form and order details form is set to `deny` in `SCDefinitions.xml` in section 4.3.2.

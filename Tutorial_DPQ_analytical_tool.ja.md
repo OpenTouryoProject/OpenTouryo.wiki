@@ -30,7 +30,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open 棟梁のクラス構成図を図 1-1 に示します。
 
-<img src="./images/DPQ/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/DPQ/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open 棟梁のクラス構成図
 
@@ -71,12 +71,12 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 分析ツールが起動することを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_1_1.png" width="50%" >
 
 ## 3.2 DBへの接続
 1. 分析ツールの「データプロバイダを選択します」のドロップダウンリストが、「SQL Server - sqlClient」になっていることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_1.png" width="25%" >
 
 1. 「接続文字列を設定します」のテキストボックスに、以下の接続文字列を設定します。
 
@@ -86,11 +86,11 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「接続」ボタンをクリックして、DB に接続します。
 
-    <img src="./images/DPQ/ScreenCapture_3_2_2.png" width="15%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_2.png" width="15%" >
 
 1. DB 接続に成功し、「接続」ボタンが非活性化されること、「クエリ実行」ボタンが活性化されることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_2_3.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_2_3.png" width="50%" >
 
 ## 3.3 静的 SQL の作成および実行
 ### 3.3.1 条件指定なしの静的 SQL の実行
@@ -102,19 +102,19 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. 「TextBoxから実行」ダイアログが表示されますので、「OK」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_2.png" width="25%" >
 
 1. 結果ダイアログが表示され、Shippers テーブルの全レコードが取得できていることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_3.png" width="25%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.3.2 条件指定ありの静的 SQL の実行
 1. 検索条件を含めたクエリを実行するために、分析ツール上部のテキストボックスの SQL 文を、以下のように修正します。
@@ -125,11 +125,11 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 3.3.1 項と同様に「クエリ実行」ボタンをクリックしてクエリを実行します。今度は Shippers テーブルの中から ShipperId が "1" のレコードのみ取得できることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.3.3 検索条件をパラメタ化した静的SQLの実行
 1. 次に、分析ツール上部のテキストボックスの SQL 文を、以下のようにパラメタ化します。(このように書くと、実行時に `/*PARAM* p1, Int32, 1 *PARAM*/` の部分が解析され、パラメーター p1 に、数値型 (Int32) の値 1 がセットされます)
@@ -141,11 +141,11 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックし、3.3.2 項と同様、Shippers テーブルの中から ShipperId が "1" のレコードのみ取得できることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ## 3.4 動的 SQL の作成および実行
 ### 3.4.1 クエリの動的化
@@ -155,7 +155,7 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. テキストボックスで右クリックし、タグ一覧から「TEMPLATE」を選択します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_1.png" width="25%" >
 
 1. テキストボックスにXMLテンプレートが表示されますので、以下のようにクエリ文を記述します。
 
@@ -182,31 +182,31 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. 「TextBoxから実行」ダイアログが表示されますので、「OK」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_2.png" width="25%" >
 
 1. 結果ダイアログが表示され、Shippers テーブルの中から ShipperId が "1" のレコードのみ取得できることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="25%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 1. 「SQL」タブを選択して、実行された SQL 文を確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_3.png" width="25%" >
 
 1. 「LOG」タブを選択して、SQL 文の実行ログを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_1_4.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_1_4.png" width="25%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.4.2 Where 句への検索条件の追加
 1. ShipperId と CompanyName をもとに Shippers テーブルを検索するようにするため、分析ツール上部のテキストボックスの SQL 文を、以下のように修正します。(以下のように、パラメーターの区切りには `<DIV/>` を使います)
@@ -229,15 +229,15 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックし、Shippers テーブルの中から ShipperId が "1" で、かつ CompanyName が "Speedy Express" のレコードのみ取得できることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_2_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_2_1.png" width="50%" >
 
 1. 「SQL」タブを選択して、実行された SQL 文を確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_1.png" width="50%" >
 
 1. 「LOG」タブを選択して、SQL 文の実行ログを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_2.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_2.png" width="50%" >
 
 1. 次に、パラメタを指定しなかった場合の動作を確認するため、パラメタ「p1」に対する条件指定部分をコメントアウトします。
 
@@ -259,19 +259,19 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. 「SQL」タブを選択して、検索条件に ShipperId を含まず、CompanyName のみで検索していることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_3.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_3.png" width="25%" >
 
 1. 「LOG」タブを選択して、こちらでも検索条件に ShipperId が含まれないことを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_4.png" width="50%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 1. 今度は逆に、パラメタ「p2」に対する条件指定部分をコメントアウトします。
 
@@ -293,19 +293,19 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックします。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_1.png" width="25%" >
 
 1. 「SQL」タブを選択して、検索条件に CompanyName を含まず、ShipperId のみで検索していることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_5.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_5.png" width="50%" >
 
 1. 「LOG」タブを選択して、こちらでも検索条件に CompanyName が含まれないことを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_2_6.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_2_6.png" width="50%" >
 
 1. 「閉じる」ボタンをクリックし、ダイアログを閉じます。
 
-    <img src="./images/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_3_1_4.png" width="50%" >
 
 ### 3.4.3 検索条件のリスト化
 本項では、In 句を使用して、リスト化された条件をもとに検索を行う方法を示します。
@@ -328,15 +328,15 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。な
 
 1. 「クエリ実行」ボタンをクリックし、Shippers テーブルの中から ShipperId が "1" または "2" のレコードが取得できることを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_1.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_1.png" width="50%" >
 
 1. 「SQL」タブを選択して、In 句を使用したクエリが実行されたことを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_2.png" width="25%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_2.png" width="25%" >
 
 1. 「LOG」タブを選択して、こちらでも検索条件が In 句を使用したクエリが実行されたことを確認します。
 
-    <img src="./images/DPQ/ScreenCapture_3_4_3_3.png" width="50%" >
+    <img src="./images/tutorial/DPQ/ScreenCapture_3_4_3_3.png" width="50%" >
 
 ## 3.5 アプリケーションからの動的パラメタライズド・クエリの利用
 ### 3.5.1 クエリファイルの保存

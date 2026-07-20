@@ -32,7 +32,7 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET と比べて、ASP.NET MVC であっても、Open 棟梁既存の B 層、D 層部分の構成は変わりません。したがって、これまでに ASP.NET で Open 棟梁を利用したことのある開発者にとっては、B 層、D 層部分の開発ノウハウを活かすことができます。
 
-<img src="./images/MVC/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/MVC/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open棟梁のクラス構成図
 
@@ -70,7 +70,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET �
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Open 棟梁テンプレート・ベースに付属のサンプルプログラムに、画面・ロジックを追加する形で演習を行っていきます。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/MVC/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/MVC/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1　サンプルプログラムの構成
 
@@ -82,7 +82,7 @@ Open棟梁のクラス構成図を図 1-1 に示します。従来の ASP.NET �
 |共通 DAO|Open 棟梁提供の DAO クラス。複数テーブルを結合した結果を取得する場合など、D 層自動生成ツールで自動生成できない処理を行う場合に利用する。|
 |DAO 集約クラス|D 層部分のファサードクラス。1 トランザクションで複数 DAO クラスを利用する場合に、B 層からのリクエストを集約させる場合に利用する。|
 
-<img src="./images/MVC/ScreenTransitionDiagram.ja.png" width="50%">
+<img src="./images/tutorial/MVC/ScreenTransitionDiagram.ja.png" width="50%">
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -94,13 +94,13 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
 
 1. Visual Studio が起動し、Open 棟梁テンプレート・ベース（Visual Studio 2015 用）に付属のサンプルプログラムが開かれていることを確認してください。
 
-    <img src="./images/MVC/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 Model (引数クラス・戻り値クラス) の作成
 ### 4.2.1 引数クラスの作成
 1. Visual Studio のソリューション エクスプローラーで `Logic\Common` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `OrderParameterValue.cs` という名前のクラスを追加します。
 
@@ -180,39 +180,39 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - プルダウン: 概要情報
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_3.png" width="50%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 1. Northwind データベース内のテーブル／ビューがリストに表示されます。本チュートリアルでは Orders テーブルと Order Details テーブルのみ使用しますので、Orders テーブル、Order Details テーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_4.png" width="50%" >
 
 1. リスト内の項目が、Orders テーブルと Order Details テーブルのみになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_5.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_6.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_6.png" width="50%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_7.png" width="15%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_7.png" width="15%" >
 
 1. 「STEP2へ遷移」ボタンをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_8.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_8.png" width="50%" >
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -220,21 +220,21 @@ Open 棟梁を用いた開発の流れを、順を追って説明します。
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_9.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_9.png" width="50%" >
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_10.png" width="15%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_10.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_11.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_11.png" width="50%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
 1. 自動生成した Dao クラスをサンプルプログラムに含めるため、Visual Studio でサンプルプログラムを開き、`MVC_Sample\Logic\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「既存の項目の追加(G)」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
 
 1. 既存項目の追加ダイアログで、`C:\root\DaoOrders.cs` と `C:\root\DaoOrder_Details.cs` ファイルを選択し、「追加(A)」ボタンをクリックします。
 
@@ -271,7 +271,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. Visual Studio のソリューション エクスプローラーで、`Logic\Dao` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `ConsolidatedLayerD.cs` という名前のクラスを追加します。
 
@@ -415,7 +415,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ## 4.4 Model (業務ロジッククラス) の作成
 1. Visual Studio のソリューション エクスプローラーで、`MVC_Sample\Logic\Business` フォルダを選択し、ツールバーの「プロジェクト(P)」-「クラスの追加(C)」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. `OrdersLogic.cs` という名前のクラスを追加します。
 
@@ -512,7 +512,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 
 1. Visual Studio で `Views\Shared` フォルダを右クリックし、「追加」-「ビュー」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_5_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_5_1_1.png" width="25%" >
 
 1. ビューの追加ダイアログで以下のように設定し、「追加」ボタンをクリックします。
     - ビュー名: \_SampleLayout
@@ -521,7 +521,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - 部分ビューとして作成する: チェックなし
     - レイアウトまたはマスターページを使用する: チェックなし
 
-    <img src="./images/MVC/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_5_1_2.png" width="25%" >
 
 1. `_SampleLayout.cshtml` に、以下のようにレイアウトを定義します。
 
@@ -566,13 +566,13 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.6.1 Controller を追加
 1. Visual Studio で、`Controllers` フォルダを右クリックし、「追加」-「コントローラー」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_6_1_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_1_1.png" width="50%" >
 
 1. コントローラーの追加ダイアログで、以下のように設定し、「追加」ボタンをクリックします。
     - コントローラー名: MenuController
     - テンプレート: 空の MVC コントローラー
 
-    <img src="./images/MVC/ScreenCapture_4_6_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_1_2.png" width="25%" >
 
 1. `MenuController.cs` に、ビューからのリクエストを受け付けるアクションメソッドを作成します。
 
@@ -589,7 +589,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.6.2 View (メニュー画面) を追加
 1. MenuController クラスの Index メソッド (のどこか) で右クリックし、「ビューの追加」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_1.png" width="50%" >
 
 1. ビューの追加ダイアログで、以下のように設定し、「追加」ボタンをクリックします。
     - ビュー名: Index
@@ -599,11 +599,11 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - レイアウトまたはマスターページを使用する: チェックあり
     - レイアウト: ~/Views/Shared/\_SampleLayout.cshtml
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_2.png" width="25%" >
 
 1. Views フォルダに、`Menu` フォルダおよび `Index.cshtml` が作成されていることを確認します。
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_3.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_3.png" width="25%" >
 
 1. `Index.cshtml` の先頭に、ビューのタイトルを定義します。
 
@@ -722,7 +722,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - レイアウトまたはマスターページを使用する: チェックあり
     - レイアウト: ~/Views/Shared/\_SampleLayout.cshtml
 
-    <img src="./images/MVC/ScreenCapture_4_7_2_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_7_2_1.png" width="25%" >
 
 1. `Index.cshtml` の先頭に using 句を追加し、ビューのタイトルを定義します。
 
@@ -783,7 +783,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.7.3 注文データの詳細取得処理を Controller / View に追加
 次に、注文 ID をもとに、注文情報の詳細 (Order テーブルおよび Order Details テーブルのレコード) を取得・表示する処理を Controller / View に追加します。注文情報詳細画面の完成図を図 4-1 に示します。ここでは、図 4-1 のように、Order テーブル、Order Details テーブルの表示部分を、部分ビューとして作成します。
 
-<img src="./images/MVC/ScreenCapture_4_7_3_1.png" width="50%" >
+<img src="./images/tutorial/MVC/ScreenCapture_4_7_3_1.png" width="50%" >
 
 図 4-1 注文情報詳細画面の完成図
 
@@ -876,7 +876,7 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - モデルクラス: MVC_Sample.Logic.Common.OrderReturnValue
     - 部分ビューとして作成する: チェックあり
 
-    <img src="./images/MVC/ScreenCapture_4_7_3_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_7_3_2.png" width="25%" >
 
 1. \_OrderInfo.cshtml に、注文情報を表示するコンテンツを定義します。
 
@@ -1295,15 +1295,15 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
 ### 4.10.1 ASP.NET 状態サービスの開始
 1. スタートメニューの「プログラムとファイルの検索」ボックスで `services.msc` を実行します。
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_1.png" width="25%" >
 
 1. サービス画面から「ASP.NET 状態サービス」を右クリックし、「開始」を選択します。
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_2.png" width="25%" >
 
 1. 「ASP.NET 状態サービス」の状態が「開始」になったことを確認します。
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_3.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_3.png" width="25%" >
 
 ### 4.10.2 Visual Studio によるデバッグ実行
 1. Visual Studio のソリューション エクスプローラーで、`MVC_Sample` プロジェクトを右クリックし、「プロパティ」を選択します。
@@ -1312,41 +1312,41 @@ D 層自動生成ツールでは、単純な CRUD 処理を行う Dao クラス�
     - 開始動作: ページを指定する
     - ページ: Menu/Index
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_1.png" width="25%" >
 
 1. Visual Studio でサンプルプログラムをデバッグ実行します。
 
 1. メニュー画面が表示されることを確認し、「Go to Order List Page」をクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_2.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_2.png" width="50%" >
 
 1. 注文情報の一覧が表示されることを確認し、任意の行の「Select」をクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_3.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_3.png" width="50%" >
 
 1. 選択した注文 ID の注文サマリ情報が表示されるのを確認し、「Details」をクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_4.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_4.png" width="50%" >
 
 1. 注文詳細情報が表示されることを確認します。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_5.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_5.png" width="50%" >
 
 1. 注文サマリ情報の OrderID 列のリンクをクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_6.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_6.png" width="50%" >
 
 1. 注文サマリ情報の更新画面が表示されることを確認し、任意の値に編集します。ここで、OrderID、EmployeeID、CustomerID は読み取り専用です。編集が終了しましたら、「Update Order」をクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_7.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_7.png" width="50%" >
 
 1. 注文詳細情報についても、同様に OrderID 列のリンクをクリックし、更新画面を表示します。任意の値に編集し、「Update」をクリックします。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_8.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_8.png" width="25%" >
 
 1. 「Update to Database」をクリックし、編集内容を DB に反映させます。
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_9.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_9.png" width="50%" >
 
 ### 4.10.3 トレースログの確認
 1. `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` をメモ帳などで開きます。(yyyy-mm-dd には、実行日付が入ります)

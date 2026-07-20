@@ -35,7 +35,7 @@ Open Touryo is an application framework for .NET. Open Touryo targets .NET Frame
 
 Figure 1 1 shows the class configuration diagram of Open Touryo. Compared to traditional ASP.NET, configuration of B layer (business logic layer) and D layer (data access layer) part of existing Open Touryo does not change even in ASP.NET MVC. Thus, for developers who is experienced in using Open Touryo in ASP.NET, can use know-how development of B layer and D layer part.
 
-<img src="./images/MVC/ClassDiagram.png" width="75%" >
+<img src="./images/tutorial/MVC/ClassDiagram.png" width="75%" >
 
 Figure 1-1 Class configuration diagram of Open Touryo
 
@@ -72,7 +72,7 @@ Next, set up Open Touryo Template Base and database.
 Users of this tutorial can practice by adding screen or logic to the sample program that bundled with Open Touryo template base.
 Figure 3-1 shows the configuration of sample program and Figure 3-2 shows the Screen transition diagram of the tutorial.
 
-<img src="./images/MVC/ConfigurationDiagram.png" width="75%">
+<img src="./images/tutorial/MVC/ConfigurationDiagram.png" width="75%">
 
 Figure 3-1 Configuration of sample program
 
@@ -84,7 +84,7 @@ When the exercise of this tutorial is completed, three types of class, indicated
 |Common DAO|DAO class that is provided by Open Touryo framework. This class is used when D layer auto generation tool can not be used, such as the case of obtaining the result based on joined tables.|
 |DAO summary class|Facade class in D layer. This class is used for summarizing requests from business logic class when using multiple DAO classes in one transaction.|
 
-<img src="./images/MVC/ScreenTransitionDiagram.png" width="50%">
+<img src="./images/tutorial/MVC/ScreenTransitionDiagram.png" width="50%">
 
 Figure 3-2 Screen transition diagram of tutorial
 
@@ -96,13 +96,13 @@ The following section describes development flow using Open Touryo framework.
 
 1. Confirm that Visual Studio is launched and the sample program that bundled with Open Touryo template base is opened.
 
-    <img src="./images/MVC/ScreenCapture_4_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_1_1.png" width="25%" >
 
 ## 4.2 Create Model (Parameter and Return value class)
 ### 4.2.1 Create Parameter value class
 1. Select `Logic\Common` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add new class named `OrderParameterValue.cs`.
 
@@ -182,40 +182,40 @@ Perform the following steps to generate data access class and SQL files that imp
     - Connection string: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - Schema Info: Summary Information
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. If database information, such as connection string, are correct, *Display (Summary Information) dialog of schema information of DBMS* screen is shown.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_2.png" width="25%" >
 
     Click *Close* to close the dialog box.
 1. Click *Get Table List*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_3.png" width="50%" >
 
     In the *Note? (prerequisites)* dialog box, click *OK*.
 
 1. Tables and views in *Northwind* database are shown in list box. Since *Orders* table and *Order Details* table will be used in this tutorial, select all tables and views except *Order* table and *Order Details* table, and click *Delete*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_4.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_4.png" width="50%" >
 
 1. Confirm whether *Table List* contains only *Order* table and *Order Details* table, and click *Load*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_5.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_5.png" width="50%" >
 
 1. The *Generate D layer definition file* button is activated. Select *utf-8* as file encoding and click *Generate D layer definition file*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_6.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_6.png" width="50%" >
 
     Save as `C:\root\Info.csv`.
 
 1. Click *OK* in the dialog box displaying the message *Completion of generation of the D-layer definition information!*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_7.png" width="15%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_7.png" width="15%" >
 
 1. Click *Go to STEP 2*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_8.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_8.png" width="50%" >
 
 1. In the *STEP2* screen, enter input / output settings as follows:
     - D layer definition file: C:\root\Info.csv
@@ -223,24 +223,24 @@ Perform the following steps to generate data access class and SQL files that imp
     - Output File: C:\root
     - Leave the other fields as default.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_9.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_9.png" width="50%" >
 
     Click *Generate Program*.
 
 1. Click *OK* in the dialog box displaying the message *Automatic Generation Completed!*.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_10.png" width="15%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_10.png" width="15%" >
 
 1. Confirm that data access classes and SQL files are generated in `C:\root` folder.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_11.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_11.png" width="50%" >
 
     *Note:*  
     In the Open Touryo framework, the files with extensions `.sql` and `.xml` are SQL files. (For more details, refer to the Open Touryo framework user guide)
 
 1. To add generated data access class to sample program, select `MVC_Sample\Logic\Dao` folder in *Solution Explorer*, and click *Project* -> *Add Existing File* in toolbar.
 
-    <img src="./images/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_3_1_12.png" width="50%" >
 
 1. In the *Add Existing Item* screen, select `DaoOrders.cs` and `DaoOrder_Details.cs` in `C:\root` folder. Click *Add*.
 
@@ -277,7 +277,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 
 1. Select `Dao` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add class named `ConsolidatedLayerD.cs`.
 
@@ -421,7 +421,7 @@ In this section describes how to create *Dao Summary Class*. Dao summary Class i
 ## 4.4 Create Model (Business logic class)
 1. Select `MVC_Sample\Logic\Business` folder in the *Solution Explorer*. And click *Project* -> *Add Class* in toolbar.
 
-    <img src="./images/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_2_1_1.png" width="25%" >
 
 1. Add class named `OrdersLogic.cs`.
 
@@ -524,7 +524,7 @@ In this tutorial, create new layout and define view in compliance with this layo
 
 1. Right-click `Views\Shared` folder and select *Add* -> *View* option.
 
-    <img src="./images/MVC/ScreenCapture_4_5_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_5_1_1.png" width="25%" >
 
 1. In the *Add View* dialog, set the properties as follows and click *Add*.
     - View name: \_SampleLayout
@@ -533,7 +533,7 @@ In this tutorial, create new layout and define view in compliance with this layo
     - Create as a partial view: Uncheck the box
     - Use a layout or master page: Uncheck the box
 
-    <img src="./images/MVC/ScreenCapture_4_5_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_5_1_2.png" width="25%" >
 
 1. Define the layout in `_SampleLayout.cshtml` as follows.
 
@@ -578,13 +578,13 @@ In this tutorial, create new layout and define view in compliance with this layo
 ### 4.6.1 Create Controller
 1. Right-click `Controllers` folder and click *Add* -> *Controller* option.
 
-    <img src="./images/MVC/ScreenCapture_4_6_1_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_1_1.png" width="50%" >
 
 1. In the *Add Controller* dialog, set the properties as follows and click *Add*.
     - Controller name: MenuController
     - Template: Empty MVC controller
 
-    <img src="./images/MVC/ScreenCapture_4_6_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_1_2.png" width="25%" >
 
 1. Create an action method in `MenuController.cs` to accept request from views.
 
@@ -601,7 +601,7 @@ In this tutorial, create new layout and define view in compliance with this layo
 ### 4.6.2 Create View (Menu)
 1. In code view of Visual Studio, right-click somewhere of Index method of MenuController class and select *Add View*.
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_1.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_1.png" width="50%" >
 
 1. In the *Add View* dialog, set the properties as follows and click *Add*.
     - View name: Index
@@ -611,11 +611,11 @@ In this tutorial, create new layout and define view in compliance with this layo
     - Use a layout or master page: Check the box
     - Layout: ~/Views/Shared/\_SampleLayout.cshtml
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_2.png" width="25%" >
 
 1. Confirm that `Menu` folder and `Index.cshtml` file are created in `Views` folder.
 
-    <img src="./images/MVC/ScreenCapture_4_6_2_3.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_6_2_3.png" width="25%" >
 
 1. Define the title of view in `Index.cshtml`.
 
@@ -735,7 +735,7 @@ First, create the view for displaying the list of order information, that is, th
     - Use a layout or master page: Check the box
     - Layout: ~/Views/Shared/\_SampleLayout.cshtml
 
-    <img src="./images/MVC/ScreenCapture_4_7_2_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_7_2_1.png" width="25%" >
 
 1. Add using directive and define the title of view.
 
@@ -796,7 +796,7 @@ First, create the view for displaying the list of order information, that is, th
 ### 4.7.3 Add the process to get the details of order information to controller and view
 Next, add the process to get and display the details of order information by order id to controller and view. Figure 4-1 shows the completed drawing of order details view. Here, create partial views to display the records of Order table and Order Details table, as shown in Figure 4-1.
 
-<img src="./images/MVC/ScreenCapture_4_7_3_1.png" width="50%" >
+<img src="./images/tutorial/MVC/ScreenCapture_4_7_3_1.png" width="50%" >
 
 Figure 4-1 Completed drawing of order details view
 
@@ -889,7 +889,7 @@ Figure 4-1 Completed drawing of order details view
     - Model class: MVC_Sample.Logic.Common.OrderReturnValue
     - Create as a partial view: Check the box
 
-    <img src="./images/MVC/ScreenCapture_4_7_3_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_7_3_2.png" width="25%" >
 
 1. Define content area to display order information in `_OrderInfo.cshtml`.
 
@@ -1304,15 +1304,15 @@ Define uniform appearance of view in the application by using CSS file.
 ### 4.10.1 Start ASP.NET state service
 1. Run `services.msc` in the *Search programs and files* box on the start menu.
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_1.png" width="25%" >
 
 1. In *Services* window, right-click *ASP.NET state service* and select *Start*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_2.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_2.png" width="25%" >
 
 1. Confirm that the status of ASP.NET state services has been changed to *Started*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_1_3.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_1_3.png" width="25%" >
 
 ### 4.10.2 Debug the sample application
 1. In *Solution Explorer*, right-click `MVC_Sample` project and click *Properties*.
@@ -1321,41 +1321,41 @@ Define uniform appearance of view in the application by using CSS file.
     - Start Action: Spacific Page
     - Page: Menu/Index
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_1.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_1.png" width="25%" >
 
 1. Debug the sample application with Visual Studio.
 
 1. Confirm that menu screen is displayed and click *Go to Order List Page*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_2.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_2.png" width="50%" >
 
 1. Confirm that orders are displayed and click *Select* in any row.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_3.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_3.png" width="50%" >
 
 1. Confirm that order summary information, that has selected order id, is displayed and click *Details*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_4.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_4.png" width="50%" >
 
 1. Confirm that order details information is displyaed.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_5.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_5.png" width="50%" >
 
 1. Click the link in OrderId column in order summary information.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_6.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_6.png" width="50%" >
 
 1. Confirm that edit view of order summary information is displayed and edit values. Here, OrderID, EmployeeID, CustomerID are read-only. When finishing editing, click *Update Order*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_7.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_7.png" width="50%" >
 
 1. Similarly, click the link in OrderId column in order details information and display edit view. Edit value and click *Update*.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_8.png" width="25%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_8.png" width="25%" >
 
 1. Click *Update to Database* and reflect the changes in database.
 
-    <img src="./images/MVC/ScreenCapture_4_10_2_9.png" width="50%" >
+    <img src="./images/tutorial/MVC/ScreenCapture_4_10_2_9.png" width="50%" >
 
 ### 4.10.3 トレースログの確認
 1. Open log file - `C:\root\files\resource\Log\ACCESS.yyyy-mm-dd.log` (where, yyyy-mm-dd is executed date) in Notepad.

@@ -45,13 +45,13 @@ Open 棟梁は、.NET 用のアプリケーションフレームワークです�
 
 Open 棟梁のクラス構成図を図 1-1 に示します。
 
-<img src="./images/TABLEMAINTENANCE/ClassDiagram.ja.png" width="75%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ClassDiagram.ja.png" width="75%" >
 
 図 1-1　Open 棟梁のクラス構成図
 
 本チュートリアルでは、テーブルメンテナンス画面自動生成機能を使って、テーブルメンテナンス画面を生成する方法を説明します。テーブルメンテナンス画面自動生成機能の概要を、以下に示します。
 
-<img src="./images/TABLEMAINTENANCE/TableMaintainance.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/TableMaintainance.png" width="50%" >
 
 # 2. <a name="environment"></a>環境設定
 本チュートリアルでは、以下の環境を前提としています。
@@ -89,11 +89,11 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 # <a name="about"></a>3. 本チュートリアルでの演習課題について
 本チュートリアルでは、Visual Studio 2015 向け Open 棟梁テンプレート・ベースに付属のサンプルプログラムにテーブルメンテナンス画面自動生成機能で生成した画面・ロジックを追加・改修する形で演習を行います。サンプルプログラムの構成を図 3-1 に、チュートリアルの画面遷移図を図 3-2 に示します。
 
-<img src="./images/TABLEMAINTENANCE/ConfigurationDiagram.ja.png" width="75%">
+<img src="./images/tutorial/TABLEMAINTENANCE/ConfigurationDiagram.ja.png" width="75%">
 
 図 3-1 サンプルプログラムの構成図
 
-<img src="./images/TABLEMAINTENANCE/ScreenTransitionDiagram.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ScreenTransitionDiagram.png" width="50%" >
 
 図 3-2　サンプルプログラムの画面遷移図
 
@@ -109,42 +109,42 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - 接続文字列: Data Source=localhost\SQLExpress;Initial Catalog=Northwind;Integrated Security=true;
     - スキーマ情報: 概要情報
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_1.png" width="50%" >
 
 1. 接続文字列等の情報に誤りがなければ、「DBMSのスキーマ情報の表示（概要情報）ダイアログ」が表示されます。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_2.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_2.png" width="25%" >
 
     本ダイアログが表示されたことを確認し、「閉じる」ボタンをクリックして、ダイアログを閉じます。
 
 1. 「テーブル一覧の取得」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_3.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_3.png" width="25%" >
 
     テーブル名称に関する注意を促すダイアログが表示されますが、「OK」ボタンをクリックして閉じてください。
 
 1. Northwind データベースのテーブル／ビューがリストに表示されます。本チュートリアルでは、「Products」「Categories」「Supplier」テーブルを使用します。これらのテーブル以外を選択して、「削除」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_4.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_4.png" width="50%" >
 
 1. リスト内の項目が、以下の図のようになったことを確認し、「ロード」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_5.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_5.png" width="50%" >
 
 1. 「D層定義情報を生成」ボタンが活性化されますので、出力エンコーディングとして「utf-8」を選択し、「D層定義情報を生成」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_6.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_6.png" width="25%" >
 
     D 層定義情報ファイルの保存ダイアログが表示されますので、`C:\root\Info.csv` にファイルを保存します。
 
 1. D 層定義情報ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_7.png" width="15%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_7.png" width="15%" >
 
 ### 4.1.2 SQL ファイル、Dao クラス、テーブルメンテナンス画面の生成
 1. 「STEP2へ遷移」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_8.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_8.png" width="25%" >
 
 1. 「ステップ2」画面が表示されますので、以下のように値を設定し、「プログラムを生成する」ボタンをクリックします。
     - D 層定義情報ファイル: C:\root\Info.csv
@@ -152,7 +152,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - 出力ファイル: C:\root
     - 上記以外はデフォルトのまま
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_9.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_9.png" width="50%" >
 
 1. 「オプション」ボタンをクリックします。
 
@@ -160,17 +160,17 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - データプロバイダー: SQL Server Client
     - テーブルメンテナンス画面を生成します: チェックを入れる
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_9_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_9_2.png" width="50%" >
 
 1. 「プログラムを生成する」ボタンをクリックします。
 
 1. Dao、SQL ファイルが正常に生成できたことを示すダイアログが表示されますので、「OK」ボタンをクリックして閉じます。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_10.png" width="15%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_10.png" width="15%" >
 
 1. `C:\root` フォルダ以下に、Dao ファイル、SQL ファイルが生成されていることを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_1_11.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_1_11.png" width="50%" >
 
     【注意】Open 棟梁では、SQL ファイルとして、拡張子が `.sql` のファイルと、`.xml` のファイルがある。（詳しくは Open 棟梁の説明書をご覧ください）
 
@@ -224,7 +224,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 1. 「SupplierID」列と「CategoryID」列のコントロールを、ドロップダウンリストに変更します。
     1. 「SupplierID」列と「CategoryID」列のコントロールを探します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_2_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_2_1.png" width="50%" >
 
     「SupplierID」列と「CategoryID」列のコントロールは、「AND = 条件」エリア、「AND Like 条件」エリア、「OR = 条件」、「OR Like 条件」エリアの 4 つのエリアに実装されています。たとえば、「AND = 条件」エリアには以下のように実装されています。
 
@@ -252,7 +252,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
         </tr>
         ```
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_2_2.png" width="25%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_2_2.png" width="25%" >
 
     1. 同様に、「AND Like 条件」エリア、「OR = 条件」エリア、「OR Like 条件」エリアの WebCustomTextBox コントロールも、WebCustomDropDownList に変更します。
 
@@ -549,15 +549,15 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 
 1. スタートメニューの「プログラムとファイルの検索」から、`services.msc` を実行します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_1.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_1.png" width="25%" >
 
 1. 「サービス」画面で、**ASP.NET 状態サービス** を右クリックして「開始」を選択します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_2.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_2.png" width="25%" >
 
 1. **ASP.NET 状態サービス**の状態が「開始」になったことを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_3.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_3.png" width="25%" >
 
 1. Visual Studio で、`Aspx\start\menu.aspx` を右クリックして、「スタート ページに設定」を選択します。
 
@@ -567,23 +567,23 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
     - ユーザID: 任意の文字列 (空文字は不可)
     - パスワード: 任意の文字列 (空文字でもよい)
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_4.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_4.png" width="25%" >
 
 1. 「一覧→更新」リンクをクリックし、`ProductsConditionSearch.aspx` 画面を表示します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_5.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_5.png" width="25%" >
 
 1. SupplierID と CategoryID のコントロールがドロップダウンリストに変わっていることを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_6.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_6.png" width="50%" >
 
 1. SupplierID のドロップダウンリストに、Suppliers テーブルのレコードが表示されることを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_7.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_7.png" width="25%" >
 
 1. 同様に、CategoryID のドロップダウンリストに、Categories テーブルのレコードが表示されることを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_2_5_8.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_2_5_8.png" width="25%" >
 
 ## 4.3 生成された画面の動作確認
 ### 4.3.1 ProductsConditionalSearch 画面の動作確認
@@ -591,40 +591,40 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 
 1. 何も入力せずに「上記の条件で検索」ボタンをクリックし、全レコードが表示されることを確認します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_1.png" width="50%" >
 
 1. 検索条件を入力して「上記の条件で検索」ボタンをクリックします。デフォルトでは、入力された検索条件は、順番に結合されます。
     1. 「AND = 検索」を使用する (入力された検索条件が「列１ = 条件１ AND 列２ = 条件２…」のように結合される) 場合は、「AND = 条件」エリアのテキストボックスに検索条件を入力します。
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_2.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_2.png" width="50%" >
 
     1. 「AND = 検索」と「OR = 検索」を使用する (入力された検索条件が「列１ = 条件１ AND 列２ = 条件２ OR 列３ = 条件３…」のように結合される) 場合は、「AND = 条件」エリアおよび「OR = 条件」のテキストボックスに検索条件を入力します。ここで、スペースで区切って条件を指定することで、複数の値を指定することができます。
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_3.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_3.png" width="50%" >
 
     1. 「OR Like 検索」を使用する (入力された検索条件が「列１ Like 条件１ OR 列２ Like 条件２…」のように結合される) 場合は、「OR Like 条件」エリアのテキストボックスに検索条件を入力します。ここで、検索条件にはワイルドカードを使用できます。
 
-        <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_1_4.png" width="50%" >
+        <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_1_4.png" width="50%" >
 
 ### 4.3.2 ProductsDetail 画面の動作確認
 1. 4.2.5 項を参考にアプリケーションをデバッグ実行し、`ProductsDetail.aspx` を表示します。
 
 1. 新しいレコードを挿入する場合は、「レコードを追加する。」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_2_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_2_1.png" width="50%" >
 
 1. 既存のレコードを更新または削除する場合は、「上記の条件で検索」ボタンをクリックし、該当レコードの「選択」ボタンをクリックします。デフォルトでは、すべてのテキストボックスが読み取り専用になっています。レコードを更新する場合は、「編集を可能にする」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_2_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_2_2.png" width="50%" >
 
 ### 4.3.3 ProductsSearchAndUpdate 画面の動作確認
 1. 4.2.5 項を参考にアプリケーションをデバッグ実行し、`ProductsSearchAndUpdate.aspx` を表示します。`ProductsSearchAndUpdate.aspx` では、複数レコードに対するバッチ更新ができます。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_3_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_3_1.png" width="50%" >
 
 1. レコードを更新する場合は、値を更新して「更新」リンクをクリックします。レコードを削除する場合は「削除」リンクをクリックします。「更新」または「削除」リンクをクリックすると、「下記の結果セットをバッチ更新する」ボタンが有効になります。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_4_3_3_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_4_3_3_2.png" width="50%" >
 
 1. 「下記の結果セットをバッチ更新する」ボタンをクリックして、変更内容をバッチ更新します。
 
@@ -640,7 +640,7 @@ Open 棟梁のクラス構成図を図 1-1 に示します。
 
 このチュートリアルでは、「タイムスタンプ列名」テキストボックスに "Timestamp" と入力します。
 
-<img src="./images/TABLEMAINTENANCE/ScreenCapture_5_1_2_1.png" width="50%" >
+<img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_1_2_1.png" width="50%" >
 
 **【注意】**  
 my_table テーブルのタイムスタンプ列は、timestamp 型です。timestamp 型の列は自動的に更新されるため、「更新方法」テキストボックスには何も入力する必要がありません。もし、タイムスタンプ列が自動更新されない場合は、「更新方法」テキストボックスに更新方法を入力します。たとえば、タイムスタンプ列が datetime 型の場合は、「更新方法」テキストボックスには "SYSDATETIME()" と入力します。
@@ -861,14 +861,14 @@ my_table テーブルのタイムスタンプ列は、timestamp 型です。time
 ### 5.3.1 my_tableDetail 画面の動作確認
 1. 4.2.5 項を参考にアプリケーションをデバッグ実行し、`my_tableDetail.aspx` を表示します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_1.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_1.png" width="50%" >
 
 1. 「レコードを追加する」ボタンをクリックして、以下の値で新規レコードを追加します。
     - ID: 2
     - ID2: 3
     - Val: 4
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_2.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_2.png" width="50%" >
 
 1. 楽観的排他処理の動作を確認するために、以下のコマンドを実行します。(別の人がそのレコードを更新したケースを想定)
 
@@ -880,7 +880,7 @@ my_table テーブルのタイムスタンプ列は、timestamp 型です。time
 
 1. 「Val」列の値を編集して、「編集結果で更新する」ボタンをクリックします。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_5_3_1_3.png" width="50%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_5_3_1_3.png" width="50%" >
 
 1. 「0件更新しました」というメッセージが表示されることを確認します。先ほどの手順で、別の人がレコードを更新しました。そのときにタイムスタンプ列が更新されましたので、更新処理に失敗します。(楽観的排他処理が正常に動作している)
 
@@ -992,7 +992,7 @@ my_table テーブルのタイムスタンプ列は、timestamp 型です。time
 
 1. `UOC_RelatedCheck` メソッドにブレークポイントを設置します。
 
-    <img src="./images/TABLEMAINTENANCE/ScreenCapture_6_1.png" width="25%" >
+    <img src="./images/tutorial/TABLEMAINTENANCE/ScreenCapture_6_1.png" width="25%" >
 
 1. `my_tableDetail.aspx.cs` を開き、`UOC_btnUpdate_Click` メソッドおよび `UOC_btnDelete_Click` メソッドで、`_3TierEngine` クラスを参照しているコードを検索します。
 
