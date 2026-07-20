@@ -10,6 +10,10 @@
 - [日本語版](./Tutorial.ja)
 - [英語版](./Tutorial)
 
+## NuGetパッケージ作成
+- [日本語版](./HowToCreateOpenTouryoNuGetPackages.ja)
+- [英語版](./HowToCreateOpenTouryoNuGetPackages)
+
 ## 外部リンク
 Open 棟梁についてさらに情報を知りたい方は、以下のサイトを参照してください。
 
