@@ -10,9 +10,9 @@ Click [here](./Home.ja) for Japanese version of this file.
 - [Japanese version](./Tutorial.ja)
 - [English version](./Tutorial)
 
-## Tutorial
-- [Japanese version](./Tutorial.ja)
-- [English version](./Tutorial)
+## Create NuGet Packages
+- [Japanese version](./HowToCreateOpenTouryoNuGetPackages.ja)
+- [English version](./HowToCreateOpenTouryoNuGetPackages)
 
 ## External links
 For more information of Open Touryo, visit the following sites. (The following sites are only displayed in Japanese.)
