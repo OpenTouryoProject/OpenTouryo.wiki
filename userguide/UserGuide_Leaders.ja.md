@@ -592,7 +592,7 @@ sessionState セクションの基本的な属性は、以下の 3 属性です�
  <!-- Ｄ層のSQL文キャッシュ機能のon・off -->
  <!-- 開発フェーズのことを考慮して、デフォルトoffに設定 -->
  <add key="FxSqlCacheSwitch" value="off"/>
- <!-- Ｄ層のSQLロード時のエンコーディングを指定（shift_jis、utf-8.etc） -->
+ <!-- Ｄ層のSQLロード時のエンコーディングを指定（shift_jis、utf-8 ,etc.） -->
  <add key="FxSqlEncoding" value="shift_jis"/>
  <!-- Ｄ層のコマンド タイムアウト値を指定（秒） -->
  <add key="FxSqlCommandTimeout" value="30"/>
@@ -624,7 +624,7 @@ sessionState セクションの基本的な属性は、以下の 3 属性です�
  <!-- Ｄ層のSQL文キャッシュ機能のon・off -->
  <!-- 開発フェーズのことを考慮して、デフォルトoffに設定 -->
  <add key="FxSqlCacheSwitch" value="off"/>
- <!-- Ｄ層のSQLロード時のエンコーディングを指定（shift_jis、utf-8.etc） -->
+ <!-- Ｄ層のSQLロード時のエンコーディングを指定（shift_jis、utf-8 ,etc.） -->
  <add key="FxSqlEncoding" value="shift_jis"/>
  <!-- Ｄ層のコマンド タイムアウト値を指定（秒） -->
  <add key="FxSqlCommandTimeout" value="30"/>
@@ -901,8 +901,23 @@ log4net では、1 系 ⇔ 2 系のローリングを代替する、バックア
 - filter、logger level 設定：両方適用され、より厳しい設定が適用される。
 
 **＜その他、特殊なオプション＞**
-- **Lockingmodel タグ**：appender タグの子ノードに記述すると複数プロセスから単一のファイルにログ出力できる（ただし競合が多い場合、ログが欠落する可能性がある [8]）。type 属性：`log4net.Appender.FileAppender+ExclusiveLock`（排他ロック。デフォルト値。複数プロセスからの書き込みは不可）、`log4net.Appender.FileAppender+MinimalLock`（最小限のロック。複数プロセスから書き込み可能だが性能は劣化）。
-- **ImmediateFlush タグ**：appender タグの子ノードに記述するとフラッシュ動作を制御できる。value 属性：`True`（バッファリングせず即時フラッシュ。デフォルト。クラッシュ時も全ログ出力）、`False`（バッファリング後フラッシュ。Disk I/O の負荷が軽減）。
+- **Lockingmodel タグ**：appender タグの子ノードに
+```XML
+<lockingmodel type="log4net.Appender.FileAppender+MinimalLock">
+```
+と記述すると複数プロセスから単一のファイルにログ出力できる（ただし競合が多い場合、ログが欠落する可能性がある [8]）。  
+type 属性：
+  - `log4net.Appender.FileAppender+ExclusiveLock`（排他ロック。デフォルト値。複数プロセスからの書き込みは不可）
+  - `log4net.Appender.FileAppender+MinimalLock`（最小限のロック。複数プロセスから書き込み可能だが性能は劣化）。
+
+- **ImmediateFlush タグ**：appender タグの子ノードに
+```XML
+<ImmediateFlush value="False" />
+```
+と記述するとバッファリングしてからフラッシュ（ログ出力）するようになる。  
+value 属性：
+  - `True`（バッファリングせず即時フラッシュ。デフォルト。クラッシュ時も全ログ出力）
+  - `False`（バッファリング後フラッシュ。Disk I/O の負荷が軽減）。
 
 # <a name="carryover"></a>2. 共通持ち回り情報の持ち回り処理
 本章では、共通持ち回り情報の定義方法と、その持ち回り処理について説明します。
@@ -1018,14 +1033,44 @@ namespace Touryo.Infrastructure.Business.Common
 namespace Touryo.Infrastructure.Business.Common
 namespace Touryo.Infrastructure.Business.Common
 {
-    /// <summary>戻り値親クラス２</summary>
-    /// <remarks>
-    /// シリアライズ可能にする（WS対応）自由に（拡張して）利用できる。
-    /// </remarks>
-    [Serializable()]
-    public class MyReturnValue : BaseReturnValue
+  /// <summary>戻り値親クラス２</summary>
+  /// <remarks>
+  /// シリアライズ可能にする（WS対応）自由に（拡張して）利用できる。
+  /// </remarks>
+  [Serializable()]
+  public class MyReturnValue : BaseReturnValue
+  {
+    #region インスタンス変数
+    private string _Output1;
+    private string _Output2;
+    #endregion
+    
+    #region プロパティ
+    public string Output1
     {
+      set
+      {
+        this._Output1 = value;
+      }
+      get
+      {
+        return this._Output1;
+      }
     }
+    
+    public string Output2
+    {
+      set
+      {
+        this._Output2 = value;
+      }
+      get
+      {
+        return this._Output2;
+      }
+    }
+    #endregion
+  }
 }
 ```
 図 2.2-2　「戻り値親クラス２」の実装のテンプレート
@@ -1077,25 +1122,30 @@ protected override void UOC_ConnectionOpen(
 BaseParameterValue parameterValue,
 DbEnum.IsolationLevelEnum iso)
 {
- // データアクセス制御クラス（ＤＡＭ）を生成
- BaseDam dam = new Touryo.Infrastructure.Public.Db.DamSqlSvr();
- // 接続文字列をロード
- string connstring = GetConfigParameter.GetConnectionString("ConnectionString_SQL");
- // ---------------------------------------------------------------------
- // コネクションをオープンする。
- dam.ConnectionOpen(connstring);
- // 必要であれば、閉塞のチェック処理などを実装する。---------------------
- // ---------------------------------------------------------------------
- // 分離レベルの設定。
- if (iso == DbEnum.IsolationLevelEnum.User)
- {
- // ユーザ指定の分離レベルに変更する。
- iso = DbEnum.IsolationLevelEnum.DefaultTransaction;
- }
- // トランザクションを開始する。
- dam.BeginTransaction(iso);
- // damを設定する。
- this.SetDam(dam);
+  // データアクセス制御クラス（ＤＡＭ）を生成
+  BaseDam dam = new Touryo.Infrastructure.Public.Db.DamSqlSvr();
+  
+  // 接続文字列をロード
+  string connstring = GetConfigParameter.GetConnectionString("ConnectionString_SQL");
+  
+  // コネクションをオープンする。
+  dam.ConnectionOpen(connstring);
+  
+  // 必要であれば、閉塞のチェック処理などを実装する。---------------------
+  // ---------------------------------------------------------------------
+  
+  // 分離レベルの設定。
+  if (iso == DbEnum.IsolationLevelEnum.User)
+  {
+    // ユーザ指定の分離レベルに変更する。
+    iso = DbEnum.IsolationLevelEnum.DefaultTransaction;
+  }
+  
+  // トランザクションを開始する。
+  dam.BeginTransaction(iso);
+  
+  // damを設定する。
+  this.SetDam(dam);
 }
 ```
 図 3.2　「DB 初期化処理」の実装例
@@ -1154,25 +1204,25 @@ protected override void UOC_DoAction(BaseParameterValue parameterValue, ref Base
  object[] paramSet = new object[] { parameterValue };
  try
  {
- // Latebind
- Latebind.InvokeMethod(this, methodName, paramSet);
+   // Latebind
+   Latebind.InvokeMethod(this, methodName, paramSet);
  }
  catch (System.Reflection.TargetInvocationException rtEx)
  {
- // InnerExceptionのスタックトレースを保存しておく（以下のリスローで消去されるため）。
- this.OriginalStackTrace = rtEx.InnerException.StackTrace;
- // InnerExceptionを投げなおす。
- throw rtEx.InnerException;
+   // InnerExceptionのスタックトレースを保存しておく（以下のリスローで消去されるため）。
+   this.OriginalStackTrace = rtEx.InnerException.StackTrace;
+   // InnerExceptionを投げなおす。
+   throw rtEx.InnerException;
  }
  finally
  {
- // レイトバインドにおいて、
- // ・ 戻り値（in）の場合、下位で生成した戻り値インスタンスは戻らない。
- // ・ 戻り値（ref, out）の場合、例外発生時は戻り値インスタンスは戻らない。
- // という問題がある。
- // ∴ （特に後者の対応のため、）
- // メンバ変数を使用して戻り値インスタンスを戻す。
- returnValue = this.ReturnValue;
+   // レイトバインドにおいて、
+   // ・ 戻り値（in）の場合、下位で生成した戻り値インスタンスは戻らない。
+   // ・ 戻り値（ref, out）の場合、例外発生時は戻り値インスタンスは戻らない。
+   // という問題がある。
+   // ∴ （特に後者の対応のため、）
+   // メンバ変数を使用して戻り値インスタンスを戻す。
+   returnValue = this.ReturnValue;
  }
  #endregion
 }
@@ -1239,22 +1289,22 @@ Exception ex)
  // 例外の振替処理
  if (ex.Message == "エラーの型、メッセージなどから振替対象の例外を特定")
  {
- // 業務例外へ振替
- returnValue.ErrorFlag = true;
- returnValue.ErrorMessageID = "振替後のエラーメッセージＩＤ";
- returnValue.ErrorMessage = "振替後のエラーメッセージ";
- returnValue.ErrorInfo = "－";
+   // 業務例外へ振替
+   returnValue.ErrorFlag = true;
+   returnValue.ErrorMessageID = "振替後のエラーメッセージＩＤ";
+   returnValue.ErrorMessage = "振替後のエラーメッセージ";
+   returnValue.ErrorInfo = "－";
  }
  else if (ex.Message == "エラーの型、メッセージなどから振替対象の例外を特定")
  {
- // システム例外へ振替
- // リスロー
- throw new BusinessSystemException("振替後のエラーメッセージＩＤ", "振替後のエラーメッセージ");
+   // システム例外へ振替
+   // リスロー
+   throw new BusinessSystemException("振替後のエラーメッセージＩＤ", "振替後のエラーメッセージ");
  }
  else
  {
- // リスロー
- throw ex;
+   // リスロー
+   throw ex;
  }
 }
 ```
@@ -1367,7 +1417,6 @@ protected override void UOC_CMNFormInit()
 {
  // フォーム初期化（初回ロード）時に実行する処理を実装する
  // TODO:
-
 }
 /// <summary>ページロードのUOCメソッド（共通：ポストバック）</summary>
 /// <remarks>実装必須</remarks>
@@ -1375,7 +1424,6 @@ protected override void UOC_CMNFormInit_PostBack()
 {
  // フォーム初期化（ポストバック）時に実行する処理を実装する
  // TODO:
-
 }
 ```
 図 5.1.1　「ページ ロード処理」の実装例
@@ -1391,7 +1439,6 @@ protected override void UOC_PreAction(FxEventArgs fxEventArgs)
 {
  // フレームワークの対象コントロールイベントの開始処理を実装する
  // TODO:
-
 }
 /// <summary>フレームワークの対象コントロールイベントの終了処理を実装</summary>
 /// <param name="fxEventArgs">イベントハンドラの共通引数</param>
@@ -1399,14 +1446,26 @@ protected override void UOC_AfterAction(FxEventArgs fxEventArgs)
 {
  // フレームワークの対象コントロールイベントの終了処理を実装する
  // TODO:
-
 }
 #endregion
 ```
 図 5.1.2　「P層イベント処理の開始・終了処理」の実装例
 
 ### 5.1.3 「画面遷移処理」を実装する
-「画面遷移処理」は実装必須の処理です。「UOC_Screen_Transition」メソッドを「画面コード親クラス２」でオーバーライドします。この UOC メソッドは、P 層のイベント処理が返す URL (パス) を引数に指定された状態でフレームワークから呼び出されます。この URL (パス) を使用して画面遷移をするメソッドを実装することで、画面遷移方式をシステム全体で統一できます。なお、画面遷移には、フレームワーク提供の画面遷移制御機能を利用します (詳細は「各機能編」を参照)。
+「画面遷移処理」は実装必須の処理です。
+
+「UOC_Screen_Transition」メソッドを「画面コード親クラス２」でオーバーライドします。
+
+- この UOC メソッドは、P 層のイベント処理が返す URL (パス) を引数に指定された状態でフレームワークから呼び出されます。
+- この URL (パス) を使用して画面遷移をするメソッドを実装することで、画面遷移方式をシステム全体で統一できます。
+- なお、画面遷移には、フレームワーク提供の画面遷移制御機能を利用できます (詳細は「各機能編」を参照)。
+
+- 画面遷移制御機能を利用する場合
+  - ScreenTransition メソッド
+  - TransitionMethod プロパティ
+- 画面遷移制御機能を利用しない場合
+  - FxTransfer メソッド
+  - FxRedirect メソッド
 
 ```CS
 #region 画面遷移メソッド
@@ -1414,40 +1473,40 @@ protected override void UOC_AfterAction(FxEventArgs fxEventArgs)
 /// <param name="url">画面遷移する場合のURL</param>
 protected override void UOC_Screen_Transition(string url)
 {
- // urlが空の場合、どこにも遷移せず、ポストバックとなる。
- if (url == "")
- {
- // 何もしない。
- }
- else
- {
- if (MyBaseController.TransitionMethod == FxLiteral.OFF)
- {
- // 画面遷移制御部品を使用しない場合
- // 画面遷移方法を取得（テストプログラム用パラメータ）
- string screenTransitionMethod =
- GetConfigParameter.GetConfigValue("ScreenTransitionMethod");
- if (screenTransitionMethod == "1")
- {
- // フレームワーク管理下の画面遷移（Transfer）
- this.FxTransfer(url);
- }
- else if (screenTransitionMethod == "2")
- {
- // フレームワーク管理下の画面遷移（Redirect）
- this.FxRedirect(url);
- }
- else
- {
- // パラメータ指定ミス
- }
- }
- else
- {
- // 画面遷移制御部品を使用して画面遷移
- this.ScreenTransition(url);
- }
- }
+  // urlが空の場合、どこにも遷移せず、ポストバックとなる。
+  if (url == "")
+  {
+    // 何もしない。
+  }
+  else
+  {
+    if (MyBaseController.TransitionMethod == FxLiteral.OFF)
+    {
+      // 画面遷移制御部品を使用しない場合
+      // 画面遷移方法を取得（テストプログラム用パラメータ）
+      string screenTransitionMethod =
+      GetConfigParameter.GetConfigValue("ScreenTransitionMethod");
+      if (screenTransitionMethod == "1")
+      {
+        // フレームワーク管理下の画面遷移（Transfer）
+        this.FxTransfer(url);
+      }
+      else if (screenTransitionMethod == "2")
+      {
+        // フレームワーク管理下の画面遷移（Redirect）
+        this.FxRedirect(url);
+      }
+      else
+      {
+        // パラメータ指定ミス
+      }
+    }
+    else
+    {
+      // 画面遷移制御部品を使用して画面遷移
+      this.ScreenTransition(url);
+    }
+  }
 }
 #endregion
 ```
@@ -1464,7 +1523,7 @@ protected override void UOC_Screen_Transition(string url)
 |２|システム例外|`UOC_ABEND(BusinessSystemException bsEx, FxEventArgs fxEventArgs)`|
 |３|その他、一般的な例外|`UOC_ABEND(Exception ex, FxEventArgs fxEventArgs)`|
 
-これらの UOC メソッドに、例外の種類を区別して、メッセージ編集、共通メッセージの表示、アクセス ログ出力、エラー ログ出力 .etc の処理を実装します。
+これらの UOC メソッドに、例外の種類を区別して、メッセージ編集、共通メッセージの表示、アクセス ログ出力、エラー ログ出力 ,etc. の処理を実装します。
 
 - **業務例外の例外処理**：処理後に例外のリスローをしません。「業務例外」を使用した「メッセージ編集」・「共通メッセージの表示」の処理を実装できます。
 
@@ -1513,69 +1572,69 @@ protected override void UOC_ABEND(Exception ex, FxEventArgs fxEventArgs)
 ```CS
 /// <summary>例外発生時に、エラー画面に画面遷移</summary>
 private void TransferErrorScreen(Exception ex) {
- if (this.AjaxExtensionStatus == FxEnum.AjaxExtStat.IsAjaxExtension){
- // Ajax Extensionの場合は、エラー画面を戻さないこと！
- throw ex;
- }
- else if (this.IsClientCallback) {
- // Client Callbackの場合は、エラー画面を戻さないこと！
- throw ex;
- }
- else {
- #region 例外型を判別しエラーメッセージIDを取得
- // エラーメッセージ
- string err_msg;
- // エラー情報をセッションから取得
- string err_info;
- // エラーのタイプ
- string[] arrErrType = ex.GetType().ToString().Split('.');
- string errType = arrErrType[arrErrType.Length - 1];
- // エラーメッセージＩＤ
- string errMsgId = "";
- if (errType == "BusinessSystemException") {
- // システム例外
- BusinessSystemException bsEx = (BusinessSystemException)ex;
- errMsgId = bsEx.messageID;
- }
- else if (errType == "FrameworkException") {
- // フレームワーク例外
- FrameworkException fxEx = (FrameworkException)ex;
- errMsgId = fxEx.messageID;
- }
- else {
- // それ以外の例外
- errMsgId = "－";
- }
- #endregion
- #region エラー時に、セッションを開放しないで、業務を続行可能にする処理を追加。
- // 不正操作エラー
- if (errMsgId == "IllegalOperationCheckError") {
- // セッションをクリアしない
- HttpContext.Current.Items.Add(FxHttpContextIndex.SESSION_ABANDON_FLAG, false);
- }
- else {
- // セッションをクリアする
- HttpContext.Current.Items.Add(FxHttpContextIndex.SESSION_ABANDON_FLAG, true);
- }
- #endregion
- #region エラー画面に表示するエラー情報を作成
- err_msg = System.Environment.NewLine +
- "エラーメッセージＩＤ: " + errMsgId + System.Environment.NewLine +
- "エラーメッセージ: " + ex.Message.ToString();
- err_info = System.Environment.NewLine +
- "対象URL: " + Request.Url.ToString() + System.Environment.NewLine +
- "スタックトレース:" + ex.StackTrace.ToString() + System.Environment.NewLine +
- "Exception.ToString():" + ex.ToString();
- // Form情報を出力するために、遷移方法をServer.Transferに変更。
- // また、情報受け渡しを、HttpContextに変更。
- HttpContext.Current.Items.Add(FxHttpContextIndex.SYSTEM_EXCEPTION_MESSAGE, err_msg);
- HttpContext.Current.Items.Add(FxHttpContextIndex.SYSTEM_EXCEPTION_INFORMATION, err_info);
- #endregion
- // エラー画面へのパスを取得 --- チェック不要（ベースクラスでチェック済み）
- string errorScreenPath = GetConfigParameter.GetConfigValue(FxLiteral.ERROR_SCREEN_PATH);
- // エラー画面へ画面遷移
- Server.Transfer(errorScreenPath);
- }
+  if (this.AjaxExtensionStatus == FxEnum.AjaxExtStat.IsAjaxExtension){
+    // Ajax Extensionの場合は、エラー画面を戻さないこと！
+    throw ex;
+  }
+  else if (this.IsClientCallback) {
+    // Client Callbackの場合は、エラー画面を戻さないこと！
+    throw ex;
+  }
+  else {
+    #region 例外型を判別しエラーメッセージIDを取得
+    // エラーメッセージ
+    string err_msg;
+    // エラー情報をセッションから取得
+    string err_info;
+    // エラーのタイプ
+    string[] arrErrType = ex.GetType().ToString().Split('.');
+    string errType = arrErrType[arrErrType.Length - 1];
+    // エラーメッセージＩＤ
+    string errMsgId = "";
+    if (errType == "BusinessSystemException") {
+      // システム例外
+      BusinessSystemException bsEx = (BusinessSystemException)ex;
+      errMsgId = bsEx.messageID;
+    }
+    else if (errType == "FrameworkException") {
+      // フレームワーク例外
+      FrameworkException fxEx = (FrameworkException)ex;
+      errMsgId = fxEx.messageID;
+    }
+    else {
+      // それ以外の例外
+      errMsgId = "－";
+    }
+    #endregion
+    #region エラー時に、セッションを開放しないで、業務を続行可能にする処理を追加。
+    // 不正操作エラー
+    if (errMsgId == "IllegalOperationCheckError") {
+      // セッションをクリアしない
+      HttpContext.Current.Items.Add(FxHttpContextIndex.SESSION_ABANDON_FLAG, false);
+    }
+    else {
+      // セッションをクリアする
+      HttpContext.Current.Items.Add(FxHttpContextIndex.SESSION_ABANDON_FLAG, true);
+    }
+    #endregion
+    #region エラー画面に表示するエラー情報を作成
+    err_msg = System.Environment.NewLine +
+    "エラーメッセージＩＤ: " + errMsgId + System.Environment.NewLine +
+    "エラーメッセージ: " + ex.Message.ToString();
+    err_info = System.Environment.NewLine +
+    "対象URL: " + Request.Url.ToString() + System.Environment.NewLine +
+    "スタックトレース:" + ex.StackTrace.ToString() + System.Environment.NewLine +
+    "Exception.ToString():" + ex.ToString();
+    // Form情報を出力するために、遷移方法をServer.Transferに変更。
+    // また、情報受け渡しを、HttpContextに変更。
+    HttpContext.Current.Items.Add(FxHttpContextIndex.SYSTEM_EXCEPTION_MESSAGE, err_msg);
+    HttpContext.Current.Items.Add(FxHttpContextIndex.SYSTEM_EXCEPTION_INFORMATION, err_info);
+    #endregion
+    // エラー画面へのパスを取得 --- チェック不要（ベースクラスでチェック済み）
+    string errorScreenPath = GetConfigParameter.GetConfigValue(FxLiteral.ERROR_SCREEN_PATH);
+    // エラー画面へ画面遷移
+    Server.Transfer(errorScreenPath);
+  }
 }
 ```
 図 5.1.4-4　「共通エラー画面表示処理」の実装例
@@ -1592,31 +1651,31 @@ private void TransferErrorScreen(Exception ex) {
 ```CS
 /// <summary>画面起動時に実行されるイベントハンドラ</summary>
 protected void Page_Load(object sender, EventArgs e) {
- // 画面にエラーメッセージ・エラー情報を表示する----------------------------
- // エラーメッセージをＨＴＴＰコンテキストから取得
- // エラー情報をＨＴＴＰコンテキストから取得
- // 画面にエラーメッセージを表示する
- // 画面にエラー情報を表示する
- // ------------------------------------------------------------------------
- // 画面にフォーム情報を表示する--------------------------------------------
- // 画面にセッション情報を表示する------------------------------------------
- // ------------------------------------------------------------------------
- // セッション情報を削除する------------------------------------------------
- if ((bool)HttpContext.Current.Items[FxHttpContextIndex.SESSION_ABANDON_FLAG]) {
- // セッション タイムアウト検出用Cookieを消去
- // ※ Removeが正常に動作しないため、値を空文字に設定 ＝ 消去とする
- // Set-Cookie HTTPヘッダをレスポンス
- Response.Cookies.Set(FxCmnFunction.DeleteCookieForSessionTimeoutDetection());
- try {
- // セッションを消去
- Session.Abandon();
- }
- catch (Exception ex2) {
- // エラー発生時
- // このカバレージを通過する場合、
- // おそらく起動した画面のパスが間違っている。
- }
- }
+  // 画面にエラーメッセージ・エラー情報を表示する----------------------------
+  // エラーメッセージをＨＴＴＰコンテキストから取得
+  // エラー情報をＨＴＴＰコンテキストから取得
+  // 画面にエラーメッセージを表示する
+  // 画面にエラー情報を表示する
+  // ------------------------------------------------------------------------
+  // 画面にフォーム情報を表示する--------------------------------------------
+  // 画面にセッション情報を表示する------------------------------------------
+  // ------------------------------------------------------------------------
+  // セッション情報を削除する------------------------------------------------
+  if ((bool)HttpContext.Current.Items[FxHttpContextIndex.SESSION_ABANDON_FLAG]) {
+    // セッション タイムアウト検出用Cookieを消去
+    // ※ Removeが正常に動作しないため、値を空文字に設定 ＝ 消去とする
+    // Set-Cookie HTTPヘッダをレスポンス
+    Response.Cookies.Set(FxCmnFunction.DeleteCookieForSessionTimeoutDetection());
+    try {
+      // セッションを消去
+      Session.Abandon();
+    }
+    catch (Exception ex2) {
+      // エラー発生時
+      // このカバレージを通過する場合、
+      // おそらく起動した画面のパスが間違っている。
+    }
+  }
 }
 ```
 図 5.1.4-6　「エラー画面のコードビハインド」
@@ -1644,29 +1703,36 @@ protected void Page_Load(object sender, EventArgs e) {
 <html xmlns="http://www.w3.org/1999/xhtml" >
 <head id="Head1" runat="server">
  <title>無題のページ</title>
+ 
+ <!-- レームワークに必要な JavaScript 、JavaScript ファイル、プロジェクト共通の CSS ファイルなどヘのリンクを仕掛ける。-->
+ 
  <!--FxCode：add-start-->
  <script type="text/javascript" src="/（サイト名）/Framework/js/common.js"></script>
  <script type="text/javascript" src="/（サイト名）/Framework/js/ie_key_event.js"></script>
-
+ 
  <!-- onhelpイベントを無効にする。-->
  <script language="javascript" for="document" event="onhelp">
- event.returnValue = false;
+   event.returnValue = false;
  </script>
 
  <link rel="stylesheet" href="/（サイト名）/Css/style.css" type="text/css"/>
  <!--FxCode：add-end-->
 </head>
-<!--FxCode：add-js-event-->
+
+<!--FxCode：add-js-event--><!-- フレームワークに必要なJavaScript イベントを仕掛ける。-->
 <body onload=" Fx_Document_OnLoad();" onunload="Fx_Document_OnClose();">
+
  <!-- オートコンプリートを指定 -->
  <form id="form1" runat="server" autocomplete="on">
+
  <!--SampleCode：add-start-->
- <!--SampleCode：Contents-->
+ <!--SampleCode：Contents--><!-- Contentplaceholder を定義する。-->
  <asp:contentplaceholder id="ContentPlaceHolderA" runat="Server">
  This is Default Content -- Override on Page
  </asp:contentplaceholder>
  <!--SampleCode：add-end-->
- <!--FxCode：add-start-->
+ 
+ <!--FxCode：add-start--><!-- フレームワークに必要なHidden フィールドを仕掛ける。-->
  <asp:HiddenField ID="ChildScreenType" runat="server" Value="0" />
  <asp:HiddenField ID="ChildScreenUrl" runat="server" Value="0" />
  <asp:HiddenField ID="CloseFlag" runat="server" Value="0" />
@@ -1720,7 +1786,7 @@ protected partial class Aspx_Common_TestBlankScreen : BaseMasterController
 ※ URL をリターンする場合、画面遷移する。
 ※ 空文字列をリターンする場合、画面遷移せず、ポストバックになる。
 
- UOC メソッドは、共通イベントハンドラからレイトバインドで呼び出されるため「public」か「protected」で定義する必要がある（aspx.cs(vb)の「private」は特殊でレイトバインド不可能）。 
+UOC メソッドは、共通イベントハンドラからレイトバインドで呼び出されるため「public」か「protected」で定義する必要がある（aspx.cs(vb)の「private」は特殊でレイトバインド不可能）。 
 ```CS
 protected string UOC_TestScreen_btnMasterCommon_Click(FxEventArgs fxEventArgs)
 {
@@ -1801,16 +1867,15 @@ protected string UOC_btnMasterCommon_Click(FxEventArgs fxEventArgs)
 ```CS
 namespace Touryo.Infrastructure.Business.Exceptions
 {
- /// <summary>業務例外のメッセージID、メッセージに使用する
- /// 文字列定数を定義する定数クラス（ユーザ用）</summary>
- public class MyBusinessApplicationExceptionMessage
- {
- /// <summary>
- /// サンプルの業務例外のメッセージID、メッセージに使用する文字列定数
- /// </summary>
- public static readonly string[] SAMPLE_ERROR
- = new string[] { "MessageID_SampleError", "Message_SampleError" };
- }
+  /// <summary>業務例外のメッセージID、メッセージに使用する
+  /// 文字列定数を定義する定数クラス（ユーザ用）</summary>
+  public class MyBusinessApplicationExceptionMessage
+  {
+    /// <summary>
+    /// サンプルの業務例外のメッセージID、メッセージに使用する文字列定数
+    /// </summary>
+    public static readonly string[] SAMPLE_ERROR = new string[] { "MessageID_SampleError", "Message_SampleError" };
+  }
 }
 ```
 図 6.1-1　「業務例外」のメッセージ ID・メッセージを定義するクラス
@@ -1827,16 +1892,16 @@ throw new BusinessApplicationException(
 ```CS
 namespace Touryo.Infrastructure.Business.Exceptions
 {
- /// <summary>システム例外のメッセージID、メッセージに使用する
- /// 文字列定数を定義する定数クラス（ユーザ用）</summary>
- public class MyBusinessSystemExceptionMessage
- {
- /// <summary>
- /// サンプルのシステム例外のメッセージID、メッセージに使用する文字列定数
- /// </summary>
- public static readonly string[] SAMPLE_ERROR
- = new string[] { "MessageID_SampleError", "Message_SampleError" };
- }
+  /// <summary>システム例外のメッセージID、メッセージに使用する
+  /// 文字列定数を定義する定数クラス（ユーザ用）</summary>
+  public class MyBusinessSystemExceptionMessage
+  {
+    /// <summary>
+    /// サンプルのシステム例外のメッセージID、メッセージに使用する文字列定数
+    /// </summary>
+    public static readonly string[] SAMPLE_ERROR
+    = new string[] { "MessageID_SampleError", "Message_SampleError" };
+  }
 }
 ```
 図 6.1-3　「システム例外」のメッセージ ID・メッセージを定義するクラス
@@ -1852,20 +1917,20 @@ throw new BusinessSystemException(
 メッセージを外部ファイルで管理したい場合は、「メッセージ取得機能」を併用します (詳細は「各機能編」を参照)。
 
 ## 6.2 二重送信防止時のローディング ダイアログ
-二重送信防止機能を有効にしている場合に、ポストバック (ASP.NET 2.0 AJAX Extensions の部分更新用のポストバックを含む) 後、指定時間以上レスポンスが無い場合、下記のローディング ダイアログが表示されます。
+二重送信防止機能を有効にしている場合に、ポストバック後、指定時間以上レスポンスが無い場合、下記のローディング ダイアログが表示されます。
 
 <img src="./images/userguide/Leaders/fig6-2.ja.gif" width="50%">
 
 図 6.2　ローディング ダイアログ
 
-このローディング ダイアログの表示までの待ち時間、UI (見た目) .etc を変更する場合は、JavaScript ファイルを直接修正する必要があります。以下に修正箇所を示します。
+このローディング ダイアログの表示までの待ち時間、UI (見た目) ,etc. を変更する場合は、JavaScript ファイルを直接修正する必要があります。以下に修正箇所を示します。
 
 表 6.2　ローディング ダイアログ表示の変更と、対応する修正箇所
 
 |項番|変更点|修正対象のファイル／修正箇所|
 |:--|:--|:--|
-|１|表示までの待ち時間|`~\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\Framework\Js\common.js`。Fx_OnSubmit メソッド中の setTimeout メソッドに指定されるパラメタ (ミリ秒)。また Fx_DisplayProgressDialog メソッドを設定しなければ、ローディング ダイアログは表示されなくなる。|
-|２|UI (見た目)|`~\root\programs\C#\Samples\WebApp_sample\ProjectX_sample\Framework\Js\common.js`。Fx_InitProgressDialog メソッド中で生成される DIV エレメントの各種プロパティ。|
+|１|表示までの待ち時間|`~\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\Framework\Js\common.js`。Fx_OnSubmit メソッド中の setTimeout メソッドに指定されるパラメタ (ミリ秒)。また Fx_DisplayProgressDialog メソッドを設定しなければ、ローディング ダイアログは表示されなくなる。|
+|２|UI (見た目)|`~\root\programs\C#\Samples\WebApp_sample\WebForms_Sample\Framework\Js\common.js`。Fx_InitProgressDialog メソッド中で生成される DIV エレメントの各種プロパティ。|
 
 ## 6.3 キーイベント抑止機能のカスタマイズ
 キーイベント抑止機能は、ie_key_event.js へのリンクにより自動的に有効になります。これには、Enter によるサブミットの抑止、BackSpace による戻る操作の無効化、alt キー ＋ ← / → による戻る操作の無効化、右クリック (コンテキスト メニュー表示) の抑止、ショートカット／ファンクションキーと画面上のボタンのマップ (テンプレート) が実装されています。このうち「右クリック抑止」や「ショートカット／ファンクションキーのマップ」を行う場合は、JavaScript ファイルを直接修正 (カスタマイズ) します。
@@ -1972,33 +2037,33 @@ private void addControlEvent() {
 /// <summary>コントロール取得＆イベントハンドラ設定</summary>
 internal static void GetCtrlAndSetClickEventHandler(
 Control ctrl, string prefix, object eventHandler, Hashtable ControlHt) {
- [チェック処理]
- #region コントロール取得＆イベントハンドラ設定
- // 省略～
- // イベントハンドラを設定する。
- if (prefix == GetConfigParameter.GetConfigValue(MyLiteral.PREFIX_OF_CHECK_BOX)) {
- // CHECK BOX
- CheckBox checkBox = null;
- try {
- // キャストできる
- checkBox = (CheckBox)ctrl;
- }
- catch (Exception ex) {
- // キャストできない
- throw new FrameworkException(
- FrameworkExceptionMessage.CONTROL_TYPE_ERROR[0],
- String.Format(FrameworkExceptionMessage.CONTROL_TYPE_ERROR[1], prefix, ctrl.GetType().ToString()), ex);
- }
- checkBox.CheckedChanged += (EventHandler)eventHandler;
- // ディクショナリに格納
- // ControlHt.Add(ctrl.ID, ctrl);
- ControlHt[ctrl.ID] = ctrl; // 2009/08/10-この行
- }
- else if
- ・・・
- // 省略～
- #endregion
- [再帰]
+  [チェック処理]
+  #region コントロール取得＆イベントハンドラ設定
+  // 省略～
+  // イベントハンドラを設定する。
+  if (prefix == GetConfigParameter.GetConfigValue(MyLiteral.PREFIX_OF_CHECK_BOX)) {
+    // CHECK BOX
+    CheckBox checkBox = null;
+    try {
+      // キャストできる
+      checkBox = (CheckBox)ctrl;
+    }
+    catch (Exception ex) {
+      // キャストできない
+      throw new FrameworkException(
+      FrameworkExceptionMessage.CONTROL_TYPE_ERROR[0],
+      String.Format(FrameworkExceptionMessage.CONTROL_TYPE_ERROR[1], prefix, ctrl.GetType().ToString()), ex);
+    }
+    checkBox.CheckedChanged += (EventHandler)eventHandler;
+    // ディクショナリに格納
+    // ControlHt.Add(ctrl.ID, ctrl);
+    ControlHt[ctrl.ID] = ctrl; // 2009/08/10-この行
+  }
+  else if
+  ・・・
+  // 省略～
+  #endregion
+  [再帰]
 }
 ```
 図 7-4　「イベント追加処理」の実装例（1）
@@ -2010,34 +2075,34 @@ Control ctrl, string prefix, object eventHandler, Hashtable ControlHt) {
 /// <summary>コントロール取得＆イベントハンドラ設定</summary>
 internal static void GetCtrlAndSetClickEventHandler(
 Control ctrl, string prefix, object eventHandler, Hashtable ControlHt) {
- [チェック処理]
- #region コントロール取得＆イベントハンドラ設定
- // 省略～
- // イベントハンドラを設定する。
- if (prefix == GetConfigParameter.GetConfigValue(FxLiteral.PREFIX_OF_BUTTON)) {
- // BUTTON
- Button button = null;
- if(ctrl is Button) {
- // キャストできる
- button = (Button)ctrl;
- }
- else {
- // キャストできない
- throw new FrameworkException(
- FrameworkExceptionMessage.CONTROL_TYPE_ERROR[0],
- String.Format(FrameworkExceptionMessage.CONTROL_TYPE_ERROR[1],
- prefix, ctrl.GetType().ToString()));
- }
- button.Click += (EventHandler)eventHandler;
- // ディクショナリに格納
- controlHt[ctrl.ID] = ctrl;
- reak;
- }
- else if
- ・・・
- // 省略～
- #endregion
- [再帰]
+  [チェック処理]
+  #region コントロール取得＆イベントハンドラ設定
+  // 省略～
+  // イベントハンドラを設定する。
+  if (prefix == GetConfigParameter.GetConfigValue(FxLiteral.PREFIX_OF_BUTTON)) {
+    // BUTTON
+    Button button = null;
+    if(ctrl is Button) {
+      // キャストできる
+      button = (Button)ctrl;
+    }
+    else {
+      // キャストできない
+      throw new FrameworkException(
+      FrameworkExceptionMessage.CONTROL_TYPE_ERROR[0],
+      String.Format(FrameworkExceptionMessage.CONTROL_TYPE_ERROR[1],
+      prefix, ctrl.GetType().ToString()));
+    }
+    button.Click += (EventHandler)eventHandler;
+    // ディクショナリに格納
+    controlHt[ctrl.ID] = ctrl;
+    reak;
+  }
+  else if
+  ・・・
+  // 省略～
+  #endregion
+  [再帰]
 ```
 図 7-4　「イベント追加処理」の実装例（2）
 
