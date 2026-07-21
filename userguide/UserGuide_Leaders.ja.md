@@ -332,8 +332,8 @@
 web.config の appSettings セクションには、app.config ファイルへのリンクを記述します [1]。app.config ファイルへの設定の詳細は、次節で説明します。
 
 ```XML
-<!-- appSettingsの設定 -->
-<appSettings file="app.config"></appSettings>
+  <!-- appSettingsの設定 -->
+  <appSettings file="app.config" />
 ```
 図 1.1.1　appSettings セクション
 
@@ -341,30 +341,19 @@ web.config の appSettings セクションには、app.config ファイルへの
 web.config の connectionStrings セクションには、DB への接続文字列を設定できます。
 
 ```XML
-<!-- connectionStringsの設定 -->
-<connectionStrings>
- <!-- SQL Server / SQL Client用 -->
- <add name="ConnectionString_SQL"
- connectionString="Data Source=xxx\SQLEXPRESS;Initial Catalog=xxx;User ID=xxx;Password=xxx;"/>
- <!-- Oracle / ODP.NET用 -->
- <add name="ConnectionString_ODP1"
- connectionString="User Id=xxx;Password=xxx;Data Source=orcl;"/>
- <!-- Oracle / ODP.NET(Instant Client)用 -->
- <add name="ConnectionString_ODP2"
- connectionString="User Id=x;Password=xxx;Data Source=xxx/XE;"/>
- <!-- DB2 / DB2.NET用 -->
- <add name="ConnectionString_DB2"
- connectionString="Database=xxx;User ID=xxx;Password=xxx"/>
- <!-- HiRDB / HiRDBデータプロバイダ用 -->
- <add name="ConnectionString_HIR"
- connectionString="DataSource=C:\\Windows\\HiRDB.ini;UID=xxx;PWD=xxx;"/>
- <!-- MySQL / MySQL Connector/NET用 -->
- <add name="ConnectionString_MCN"
- connectionString="Server=xxx;Database=xxx;User Id=xxx;Password=xxx"/>
- <!-- PostgreSQL / Npgsql用 -->
- <add name="ConnectionString_NPS"
- connectionString="HOST=xxx;DATABASE=xxx;USER ID=xxx;PASSWORD=xxx;"/>
-</connectionStrings>
+  <!-- connectionStringsの設定 -->
+  <connectionStrings>
+    <!-- SQL Server / SQL Client用 -->
+    <add name="ConnectionString_SQL" connectionString="Data Source=localhost;Initial Catalog=Northwind;User ID=sa;Password=seigi@123;Encrypt=false;" />
+    <!-- Multi-DB / OLEDB.NET用 -->
+    <add name="ConnectionString_OLE" connectionString="Provider=SQLOLEDB;Data Source=localhost;Integrated Security=SSPI;Initial Catalog=Northwind;" />
+    <!-- Multi-DB / ODCB.NET用 -->
+    <add name="ConnectionString_ODBC" connectionString="Dsn=odbc_test1" />
+    <!-- Oracle / ODP.NET用 -->
+    <add name="ConnectionString_ODP" connectionString="User Id=SCOTT;Password=tiger;Data Source=localhost/XE;" />
+    <!-- MySQL / MySQL Connector/NET用 -->
+    <add name="ConnectionString_MCN" connectionString="Server=localhost;Database=test;User Id=root;Password=seigi@123;" />
+  </connectionStrings>SampleLogConfMobile
 ```
 図 1.1.2-1　connectionStrings セクションの実装例
 
@@ -690,72 +679,105 @@ sessionState セクションの基本的な属性は、以下の 3 属性です�
 
 ```XML
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- log4net構成設定のセクション-->
-<log4net debug="true"><!-- ←debug="true"の場合、デバッグ用のコンソール出力が有効になる。-->
- <!-- ローリング・ログファイル出力用アペンダ-->
- <appender name="（★アペンダ名１）" type="log4net.Appender.RollingFileAppender">
- <param name="File" value="（★ファイルパス）" />
- <!-- ローリングの設定-->
- <param name="StaticLogFileName" value="false" />
- <param name="RollingStyle" value="date" />
- <param name="DatePattern" value="".="""yyyy-MM-dd".log="""" />
- <!-- 書き込み時の設定（追加or 上書き、出力エンコーディング）-->
- <param name="AppendToFile" value="true" />
- <encoding value="utf-8" />
- <!-- メッセージのフォーマット-->
- <layout type="log4net.Layout.PatternLayout">
- <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
- </layout>
- <!-- フィルタ（範囲）の設定-->
- <filter type="log4net.Filter.LevelRangeFilter">
- <levelMin value="DEBUG" />
- <levelMax value="FATAL" />
- </filter>
- </appender>
-```
-図 1.3.1-1　log4net の設定ファイル アペンダの定義例（1）[4]
+<!-- log4net構成設定のセクション -->
 
-```XML
-<!-- ローリング・ログファイル出力用アペンダ-->
-<appender name="（★アペンダ名２）" type="log4net.Appender.RollingFileAppender">
- <param name="File" value="（★ファイルパス）" />
- <!-- ローリングの設定-->
- <param name="StaticLogFileName" value="false" />
- <param name="RollingStyle" value="date" />
- <param name="DatePattern" value="".="""yyyy-MM-dd".log="""" />
- <!-- 書き込み時の設定（追加or 上書き、出力エンコーディング）-->
- <param name="AppendToFile" value="true" />
- <encoding value="utf-8" />
- <!-- メッセージのフォーマット-->
- <layout type="log4net.Layout.PatternLayout">
- <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
- </layout>
-<!-- フィルタ（範囲）の設定-->
- <filter type="log4net.Filter.LevelRangeFilter">
- <levelMin value="DEBUG" />
- <levelMax value="FATAL" />
- </filter>
-</appender>
-<!-- ログファイル出力用アペンダ-->
-<appender name="（★アペンダ名３）" type="log4net.Appender.FileAppender">
- <param name="File" value="（★ファイルパス）" />
- <!-- 書き込み時の設定（追加or 上書き、出力エンコーディング）-->
- <param name="AppendToFile" value="true" />
- <encoding value="utf-8" />
- <!-- メッセージのフォーマット-->
- <layout type="log4net.Layout.PatternLayout">
- <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
- </layout>
- <!-- フィルタ（範囲）の設定-->
- <filter type="log4net.Filter.LevelRangeFilter">
- <levelMin value="DEBUG" />
- <levelMax value="FATAL" />
- </filter>
-</appender>
-```
-図 1.3.1-2　log4net の設定ファイル アペンダの定義例（2）
+<log4net debug="true"><!-- ← debug="true"の場合、デバッグ用のコンソール出力が有効になる。 -->
 
-サンプル プログラムの設計を流用する場合は、`SampleLogConf.xml` (ASP.NET Web アプリケーション用)、`SampleLogConfMobile.xml` (ASP.NET Mobile Web アプリケーション用)、`SampleLogConfWebService.xml` (3層アプリケーション [5] 用) ファイルをそのまま利用可能です。上記には、次の 4 つのアペンダを定義、ログ出力をしています。
+    <!-- アペンダを選択することによって、ログの出力先を変更できる。 -->
+
+    <!--
+        アペンダの例
+
+        FileAppender        ：ファイルに出力。
+        RollingFileAppender ：ファイルに出力。ローリング機能付き。
+        EventLogAppender    ：イベントビューアに出力（ローカルのPCのみ）
+        ConsoleAppender     ：コンソールに出力
+        ※ FileAppender、RollingFileAppenderは、ネットワーク上のフォルダ共有やネットワークドライブにへの出力も可能
+    -->
+    
+    <!--
+        PatternLayoutで指定できるパターン
+        パターン        説明
+        %logger         ログ出力が行われたlogger名
+        %appdomain      アプリケーションドメイン名
+        ●%date         日時を出力。「%date{yyyy/MM/dd HH:mm:ss,fff}」といった詳細指定も可能。
+        ●%level        ログのレベル（Fatal/Errorなど）
+        ●%t            ログを生成したスレッド
+        ●%message      メッセージ
+        ●%newline      改行文字
+        %literal{-}     リテラル（%をそのまま出力する場合など）
+        %file           ファイル名
+        %class          クラス名
+        %method         メソッド名
+        %line           行番号
+        %location       ログ出力した際の関数名とファイルのフルパス
+        ※ %file ～ %locationは処理負荷が高くなるため必要な時以外は使用しない。
+        http://d.hatena.ne.jp/shima111/20060703
+    -->
+    
+    <!-- ローリング・ログファイル出力用アペンダ -->
+    <appender name="（★アペンダ名１）" type="log4net.Appender.RollingFileAppender">
+        <param name="File" value="（★ファイルパス）" />
+        <!-- ローリングの設定 -->
+        <param name="StaticLogFileName" value="false" />
+        <param name="RollingStyle" value="date " />
+        <param name="DatePattern" value='"."yyyy-MM-dd".log"' />
+        <!-- 書き込み時の設定（追加 or 上書き、出力エンコーディング） -->
+        <param name="AppendToFile" value="true" />
+        <encoding value="utf-8" />
+        <!-- メッセージのフォーマット -->
+        <layout type="log4net.Layout.PatternLayout">
+            <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
+        </layout>
+        <!-- フィルタ（範囲）の設定 -->
+        <filter type="log4net.Filter.LevelRangeFilter">
+            <levelMin value="DEBUG" />
+            <levelMax value="FATAL" />
+        </filter>
+    </appender>
+        
+    <!-- ローリング・ログファイル出力用アペンダ -->
+    <appender name="（★アペンダ名２）" type="log4net.Appender.RollingFileAppender">
+        <param name="File" value="（★ファイルパス）" />
+        <!-- ローリングの設定 -->
+        <param name="StaticLogFileName" value="false" />
+        <param name="RollingStyle" value="date " />
+        <param name="DatePattern" value='"."yyyy-MM-dd".log"' />
+        <!-- 書き込み時の設定（追加 or 上書き、出力エンコーディング） -->
+        <param name="AppendToFile" value="true" />
+        <encoding value="utf-8" />
+        <!-- メッセージのフォーマット -->
+        <layout type="log4net.Layout.PatternLayout">
+            <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
+        </layout>
+        <!-- フィルタ（範囲）の設定 -->
+        <filter type="log4net.Filter.LevelRangeFilter">
+            <levelMin value="DEBUG" />
+            <levelMax value="FATAL" />
+        </filter>
+    </appender>
+    
+    <!-- ログファイル出力用アペンダ -->
+    <appender name="（★アペンダ名３）" type="log4net.Appender.FileAppender">
+        <param name="File" value="（★ファイルパス）" />
+        <!-- 書き込み時の設定（追加 or 上書き、出力エンコーディング） -->
+        <param name="AppendToFile" value="true" />
+        <encoding value="utf-8" />
+        <!-- メッセージのフォーマット -->
+        <layout type="log4net.Layout.PatternLayout">
+            <param name="ConversionPattern" value="[%date{yyyy/MM/dd HH:mm:ss,fff}],[%-5level],[%thread],%message%newline" />
+        </layout>
+        <!-- フィルタ（範囲）の設定 -->
+        <filter type="log4net.Filter.LevelRangeFilter">
+            <levelMin value="DEBUG" />
+            <levelMax value="FATAL" />
+        </filter>
+    </appender>
+```
+図 1.3.1-1　log4net の設定ファイル アペンダの定義例 [4]
+
+
+サンプル プログラムの設計を流用する場合は、`SampleLogConf.xml` (ASP.NET Web アプリケーション用)、`SampleLogConfWebService.xml` (3層アプリケーション [5] 用) ファイルをそのまま利用可能です。上記には、次の 4 つのアペンダを定義、ログ出力をしています。
 
 - ACCESS ログ → アクセストレース ログ
 - SQLTRACE ログ → SQL トレース ログ
@@ -766,53 +788,55 @@ sessionState セクションの基本的な属性は、以下の 3 属性です�
 本項では、log4net のロガー設定について説明します。ロガーには、ログ出力時の動作を設定します (プログラムからは、ロガー名を使用してログ出力を行う)。設定項目には、Root ロガー・個別ロガーの定義、各ロガーとログ出力レベルの設定、各ロガーとアペンダとの対応があります。
 
 ```XML
-<!--
- ロガーを作成する。
- ロガーにはロガー名、アペンダ、出力レベルを設定する。
- 特定のレベルのログだけを出力したい場合には、フィルタ（範囲）機能を使用する。
--->
-<!--
- ↑出力レベル・高
- Fatal システム停止するような致命的な障害
- Error システム停止はしないが、問題となる障害
- Warn 障害ではない注意警告
- Info 操作ログなどの情報
- Debug 開発用のデバッグメッセージ
- All すべてのレベル
- ↓出力レベル・低
--->
-<!--
- Rootロガーを作成する（アペンダ×ｎ、出力レベルを設定する）。
- 全てのログがRootロガーに出力される。
--->
-<root>
- <level value="DEBUG" />
- <appender-ref ref="（★アペンダ名１）" />
- <appender-ref ref="（★アペンダ名２）" />
- <appender-ref ref="（★アペンダ名３）" />
-</root>
-<!--
- 個別のロガーを作成する（ロガー名、アペンダ×ｎ、出力レベルを設定する）。
- プログラムから個別のロガー名を指定したログは、個別のロガーで処理される。
--->
-<logger name="（★ロガー名１）">
- <level value="DEBUG" />
- <appender-ref ref="（★アペンダ名１）" />
- <appender-ref ref="（★アペンダ名２）" />
- <appender-ref ref="（★アペンダ名３）" />
-</logger>
-<logger name="（★ロガー名２）">
- <level value="DEBUG" />
- <appender-ref ref="（★アペンダ名１）" />
- <appender-ref ref="（★アペンダ名２）" />
- <appender-ref ref="（★アペンダ名３）" />
-</logger>
-<logger name="（★ロガー名３）">
- <level value="DEBUG" />
- <appender-ref ref="（★アペンダ名１）" />
- <appender-ref ref="（★アペンダ名２）" />
- <appender-ref ref="（★アペンダ名３）" />
-</logger>
+    <!--
+        ロガーを作成する。
+        ロガーにはロガー名、アペンダ、出力レベルを設定する。
+        特定のレベルのログだけを出力したい場合には、
+        フィルタ（範囲）機能を使用する。
+        -->
+    <!--
+        ↑出力レベル・高
+        Fatal         システム停止するような致命的な障害
+        Error         システム停止はしないが、問題となる障害
+        Warn          障害ではない注意警告
+        Info          操作ログなどの情報
+        Debug         開発用のデバッグメッセージ
+        All           すべてのレベル
+        ↓出力レベル・低
+    -->
+    <!--
+        Rootロガーを作成する（アペンダ×ｎ、出力レベルを設定する）。
+        全てのログがRootロガーに出力される。
+    -->
+    <root>
+        <level value="DEBUG" /> 
+        <appender-ref ref="（★アペンダ名１）" /> 
+        <appender-ref ref="（★アペンダ名２）" /> 
+        <appender-ref ref="（★アペンダ名３）" /> 
+    </root>
+    <!--
+        個別のロガーを作成する（ロガー名、アペンダ×ｎ、出力レベルを設定する）。
+        プログラムから個別のロガー名を指定したログは、個別のロガーで処理される。
+    -->
+    <logger name="（★ロガー名１）">
+        <level value="DEBUG" /> 
+        <appender-ref ref="（★アペンダ名１）" /> 
+        <appender-ref ref="（★アペンダ名２）" /> 
+        <appender-ref ref="（★アペンダ名３）" /> 
+    </logger>
+    <logger name="（★ロガー名２）">
+        <level value="DEBUG" /> 
+        <appender-ref ref="（★アペンダ名１）" /> 
+        <appender-ref ref="（★アペンダ名２）" /> 
+        <appender-ref ref="（★アペンダ名３）" /> 
+    </logger>
+    <logger name="（★ロガー名３）">
+        <level value="DEBUG" /> 
+        <appender-ref ref="（★アペンダ名１）" /> 
+        <appender-ref ref="（★アペンダ名２）" /> 
+        <appender-ref ref="（★アペンダ名３）" /> 
+    </logger>
+
 </log4net>
 ```
 図 1.3.2　log4net の設定ファイル ロガーの定義例
@@ -847,12 +871,12 @@ log4net では、1 系 ⇔ 2 系のローリングを代替する、バックア
  <encoding value="utf-8" />
  <!-- メッセージのフォーマット-->
  <layout type="log4net.Layout.PatternLayout">
- <param name="ConversionPattern" value="～（省略）～" />
+   <param name="ConversionPattern" value="～（省略）～" />
  </layout>
  <!-- フィルタ（範囲）の設定-->
  <filter type="log4net.Filter.LevelRangeFilter">
- <levelMin value="DEBUG" />
- <levelMax value="FATAL" />
+   <levelMin value="DEBUG" />
+   <levelMax value="FATAL" />
  </filter>
 </appender>
 ```
@@ -909,43 +933,81 @@ B・D 層まで持ち回る情報は、「引数親クラス２」・「戻り�
 <img src="./images/userguide/Leaders/fig2-2-1.ja.gif" width="85%">
 
 ```CS
+using System;
+using Touryo.Infrastructure.Business.Util;
 using Touryo.Infrastructure.Framework.Common;
+
 namespace Touryo.Infrastructure.Business.Common
 {
- public class MyParameterValue : BaseParameterValue
- {
- #region インスタンス変数
- private string _Input1;
- #endregion
- #region コンストラクタ
- /// <summary>コンストラクタ</summary>
- /// <param name="screenId">スクリーンID</param>
- /// <param name="controlId">コントロールID</param>
- /// <param name="methodName">メソッド名</param>
- /// <param name="actionType">アクションタイプ</param>
- /// <remarks>
- /// 認証したユーザの情報はSessionから取得する。
- /// </remarks>
- public MyParameterValue(string screenId, string controlId, string methodName, string actionType)
- : base(screenId, controlId, methodName, actionType)
- {
- // Baseのコンストラクタに引数を渡すために必要。
- }
- #endregion
- #region プロパティ
- public string Input1
- {
- set
- {
- this._Input1 = value;
- }
- get
- {
- return this._Input1;
- }
- }
- #endregion
- }
+    /// <summary>引数親クラス２</summary>
+    /// <remarks>
+    /// シリアライズ可能にする（WS対応）自由に（拡張して）利用できる。
+    /// </remarks>
+    [Serializable()]
+    public class MyParameterValue : BaseParameterValue
+    {
+        #region インスタンス変数
+
+        /// <summary>ユーザ情報</summary>
+        private MyUserInfo _user;
+
+        #endregion
+
+        #region コンストラクタ
+
+        /// <summary>コンストラクタ</summary>
+        /// <param name="screenId">スクリーンID</param>
+        /// <param name="controlId">コントロールID</param>
+        /// <param name="actionType">アクションタイプ</param>
+        /// <param name="user">ユーザ情報</param>
+        /// <remarks>
+        /// コンストラクタは継承されないので、派生先で呼び出す必要がある。
+        /// ※ コンストラクタの実行順は、基本クラス→派生クラスの順
+        /// ※ VB.NET では、MyBase.New() を派生クラスのコンストラクタから呼ぶ。
+        /// 自由に利用できる（互換性の維持）。
+        /// </remarks>
+        public MyParameterValue(string screenId, string controlId, string actionType, MyUserInfo user)
+            : base(screenId, controlId, actionType)
+        {
+            // ユーザ情報
+            this._user = user;
+        }
+        
+        /// <summary>コンストラクタ</summary>
+        /// <param name="screenId">スクリーンID</param>
+        /// <param name="controlId">コントロールID</param>
+        /// <param name="methodName">メソッド名</param>
+        /// <param name="actionType">アクションタイプ</param>
+        /// <param name="user">ユーザ情報</param>
+        /// <remarks>
+        /// コンストラクタは継承されないので、派生先で呼び出す必要がある。
+        /// ※ コンストラクタの実行順は、基本クラス→派生クラスの順
+        /// ※ VB.NET では、MyBase.New() を派生クラスのコンストラクタから呼ぶ。
+        /// 自由に利用できる。
+        /// </remarks>
+        public MyParameterValue(string screenId, string controlId, string methodName, string actionType, MyUserInfo user)
+            : base(screenId, controlId, methodName, actionType)
+        {
+            // ユーザ情報
+            this._user = user;
+        }
+
+        #endregion
+
+        #region プロパティ
+
+        /// <summary>ユーザ情報（読み取り専用）</summary>
+        /// <remarks>自由に利用できる。</remarks>
+        public MyUserInfo User
+        {
+            get
+            {
+                return this._user;
+            }
+        }
+
+        #endregion        
+    }
 }
 ```
 図 2.2-1　「引数親クラス２」の実装のテンプレート
@@ -953,40 +1015,17 @@ namespace Touryo.Infrastructure.Business.Common
 以下に、「戻り値親クラス２」の実装のテンプレートを示します（サンプルの「MyReturnValue」クラスを参考にできます）。
 
 ```CS
-using Touryo.Infrastructure.Framework.Common;
+namespace Touryo.Infrastructure.Business.Common
 namespace Touryo.Infrastructure.Business.Common
 {
- public class MyReturnValue: BaseReturnValue
- {
- #region インスタンス変数
- private string _Output1;
- private string _Output2;
- #endregion
- #region プロパティ
- public string Output1
- {
- set
- {
- this._Output1 = value;
- }
- get
- {
- return this._Output1;
- }
- }
- public string Output2
- {
- set
- {
- this._Output2 = value;
- }
- get
- {
- return this._Output2;
- }
- }
- #endregion
- }
+    /// <summary>戻り値親クラス２</summary>
+    /// <remarks>
+    /// シリアライズ可能にする（WS対応）自由に（拡張して）利用できる。
+    /// </remarks>
+    [Serializable()]
+    public class MyReturnValue : BaseReturnValue
+    {
+    }
 }
 ```
 図 2.2-2　「戻り値親クラス２」の実装のテンプレート
@@ -999,12 +1038,12 @@ namespace Touryo.Infrastructure.Business.Common
 
 |項番|処理|メソッド|説明項|
 |:--|:--|:--|:--|
-|１|DB 初期化処理|UOC_ConnectionOpen（DB 接続、閉塞チェック、分離レベル設定、トランザクション開始 .etc）|3.2 節|
-|２|開始処理|UOC_PreAction（処理時間の測定、アクセス ログの出力 .etc）|3.3 節|
+|１|DB 初期化処理|UOC_ConnectionOpen（DB 接続、閉塞チェック、分離レベル設定、トランザクション開始 ,etc.）|3.2 節|
+|２|開始処理|UOC_PreAction（処理時間の測定、アクセス ログの出力 ,etc.）|3.3 節|
 |３|業務処理メソッドの自動振り分け処理|UOC_DoAction（業務処理メソッドの自動振り分け処理）|3.5 節|
-|４|終了処理|UOC_AfterAction（処理時間の測定、アクセス ログの出力 .etc）|3.3 節|
-|５|終了処理２|UOC_AfterTransaction（トランザクション完了 (COMMIT) 後の後処理。処理時間の測定、アクセス ログの出力 .etc）|3.4 節|
-|７|例外処理|UOC_ABEND（例外振替、アクセス ログ出力、エラー ログ出力 .etc）|3.6 節|
+|４|終了処理|UOC_AfterAction（処理時間の測定、アクセス ログの出力 ,etc.）|3.3 節|
+|５|終了処理２|UOC_AfterTransaction（トランザクション完了 (COMMIT) 後の後処理。処理時間の測定、アクセス ログの出力 ,etc.）|3.4 節|
+|７|例外処理|UOC_ABEND（例外振替、アクセス ログ出力、エラー ログ出力 ,etc.）|3.6 節|
 
 基本的に「業務コード親クラス２」は 1 つのシステムに対して 1 つ作成します（クラス名称は変更可能）。以下に実装のテンプレートを示します（サンプルの「MyFcBaseLogic」クラスを参考にできます）。
 
@@ -1028,7 +1067,7 @@ namespace Touryo.Infrastructure.Business.Business
 図 3.1　「業務コード親クラス２」の実装のテンプレート
 
 ## 3.2 「DB 初期化処理」を実装する
-「DB 初期化処理」は実装必須の処理です。この処理を実装する場合、「UOC_ConnectionOpen」メソッドを「業務コード親クラス２」でオーバーライドします。この UOC メソッドには、「データアクセス制御クラス」の生成、DB 接続、閉塞チェック、分離レベル設定、トランザクション開始 .etc の処理を実装します。
+「DB 初期化処理」は実装必須の処理です。この処理を実装する場合、「UOC_ConnectionOpen」メソッドを「業務コード親クラス２」でオーバーライドします。この UOC メソッドには、「データアクセス制御クラス」の生成、DB 接続、閉塞チェック、分離レベル設定、トランザクション開始 ,etc. の処理を実装します。
 
 ```XML
 /// <summary>データアクセス制御クラス（ＤＡＭ）の生成し、コネクションを確立、トランザクションを開始する処理を実装</summary>
@@ -1064,7 +1103,7 @@ DbEnum.IsolationLevelEnum iso)
 生成 〜 DB 接続 〜 トランザクション開始をした Dam を「SetDam」メソッドによりフレームワークの管理下に置くことで、対応するトランザクション終了 (コミット・ロールバック)・DB 切断の処理は、フレームワーク (「業務コード親クラス１」) により自動的に処理されます。
 
 ## 3.3 「B層処理の開始・終了処理」を実装する
-「B層処理の開始・終了処理」は実装必須の処理です。「UOC_PreAction」、「UOC_AfterAction」メソッドを「業務コード親クラス２」でオーバーライドし、処理時間の測定、アクセス ログの出力 .etc の処理を実装します。
+「B層処理の開始・終了処理」は実装必須の処理です。「UOC_PreAction」、「UOC_AfterAction」メソッドを「業務コード親クラス２」でオーバーライドし、処理時間の測定、アクセス ログの出力 ,etc. の処理を実装します。
 
 ```CS
 /// <summary>Ｂ層の開始処理を実装</summary>
@@ -1151,7 +1190,7 @@ protected override void UOC_DoAction(BaseParameterValue parameterValue, ref Base
 |２|システム例外|`UOC_ABEND(BaseParameterValue parameterValue, BaseReturnValue returnValue, BusinessSystemException bsEx)`|
 |３|その他、一般的な例外|`UOC_ABEND(BaseParameterValue parameterValue, BaseReturnValue returnValue, Exception ex)`|
 
-これらの UOC メソッドに、例外の種類を区別して、例外振替、アクセス ログ出力、エラー ログ出力 .etc の処理を実装します。
+これらの UOC メソッドに、例外の種類を区別して、例外振替、アクセス ログ出力、エラー ログ出力 ,etc. の処理を実装します。
 
 - **業務例外の例外処理**：特徴は、処理後に例外のリスローをしない点です。ここには「アクセス ログ出力」の処理を実装できます。
 
@@ -1229,8 +1268,8 @@ Exception ex)
 
 |項番|処理|メソッド|
 |:--|:--|:--|
-|１|開始処理|UOC_PreQuery（処理時間の測定 .etc）|
-|２|終了処理|UOC_AfterQuery（処理時間の測定、SQL トレース ログ出力、エラー ログ出力、例外振替 .etc）|
+|１|開始処理|UOC_PreQuery（処理時間の測定 ,etc.）|
+|２|終了処理|UOC_AfterQuery（処理時間の測定、SQL トレース ログ出力、エラー ログ出力、例外振替 ,etc.）|
 
 基本的に「データアクセス親クラス２」は 1 つのシステムに対して 1 つ作成します。以下に実装のテンプレートを示します（サンプルの「MyBaseDao」クラスを参考にできます）。
 
@@ -1254,7 +1293,7 @@ namespace Touryo.Infrastructure.Business.Dao
 図 4.1　「データアクセス親クラス２」の実装のテンプレート
 
 ## 4.2 「データアクセス処理の開始・終了処理」を実装する
-「データアクセス処理の開始・終了処理」は実装必須の処理です。「UOC_PreQuery」、「UOC_AfterQuery」メソッドを「データアクセス親クラス２」でオーバーライドし、処理時間の測定、SQL トレース ログ出力、エラー ログ出力、例外振替 .etc の処理を実装します。
+「データアクセス処理の開始・終了処理」は実装必須の処理です。「UOC_PreQuery」、「UOC_AfterQuery」メソッドを「データアクセス親クラス２」でオーバーライドし、処理時間の測定、SQL トレース ログ出力、エラー ログ出力、例外振替 ,etc. の処理を実装します。
 
 ```CS
 /// <summary>SQL実行開始処理を実装する共通UOCメソッド</summary>
@@ -1289,12 +1328,12 @@ protected override void UOC_AfterQuery(string sql, Exception ex)
 
 |項番|処理|メソッド|説明項|
 |:--|:--|:--|:--|
-|１|初期処理 (ページ ロード処理)|UOC_CMNFormInit、UOC_CMNFormInit_PostBack（カスタム認証、権限チェック、閉塞チェック、キャッシュ無効化設定、ページ タイトルの設定、アクセス ログの出力 .etc）|5.1.1 項|
-|２|P層イベント処理の前後処理：開始処理|UOC_PreAction（処理時間の測定、アクセス ログの出力 .etc）|5.1.2 項|
-|３|終了処理|UOC_AfterAction（処理時間の測定、アクセス ログの出力 .etc）|5.1.2 項|
+|１|初期処理 (ページ ロード処理)|UOC_CMNFormInit、UOC_CMNFormInit_PostBack（カスタム認証、権限チェック、閉塞チェック、キャッシュ無効化設定、ページ タイトルの設定、アクセス ログの出力 ,etc.）|5.1.1 項|
+|２|P層イベント処理の前後処理：開始処理|UOC_PreAction（処理時間の測定、アクセス ログの出力 ,etc.）|5.1.2 項|
+|３|終了処理|UOC_AfterAction（処理時間の測定、アクセス ログの出力 ,etc.）|5.1.2 項|
 |４|画面遷移|UOC_Screen_Transition（画面遷移の方法を規定する）|5.1.3 項|
-|５|終了処理２|UOC_Finally（最終処理 .etc）|－|
-|６|例外処理|UOC_ABEND（メッセージ編集、共通メッセージの表示、アクセス ログ、エラー ログ出力 .etc）|5.1.4 項|
+|５|終了処理２|UOC_Finally（最終処理 ,etc.）|－|
+|６|例外処理|UOC_ABEND（メッセージ編集、共通メッセージの表示、アクセス ログ、エラー ログ出力 ,etc.）|5.1.4 項|
 |７|マスタページ上のコントロールの共通の P層イベント処理|UOC_（マスタ ページ ファイル名）_（コントロール名）_（イベント名）|5.2.2 項|
 
 基本的に「画面コード親クラス２」は 1 つのシステムに対して 1 つ作成します。以下に実装のテンプレートを示します（サンプルの「MyBaseController」クラスを参考にできます）。
@@ -1319,7 +1358,7 @@ namespace Touryo.Infrastructure.Business.Presentation
 図 5.1　「画面コード親クラス２」の実装のテンプレート
 
 ### 5.1.1 「ページ ロード処理」を実装する
-「ページ ロード処理」は実装必須の処理です。「UOC_CMNFormInit」、「UOC_CMNFormInit_PostBack」メソッドを「画面コード親クラス２」でオーバーライドし、初回ロード時・ポストバック時を区別して、カスタム認証、権限チェック・閉塞チェック、キャッシュ無効化設定、ページ タイトルの設定、アクセス ログの出力 .etc の処理を実装します。
+「ページ ロード処理」は実装必須の処理です。「UOC_CMNFormInit」、「UOC_CMNFormInit_PostBack」メソッドを「画面コード親クラス２」でオーバーライドし、初回ロード時・ポストバック時を区別して、カスタム認証、権限チェック・閉塞チェック、キャッシュ無効化設定、ページ タイトルの設定、アクセス ログの出力 ,etc. の処理を実装します。
 
 ```CS
 /// <summary>ページロードのUOCメソッド（共通：初回ロード）</summary>
@@ -1342,7 +1381,7 @@ protected override void UOC_CMNFormInit_PostBack()
 図 5.1.1　「ページ ロード処理」の実装例
 
 ### 5.1.2 「P層イベント処理の開始・終了処理」を実装する
-「P層イベント処理の開始・終了処理」は実装必須の処理です。「UOC_PreAction」、「UOC_AfterAction」メソッドを「画面コード親クラス２」でオーバーライドし、処理時間の測定、アクセス ログの出力 .etc の処理を実装します。
+「P層イベント処理の開始・終了処理」は実装必須の処理です。「UOC_PreAction」、「UOC_AfterAction」メソッドを「画面コード親クラス２」でオーバーライドし、処理時間の測定、アクセス ログの出力 ,etc. の処理を実装します。
 
 ```CS
 #region フレームワークの対象コントロールイベントの開始 終了処理のUOCメソッド
