@@ -1,6 +1,6 @@
 # Open 棟梁 利用ガイド (共通編)
 
-2016年10月3日
+2026年7月更新版
 
 ## はじめに
 ### 本ドキュメントの対象
@@ -34,38 +34,31 @@
 
 [4. テスト・サンプル プログラムのセットアップ](#setup)
 
-[5. 新規 Ｗｅｂ サイトのセットアップ](#newsite)
+[5. 新規 Web サイトのセットアップ](#newsite)
 
-[6. 共通 ＡＰＩ について](#api)
+[6. 共通 API について](#api)
 
 [7. 制限事項について](#limitation)
 
 # <a name="precondition"></a>1. フレームワーク使用の前提条件
-Microsoft Visual Studio 2010-2015、Microsoft Visual C#、Microsoft Visual Basic で開発する .NET 3.5 sp1 以上のアプリケーションを対象とします。
+Microsoft Visual Studio 2026、Microsoft Visual C#、Microsoft Visual Basic で開発する net48、net10.0 以上のアプリケーションを対象とします。
 
 表 1　.NET 用アプリケーション フレームワーク "Open 棟梁" の開発に使用するシステム
 
 |区分||製品名|ドキュメント中の略号|
 |:--|:--|:--|:--|
-|開発環境||Microsoft Visual Studio 2010 - 2015|VS|
-|||Microsoft Visual C# 2010 - 2015|C#|
-|||Microsoft Visual Basic 2010 - 2015|VB|
-|実行環境|ランタイム|.NET Framework 3.5 sp1 - 4.6|.NET、ASP.NET|
-|||ASP.NET 2.0 - 4.0（ASP.NET AJAX 1.0 – 4.0）|ASP.NET AJAX|
-|||ASP.NET MVC 4||
-|||Windows Azure SDK for .NET||
-|||Silverlight、Windows ストアアプリ||
-||データアクセス プロバイダ|.NET Framework Data Provider for SQL Server|SQL クライアント|
-|||OLE DB .NET データ プロバイダ|OLE DB .NET|
-|||ODBC .NET Data Provider|ODBC .NET|
-|||Oracle Data Provider for .NET|ODP .NET|
-|||IBM DB2 .NET Data Provider|DB2 .NET|
-|||HiRDB 用データプロバイダ|HiRDB .NET|
-|||MySQL Connector/NET|MySQL/NET|
-|||PostgreSQL Npgsql .NET|Postgre .NET|
+|開発環境||Microsoft Visual Studio 2026|VS|
+|||Microsoft Visual C#|C#|
+|||Microsoft Visual Basic|VB|
+|実行環境|ランタイム|net48、net10.0||
+||データアクセス プロバイダ|Microsoft.Data.SqlClient|SQL Serverクライアント|
+|||System.Data.OleDb|.NET Framework Data Provider for OLE DB|
+|||System.Data.Odbc|.NET Framework Data Provider for ODBC|
+|||Oracle.ManagedDataAccess|Managed Oracle Data Provider for .NET (ODP.NET)|
+|||MySql.Data|[MySQL Connector/NET](https://dev.mysql.com/doc/connector-net/en/)|
+|||Npgsql|.NET data provider for PostgreSQL|
 |||（ADO.NET のインターフェイスに従っていれば適宜、追加可能）||
-||ＷＷＷ ブラウザ|Internet Explorer Version 11.0|IE11|
-|||ダイアログ表示機能を使用しなければ他のモダン・ブラウザでも利用可能。また、キーイベント抑止機能（クライアント側の JS）は、IE 限定機能。|Chrome、Edge、Safari、Firefox|
+||WWW ブラウザ|モダン・ブラウザ|－|
 
 # <a name="structure"></a>2. フレームワークの全体構造
 本章では、フレームワークの全体構造について説明します。フレームワークの全体構造は、以下のようになっています。
