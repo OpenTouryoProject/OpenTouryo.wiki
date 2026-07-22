@@ -1,6 +1,6 @@
 # Open 棟梁 利用ガイド (動的パラメタライズド・クエリ編)
 
-2016年10月3日
+2026年7月更新版
 
 ## はじめに
 ### 本ドキュメントの対象
@@ -11,9 +11,6 @@
 
 ### 他社所有名称に対する表示
 本ドキュメントに記載の会社名・商品名は、各社の商標または登録商標です。
-
-### ライセンス
-本ドキュメントは、[クリエイティブ・コモンズ CC BY 2.1 JP ライセンス](http://creativecommons.org/licenses/by/2.1/jp/legalcode)の下で利用可能です。
 
 ## 目次
 [1. 動的パラメタライズド・クエリの記述方法](#syntax)
@@ -32,8 +29,6 @@
 ## <a name="syntax-overview"></a>1.1 概要
 "Open 棟梁" の動的パラメタライズド・クエリは、XML タグを使用したクエリ記述ルールを採用しており、このクエリ記述ルールに従ってクエリを記述し、API からパラメタを設定することで、JOIN・WHERE 句や、条件式の有効化・無効化などを制御できます。以下に記述例を示します。
 
-図 1.1-1　"Open 棟梁" の動的パラメタライズド・クエリの記述例
-
 ```xml
 <?xml version="1.0" encoding="shift_jis" ?>
 <ROOT>
@@ -51,14 +46,28 @@
   ORDER BY [<VAL name="COLUMN"/>] <VAL name="SEQUENCE"/>
 </ROOT>
 ```
+図 1.1-1　"Open 棟梁" の動的パラメタライズド・クエリの記述例
 
 > なお、動的パラメタライズド・クエリ (XML) の作成には Visual Studio を利用できます。タグの総数が 200 個を超えると性能的に負荷が高くなるので注意します。
 
 以下、動的パラメタライズド・クエリ部の概要を説明します。
-
-<img src="./images/userguide/DynamicParameterizedQuery/fig1-1-2.ja.gif" width="85%">
-
-図 1.1-2　"Open 棟梁" の動的パラメタライズド・クエリの概要説明（1）
+```XML
+<?xml version="1.0" encoding="shift_jis" ?>
+<ROOT>
+  SELECT DISTINCT ctm.companyname, ctm.contactname, ctm.contacttitle FROM orders AS o
+  INNER JOIN customers AS ctm ON o.customerid = ctm.customerid
+  <JOIN name="j1">
+    INNER JOIN shippers AS s ON o.shipvia = s.shipperid
+  </JOIN>
+  <JOIN name="j2">
+    INNER JOIN [order details] AS od ON o.orderid = od.orderid
+    INNER JOIN products AS p ON od.productid = p.productid
+    INNER JOIN categories AS cgy ON p.categoryid = cgy.categoryid
+  </JOIN>
+  <WHERE>WHERE<IF>s.companyname=@p1</IF><IF>AND cgy.categoryname=@p2</IF></WHERE>
+  ORDER BY [<VAL name="COLUMN"/>] <VAL name="SEQUENCE"/>
+</ROOT>
+```
 
 - **JOIN 句の制御が可能**：`<JOIN>` タグは JOIN 句の有効・無効を制御する。
 - **WHERE 句の制御が可能**：`<IF>` タグは検索条件の有効・無効を制御する。また `<WHERE>` タグは検索条件がすべて無効となった場合は WHERE 句自体を削除する。
@@ -80,10 +89,6 @@ this.SetUserParameter("COLUMN", "ctm.companyname");
 this.SetUserParameter("SEQUENCE", "DESC");
 ```
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig1-1-3.ja.gif" width="85%">
-
-図 1.1-3　"Open 棟梁" の動的パラメタライズド・クエリの概要説明（2）
-
 パラメタ指定により整形された SQL（上記例の実行結果）:
 
 ```sql
@@ -96,6 +101,7 @@ SELECT DISTINCT ctm.companyname, ctm.contactname, ctm.contacttitle FROM orders A
 WHERE s.companyname=@p1 AND cgy.categoryname=@p2
 ORDER BY ctm.[companyname] DESC
 ```
+図 1.1-2　"Open 棟梁" の動的パラメタライズド・クエリの概要説明（1）
 
 サブクエリや IN 句のパラメタリストも制御できます。`<SUB>` タグでサブクエリを、`<LIST>` タグに ArrayList を指定することで IN 句のパラメタリストの自動展開が可能です。
 
@@ -127,9 +133,16 @@ ORDER BY ctm.[companyname] DESC
   ORDER BY [<VAL name="COLUMN"/>] <VAL name="SEQUENCE"/>
 </ROOT>
 ```
+- サブクエリの制御が可能：`<SUB>`タグを使用することで、サブクエリを制御できる。サブクエリ内部には、通常通り、`<IF>`タグや、`<WHERE>`タグ ,etc. をネストできる。
+- ELSE条件を指定可能：`<IF>`タグには、`<ELSE>`タグをネスト可能である（主に IS NULL 条件を実装するために利用する）。この`<ELSE>`タグを有効にするためのELSE条件の設定方法については、1.2節の`<IF>`、`<ELSE>`タグの説明項を参照のこと。
+- IN句のパラメタリストを指定可能：`<LIST>`タグに ArrayList を指定することで、IN句のパラメタリストの自動展開が可能である。
+
+上記 SQL 定義をプログラム上から利用する場合は、次のように API を使用してパラメタを設定します。
 
 ```csharp
 this.SetSqlByFile2("ファイル名");
+
+// パラメタ ライズド クエリのパラメタに対して、動的に値を設定する。
 this.SetParameter("SUB1", true);
 this.SetParameter("SUB2", true);
 this.SetParameter("ISNOTNULL1", true);
@@ -137,9 +150,26 @@ this.SetParameter("ISNOTNULL2", true);
 this.SetParameter("ISNOTNULL3", true);
 this.SetParameter("PLIST", new ArrayList(new short[] { 1, 2, 3, 4, 5, 6, 7, 8 }));
 this.SetParameter("BIT", true);
+
+// ユーザ定義パラメタを置換する。
 this.SetUserParameter("COLUMN", "SUPPLIERID");
 this.SetUserParameter("SEQUENCE", "DESC");
 ```
+
+パラメタ指定により整形された SQL（上記例の実行結果）:
+
+```sql
+SELECT * FROM PRODUCTS WHERE
+ CATEGORYID IN(SELECT CATEGORYID FROM CATEGORIES
+ WHERE CATEGORYID IN(SELECT CATEGORYID FROM CATEGORIES
+ WHERE CATEGORYID IS NOT NULL) AND CATEGORYID IS NOT NULL)
+ AND CATEGORYID IS NOT NULL
+ AND CATEGORYID IN(@PLIST_1, @PLIST_2, @PLIST_3, @PLIST_4, @PLIST_5, @PLIST_6, @PLIST_7, @PLIST_8)
+ AND DISCONTINUED = @BIT
+
+ ORDER BY [SUPPLIERID] DESC
+```
+図 1.1-3　"Open 棟梁" の動的パラメタライズド・クエリの概要説明（2）
 
 ## <a name="syntax-rules"></a>1.2 記述ルール
 "Open 棟梁" の動的パラメタライズド・クエリで使用する XML タグを、以下の表 1.2-1 に示します。
@@ -196,6 +226,18 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 |16|System.DBNull|DBNull／サポートしない|－|
 |17|null 値の場合|－／サポートしない|「null」という文字列のみ指定可能|
 
+DB のフィールドに null 値 を設定する場合 Insert、Update のクエリのパラメタに「DBNull」設定する。Where 句の条件のパラメタには「DBNull」を使用できないので注意する（通常、SQL 上で IS NULL と指定する）。また、動的パラメタライズド・クエリのパラメタに「null」を使用した場合は、タグを無効にするような動作になる（IF-ELSE タグでは、ELSE が有効になる）。
+
+※ 項番 16 の指定例
+- P1 , DBNull ,
+- P1 , DBNull , xxx
+- P1 , DBNull , yyy
+
+※ 項番 17 の指定例
+- P1 , , null
+- P1 , xxx , null
+- P1 , yyy , null
+
 > 補足2：「動的パラメタライズド・クエリ」の XML 中に「<、>」の演算子があると XML のタグと認識され構文チェックでエラーとなります。このため、XML 中に「<、>」の演算子を記述する場合は `&lt;` `&gt;` を利用します (最新バージョンでは CDATA セクション `<![CDATA[…]]>` も使用できます)。
 
 # <a name="tool"></a>2. 動的パラメタライズド・クエリ分析ツールの利用方法
@@ -221,10 +263,6 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 
 なお、動的パラメタライズド・クエリ中には、以下のように `<PARAM>` タグによりパラメタ情報を埋め込む必要があります。
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-2-2.ja.gif" width="85%">
-
-図 2.2-2　`<PARAM>` タグによるパラメタ情報の埋め込み
-
 ```xml
 <?xml version="1.0" encoding="shift_jis" ?>
 <ROOT>
@@ -248,25 +286,61 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
   </PARAM>
 </ROOT>
 ```
+```xml
+<?xml version="1.0" encoding="shift_jis" ?>
+<ROOT>
+  SELECT * FROM PRODUCTS
+  <WHERE>WHERE
+    <SUB name="SUB1">CATEGORYID IN(SELECT CATEGORYID FROM CATEGORIES
+      <WHERE>WHERE
+        <SUB name="SUB2">CATEGORYID IN(SELECT CATEGORYID FROM CATEGORIES
+          <WHERE>WHERE
+            <IF name="ISNOTNULL1">CATEGORYID IS NOT NULL
+              <ELSE>CATEGORYID IS NULL</ELSE>
+            </IF>
+          </WHERE>)
+        </SUB>
+        <IF name="ISNOTNULL2">AND CATEGORYID IS NOT NULL
+          <ELSE>AND CATEGORYID IS NULL</ELSE>
+        </IF>
+      </WHERE>)
+    </SUB>
+    <IF name="ISNOTNULL3">AND CATEGORYID IS NOT NULL
+      <ELSE>AND CATEGORYID IS NULL</ELSE>
+    </IF>
+    <LIST>AND CATEGORYID IN(@PLIST)</LIST>
+    AND DISCONTINUED = @BIT
+  </WHERE>
+  ORDER BY [<VAL name="COLUMN"/>] <VAL name="SEQUENCE"/>
+  <PARAM>
+    SUB1, Boolean, true<DIV/>
+    SUB2, Boolean, true<DIV/>
+    ISNOTNULL1, Boolean, true<DIV/>
+    ISNOTNULL2, Boolean, true<DIV/>
+    ISNOTNULL3, Boolean, true<DIV/>
+    PLIST, Int16, 1, 2, 3, 4, 5, 6, 7, 8<DIV/>
+    BIT, Boolean, true<DIV/>
+    COLUMN, SUPPLIERID<DIV/>
+    SEQUENCE, DESC<DIV/>
+  </PARAM>
+</ROOT>
+```
+図 2.2-2　`<PARAM>` タグによるパラメタ情報の埋め込み
 
 クエリ実行時、動的パラメタライズド・クエリであるか、静的パラメタライズド・クエリ、SQL であるかが自動判定され、クエリの定義に合った方法で自動実行されます。
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-2-3.ja.png" width="70%">
-
-図 2.2-3　定義に合った方法で自動実行
-
 実行結果は次のダイアログに表示されます。ダイアログには 3 つのタブがあり、それぞれ「結果タブ：SQL 実行結果」「SQL タブ：実行された SQL」「LOG タブ：ログ出力される SQL」を確認できます。
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-2-4.ja.png" width="60%">
+<img src="./images/userguide/DynamicParameterizedQuery/fig2-2-3.ja.png" width="60%">
+図 2.2-3　定義に合った方法で自動実行
 
+<img src="./images/userguide/DynamicParameterizedQuery/fig2-2-4.ja.png" width="60%">
 図 2.2-4　SQL 実行結果
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-5.ja.png" width="60%">
-
 図 2.2-5　実行された SQL
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-6.ja.png" width="60%">
-
 図 2.2-6　ログ出力される SQL
 
 ## <a name="tool-gui"></a>2.3 その他、GUI パネル操作方法
@@ -274,11 +348,9 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 [設定] グループ ボックスでは、設定の新規作成から、セーブ・ロードができます。セーブ・ロード先はスロット 1 〜 5 まで用意されており、[スロット選択] コンボ ボックスで選択できます。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-1.ja.gif" width="45%">
-
 図 2.3-1　[設定] グループボックス
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-2.ja.png" width="45%">
-
 図 2.3-2　新規作成時の入力ダイアログ
 
 設定を新規作成した後に、[データ プロバイダ選択] コンボ ボックスでデータ プロバイダを変更すると、接続文字列の例が自動的に組み立てられます。必要に応じて修正し、[接続] ボタンで接続を確認したら、[切断] してから [設定のセーブ] ボタンで保存しておくと良いでしょう。
@@ -286,8 +358,7 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 ### 2. トランザクション制御
 [トランザクション] グループ ボックスでは、トランザクションに関する詳細な制御が可能です。
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-3-3.ja.gif" width="45%">
-
+<img src="./images/userguide/DynamicParameterizedQuery/fig2-3-3.ja.png" width="45%">
 図 2.3-3　[トランザクション] グループボックス
 
 1. [分離レベル] コンボ ボックスで分離レベルを選択できます (DBMS によってはサポートされない分離レベルもあり、その場合はエラー メッセージが表示されます)。
@@ -299,21 +370,18 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 ### 3. クエリ ファイルの作成と編集
 [クエリ ファイル] グループ ボックスでは、SQL の新規作成・編集が可能です。
 
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-3-4.ja.gif" width="45%">
-
+<img src="./images/userguide/DynamicParameterizedQuery/fig2-3-4.ja.png" width="45%">
 図 2.3-4　[クエリ ファイル] グループボックス
 
 クエリ ファイル…[を開く]、[を閉じる]、[を上書き保存]、[に保存] の 4 つのボタンが利用できます ([を開く] は SQL ファイルを Form にドラッグ＆ドロップする動作で代替可能。ショート カットも割り当て済み)。その他、右クリックのコンテキスト メニューから、サンプルやテンプレート、タグの挿入が可能です。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-5.ja.png" width="60%">
-
 図 2.3-5　動的パラメタライズド・クエリのサンプルやテンプレート、タグの挿入
 
 ### 4. 実行オプション
 [インターフェイス] コンボ ボックスの上部にある 2 つの設定項目が実行オプションです。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-6.ja.gif" width="60%">
-
 図 2.3-6　実行オプション
 
 - **[型推測モード（型指定）] チェック ボックス**：型指定用メソッドのテストの際にチェックする (通常は型指定用メソッドを使用する必要はない)。DB 部品の SetParameter メソッド (型指定ありのオーバーロード) が実行される。
@@ -321,10 +389,6 @@ PARAM タグで使用する文字列と型の対応を、以下の表 1.2-2 に�
 
 ## <a name="tool-static"></a>2.4 静的パラメタライズド・クエリ実行機能
 動的パラメタライズド・クエリ分析ツールでは、静的パラメタライズド・クエリ、SQL の実行もサポートします。静的パラメタライズド・クエリの場合、パラメタ設定用の SQL コメントを使用してパラメタを設定できます。
-
-<img src="./images/userguide/DynamicParameterizedQuery/fig2-4.ja.gif" width="80%">
-
-図 2.4　静的パラメタライズド・クエリへのパラメタ設定方法
 
 ```sql
 SELECT * FROM Employees
@@ -343,11 +407,12 @@ ORDER BY %COLUMN% %SEQUENCE%
 /*PARAM* COLUMN, EmployeeID *PARAM*/
 /*PARAM* SEQUENCE, DESC *PARAM*/
 ```
+図 2.4　静的パラメタライズド・クエリへのパラメタ設定方法
 
 # <a name="dataaccess"></a>3. データアクセス処理の実装方法
 クエリは、動的パラメタライズド・クエリであるか、静的パラメタライズド・クエリ、SQL であるかが自動判定され、定義に合った方法で自動実行されます。このため、動的パラメタライズド・クエリであってもクエリ実行方法は変わりません。
 
-**クエリを設定する API**（図 3-1：ファイルから読み込む、図 3-2：直接指定する）:
+**クエリを設定する API**:
 
 ```csharp
 //   -- ファイルから読み込む場合。
@@ -358,22 +423,28 @@ this.SetSqlByFile(
 //      埋め込まれたリソースから読み込む場合、次の設定が必要になる。
 //      MyBaseDao.UseEmbeddedResource = true;
 this.SetSqlByFile2("ファイル名");
-
+```
+図 3-2：直接指定する
+```csharp
 //   -- 直接指定する場合。
 this.SetSqlByCommand("動的パラメタライズド・クエリ");
 ```
+図 3-1：ファイルから読み込む
 
-**パラメタを設定する API**（図 3-3：通常のパラメタ、図 3-4：ユーザ定義パラメタ）:
+**パラメタを設定する API**:
 
 ```csharp
 // パラメタライズド・クエリのパラメタに対して、動的に値を設定する（先頭記号は設定不要 [6]）。
 this.SetParameter("P1", testParameter.ShipperID);
-
+```
+図 3-3：通常のパラメタ
+```csharp
 // ユーザ定義パラメタを置換する（%XXXX% や VAL タグを指定の文字列で置換する）。
 this.SetUserParameter("UP1", "XXXXX");
 ```
+図 3-4：ユーザ定義パラメタ
 
-**SQL を実行する API**（図 3-5：SQL の実行には以下の 5 つのメソッドを利用できる）:
+**SQL を実行する API**:
 
 ```csharp
 //   -- 追加、更新、削除の場合（件数を確認できる）
@@ -389,6 +460,7 @@ this.ExecSelectFill_DS((DataSet)obj);
 //   -- データリーダを返す
 IDataReader idr = (IDataReader)this.ExecSelect_DR();
 ```
+図 3-5：SQL の実行には以下の 5 つのメソッドを利用できる
 
 このように動的パラメタライズド・クエリであっても、静的パラメタライズド・クエリ、SQL の場合に利用する API と変わりません [7]。
 
