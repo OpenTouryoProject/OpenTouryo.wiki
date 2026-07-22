@@ -332,15 +332,19 @@ DB のフィールドに null 値 を設定する場合 Insert、Update のク�
 実行結果は次のダイアログに表示されます。ダイアログには 3 つのタブがあり、それぞれ「結果タブ：SQL 実行結果」「SQL タブ：実行された SQL」「LOG タブ：ログ出力される SQL」を確認できます。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-3.ja.png" width="60%">
+
 図 2.2-3　定義に合った方法で自動実行
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-4.ja.png" width="60%">
+
 図 2.2-4　SQL 実行結果
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-5.ja.png" width="60%">
+
 図 2.2-5　実行された SQL
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-2-6.ja.png" width="60%">
+
 図 2.2-6　ログ出力される SQL
 
 ## <a name="tool-gui"></a>2.3 その他、GUI パネル操作方法
@@ -348,9 +352,11 @@ DB のフィールドに null 値 を設定する場合 Insert、Update のク�
 [設定] グループ ボックスでは、設定の新規作成から、セーブ・ロードができます。セーブ・ロード先はスロット 1 〜 5 まで用意されており、[スロット選択] コンボ ボックスで選択できます。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-1.ja.gif" width="45%">
+
 図 2.3-1　[設定] グループボックス
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-2.ja.png" width="45%">
+
 図 2.3-2　新規作成時の入力ダイアログ
 
 設定を新規作成した後に、[データ プロバイダ選択] コンボ ボックスでデータ プロバイダを変更すると、接続文字列の例が自動的に組み立てられます。必要に応じて修正し、[接続] ボタンで接続を確認したら、[切断] してから [設定のセーブ] ボタンで保存しておくと良いでしょう。
@@ -359,6 +365,7 @@ DB のフィールドに null 値 を設定する場合 Insert、Update のク�
 [トランザクション] グループ ボックスでは、トランザクションに関する詳細な制御が可能です。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-3.ja.png" width="45%">
+
 図 2.3-3　[トランザクション] グループボックス
 
 1. [分離レベル] コンボ ボックスで分離レベルを選択できます (DBMS によってはサポートされない分離レベルもあり、その場合はエラー メッセージが表示されます)。
@@ -371,17 +378,20 @@ DB のフィールドに null 値 を設定する場合 Insert、Update のク�
 [クエリ ファイル] グループ ボックスでは、SQL の新規作成・編集が可能です。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-4.ja.png" width="45%">
+
 図 2.3-4　[クエリ ファイル] グループボックス
 
 クエリ ファイル…[を開く]、[を閉じる]、[を上書き保存]、[に保存] の 4 つのボタンが利用できます ([を開く] は SQL ファイルを Form にドラッグ＆ドロップする動作で代替可能。ショート カットも割り当て済み)。その他、右クリックのコンテキスト メニューから、サンプルやテンプレート、タグの挿入が可能です。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-5.ja.png" width="60%">
+
 図 2.3-5　動的パラメタライズド・クエリのサンプルやテンプレート、タグの挿入
 
 ### 4. 実行オプション
 [インターフェイス] コンボ ボックスの上部にある 2 つの設定項目が実行オプションです。
 
 <img src="./images/userguide/DynamicParameterizedQuery/fig2-3-6.ja.gif" width="60%">
+
 図 2.3-6　実行オプション
 
 - **[型推測モード（型指定）] チェック ボックス**：型指定用メソッドのテストの際にチェックする (通常は型指定用メソッドを使用する必要はない)。DB 部品の SetParameter メソッド (型指定ありのオーバーロード) が実行される。
