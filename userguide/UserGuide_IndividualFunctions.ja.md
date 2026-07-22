@@ -58,7 +58,7 @@
 |||業務モーダル ダイアログの後処理を実装|UOC_ModalDialog_End|
 |||業務モードレス ダイアログ表示|ShowNormalScreen、GetScriptToShowNormalScreen|
 |セッション管理機能 [5]|BaseController|（業務モーダル ダイアログの）親画面別セッション領域系|SetDataToModalInterface、GetDataFromModalInterface、DeleteDataFromModalInterface|
-|||、ブラウザ ウィンドウ別 セッション領域系|SetDataToBrowserWindow、GetDataFromBrowserWindow、DeleteDataFromBrowserWindow|
+|||ブラウザ ウィンドウ別 セッション領域系|SetDataToBrowserWindow、GetDataFromBrowserWindow、DeleteDataFromBrowserWindow|
 |||サブシステムID別 セッション領域系|SetSubsysInformation、GetSubsysInformation、DeleteSubsysInformation|
 |||ユーザ情報用セッション領域系|SetUserInformation、GetUserInformation、DeleteUserInformation|
 |画面遷移機能|BaseController|画面遷移制御機能を利用しない場合|FxTransfer (Server.Transfer)、FxRedirect (Response.Redirect)|
@@ -68,10 +68,13 @@
 
 表 1.2-2　Framework 名前空間の共通 API － B、D層フレームワーク（主なメソッド）
 
-|機能|クラス|主なメソッド|
-|:--|:--|:--|
-|B層フレームワーク|BaseLogic|SetDam、GetDam、GetTransactionPatterns、InitDam|
-|D層フレームワーク|BaseDao|BaseDao (コンストラクタ)、GetDam、SetSqlByFile、SetSqlByFile2、SetSqlByCommand、SetParameter、GetParameter、SetUserParameter、ExecSelectFill_DT、ExecSelectFill_DS、ExecSelect_DR、ExecSelectScalar、ExecInsUpDel_NonQuery|
+|機能|クラス|概要・分類|主なメソッド|
+|:--|:--|:--|:--|
+|B層フレームワーク|BaseLogic|Dam管理|SetDam、GetDam|
+|||Transaction管理...（5章参照）|GetTransactionPatterns、InitDam|
+|D層フレームワーク|BaseDao|Dam管理|BaseDao (コンストラクタ)、GetDam|
+|||クエリ設定|SetSqlByFile、SetSqlByFile2、SetSqlByCommand、SetParameter、GetParameter、SetUserParameter|
+|||データ アクセス|ExecSelectFill_DT、ExecSelectFill_DS、ExecSelect_DR、ExecSelectScalar、ExecInsUpDel_NonQuery|
 
 表 1.2-3　Framework 名前空間の共通 API － その他
 
@@ -79,16 +82,85 @@
 |:--|:--|:--|
 |共有情報取得 (3 章参照)|GetSharedProperty|GetSharedPropertyValue|
 |メッセージ取得 (3 章参照)|GetMessage|GetMessageDescription|
-|通信制御 (6 章参照) クライアント側|CallController|Invoke、Context、ProxyUrl、NetworkCredentialToProxy、NetworkCredentialToWAS|
-|通信制御 サーバ側 (サービス インターフェイス)|ServiceForFx (.NET バイナリ) / ServiceForMu (REST 汎用) / ServiceForWSB (.NET WSB 用 [6])|－|
+|通信制御 (6 章参照) クライアント側|CallController|メソッド：Invoke、プロパティ：Context、ProxyUrl、NetworkCredentialToProxy、NetworkCredentialToWAS|
+|通信制御 (6 章参照)  サーバ側（サービス・インターフェイス）|ASPNETWebService.FxController、WCFService.WCFTCPSvcForFx|－|
 
 # <a name="childscreen"></a>2. 子画面表示機能
 ## 2.1 利用準備
 P 層の子画面表示機能では、JavaScript 関数を利用して、フレームワークの用意する子画面を起動します。子画面の利用準備として、サンプル付属の「OK メッセージ ダイアログ」(`myOKMessageDialog.aspx(.cs)`)、「YES・NO メッセージ ダイアログ」(`myYesNoMessageDialog.aspx(.cs)`) の実装を参考にします。モジュール名称を変更した場合は、web.config の「FxYesNoMessageDialogPath」「FxOKMessageDialogPath」パラメタの値を変更する必要があります。
 
 ## 2.2 利用方法
-- **OK メッセージ ダイアログ**：「ShowOKMessageDialog」メソッドを P 層のイベント処理から呼び出す。引数：messageID、message、iconType、dialogName、dialogStyle (オプション)。（図2.2.1）
-- **YES・NO メッセージ ダイアログ**：「ShowYesNoMessageDialog」メソッドを呼び出す。引数：messageID、message、dialogName、dialogStyle (オプション)。[YES]・[NO]・[×] ボタンに対応した後処理は「UOC_YesNoDialog_Yes/No/X_Click」メソッドを「画面コード クラス」でオーバーライドして実装する。引数の「親画面のボタン履歴情報」(`parentFxEventArgs.ButtonID`) をスイッチ文で判別して後処理を実装する。（図2.2.2-1〜2.2.2-5）
+- **OK メッセージ ダイアログ**：「ShowOKMessageDialog」メソッドを P 層のイベント処理から呼び出す。引数：messageID、message、iconType、dialogName、dialogStyle (オプション)。
+```csharp
+// メッセージ表示
+this.ShowOKMessageDialog("メッセージＩＤ", "メッセージ：" + msg,
+  FxEnum.IconType.INFORMATION, "ダイアログ表示テスト");
+// メッセージ表示（オーバーロード）
+this.ShowOKMessageDialog("メッセージＩＤ", "メッセージ：" + msg,
+  FxEnum.IconType.INFORMATION, "ダイアログ表示テスト",
+  "dialogWidth:450px;dialogHeight:250px;status:no;");
+```
+図2.2.1 OKメッセージ ダイアログの表示
+
+- **YES・NO メッセージ ダイアログ**：
+  - 「ShowYesNoMessageDialog」メソッドを呼び出す。引数：messageID、message、dialogName、dialogStyle (オプション)。
+```csharp
+// メッセージ表示
+this.ShowYesNoMessageDialog(
+  "メッセージID", "メッセージ",
+  "ダイアログ表示テスト");
+// メッセージ表示（オーバーロード）
+this.ShowYesNoMessageDialog(
+  "メッセージID", "メッセージ",
+  "ダイアログ表示テスト", "dialogWidth:640px;dialogHeight:480px;status:no;");
+```
+  - [YES]・[NO]・[×] ボタンに対応した後処理は「UOC_YesNoDialog_Yes/No/X_Click」メソッドを「画面コード クラス」でオーバーライドして実装する。
+```csharp
+/// <summary>「YES」・「NO」メッセージ・ダイアログの「×」が押され閉じられた場合の処理を実装する。</summary>
+/// <param name="parentFxEventArgs">親画面側のボタンのイベントハンドラの共通引数</param>
+protected override void UOC_YesNoDialog_X_Click(FxEventArgs parentFxEventArgs)
+{
+ // 「YES」・「NO」メッセージ・ダイアログの「×」が押され閉じられた場合の処理を実装
+ // TODO:
+ // switch文
+}
+```
+```csharp
+/// <summary>「YES」・「NO」メッセージ・ダイアログの「YES」が押され閉じられた場合の処理を実装する。</summary>
+/// <param name="parentFxEventArgs">親画面側のボタンのイベントハンドラの共通引数</param>
+protected override void UOC_YesNoDialog_Yes_Click(FxEventArgs parentFxEventArgs)
+{
+ // 「YES」・「NO」メッセージ・ダイアログの「YES」が押され閉じられた場合の処理を実装
+ // TODO:
+ // switch 文
+}
+```
+```csharp
+/// <summary>「YES」・「NO」メッセージ・ダイアログの「NO」が押され閉じられた場合の処理を実装する。</summary>
+/// <param name="parentFxEventArgs">親画面側のボタンのイベントハンドラの共通引数</param>
+protected override void UOC_YesNoDialog_No_Click(FxEventArgs parentFxEventArgs)
+{
+ // 「YES」・「NO」メッセージ・ダイアログの「NO」が押され閉じられた場合の処理を実装
+ // TODO:
+ // switch文
+}
+```
+  - 引数の「親画面のボタン履歴情報」(`parentFxEventArgs.ButtonID`) をスイッチ文で判別して後処理を実装する。ボタン履歴情報記録機能（buttonHistoryRecorder パラメタ）が[off]に設定されている場合、`parentFxEventArgs.ButtonID` の値は常に"dummy"となるので注意する。
+```csharp
+// スイッチ文の実装例：スイッチ文には次のようなコードを実装する。
+switch (parentFxEventArgs.ButtonID)
+{
+  case "btnXXXX":
+    // btnXXXXボタンで開いた[YES]・「NO」メッセージ・ダイアログの[YES]ボタンを押した時の後処理
+    break;
+  case "btnYYYY":
+    // btnYYYYボタンで開いた[YES]・「NO」メッセージ・ダイアログの[YES]ボタンを押した時の後処理
+    break;
+  default:
+    break;
+}
+```
+
 - **業務モーダル ダイアログ**：サーバ側イベントからは「ShowModalScreen」、クライアント側イベントからは「GetScriptToShowModalScreen」を使用する (引数：screenURL、dialogStyle)。閉じるには「CloseModalScreen」「CloseModalScreen_NoPostback」「CloseModalScreen_WithAllParent」を使い分ける (閉じた後の動作が異なる)。後処理は「UOC_ModalDialog_End」に実装する。（図2.2.3-1〜2.2.3-4）
 
 <img src="./images/userguide/IndividualFunctions/fig2-2-3-5.ja.gif" width="80%">
