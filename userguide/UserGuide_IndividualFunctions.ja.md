@@ -1,6 +1,6 @@
 # Open 棟梁 利用ガイド (各機能編)
 
-2016年10月3日
+2026年7月更新版
 
 ## はじめに
 ### 本ドキュメントの対象
@@ -12,10 +12,7 @@
 ### 他社所有名称に対する表示
 本ドキュメントに記載の会社名・商品名は、各社の商標または登録商標です。
 
-### ライセンス
-本ドキュメントは、[クリエイティブ・コモンズ CC BY 2.1 JP ライセンス](http://creativecommons.org/licenses/by/2.1/jp/legalcode)の下で利用可能です。
-
-> ※ 本ページには多数のコード図がありますが、大半は元 Word 資料から画像として抽出できなかったため、キャプションのみとしています。API・XML 定義の詳細は付属の「ユーザ利用 API 一覧.xls」「API リファレンス マニュアル.zip」および元資料を参照してください。
+> ※ API・XML 定義の詳細は付属の「ユーザ利用 API 一覧.xls」「API リファレンス マニュアル.zip」および元資料を参照してください。
 
 ## 目次
 [1. 共通 API](#api)
@@ -53,12 +50,21 @@
 表 1.2-1　Framework 名前空間の共通 API － P層フレームワーク（主なメソッド）
 
 |機能|クラス|主なメソッド|
-|:--|:--|:--|
-|子画面表示機能 [4]|BaseController|ShowOKMessageDialog、ShowYesNoMessageDialog、UOC_YesNoDialog_X/Yes/No_Click、ShowModalScreen、GetScriptToShowModalScreen、CloseModalScreen(_NoPostback/_WithAllParent)、UOC_ModalDialog_End、ShowNormalScreen、GetScriptToShowNormalScreen|
-|セッション管理機能 [5]|BaseController / SubsysInfoHandle / UserInfoHandle|SetDataToModalInterface 系、SetDataToBrowserWindow 系、SetSubsysInformation 系、SetUserInformation 系（設定／取得／削除）|
-|画面遷移機能 (4 章参照)|BaseController|FxTransfer (Server.Transfer)、FxRedirect (Response.Redirect)、ScreenTransition、TransitionMethod (プロパティ)|
-|その他|BaseController|GetFxWebControl、GetMasterWebControl、GetContentWebControl、RootMasterPageFileNoEx、ContentPageFileNoEx、CurrentScriptManager、AjaxExtensionStatus、IsClientCallback|
-
+|:--|:--|:--|:--|
+|子画面表示機能 [4]|BaseController|メッセージ ダイアログ表示|ShowOKMessageDialog、ShowYesNoMessageDialog|
+|||Yes・No メッセージ ダイアログの後処理を実装|UOC_YesNoDialog_X/Yes/No_Click|
+|||業務モーダル ダイアログ表示|ShowModalScreen、GetScriptToShowModalScreen|
+|||業務モーダル ダイアログを閉じる|CloseModalScreen(_NoPostback/_WithAllParent)|
+|||業務モーダル ダイアログの後処理を実装|UOC_ModalDialog_End|
+|||業務モードレス ダイアログ表示|ShowNormalScreen、GetScriptToShowNormalScreen|
+|セッション管理機能 [5]|BaseController|（業務モーダル ダイアログの）親画面別セッション領域系（SetDataToModalInterface、GetDataFromModalInterface、DeleteDataFromModalInterface）|
+|||、ブラウザ ウィンドウ別 セッション領域系|SetDataToBrowserWindow、GetDataFromBrowserWindow、DeleteDataFromBrowserWindow|
+|||サブシステムID別 セッション領域系|SetSubsysInformation、GetSubsysInformation、DeleteSubsysInformation|
+|||ユーザ情報用セッション領域系|SetUserInformation、GetUserInformation、DeleteUserInformation|
+|画面遷移機能|BaseController|画面遷移制御機能を利用しない場合|FxTransfer (Server.Transfer)、FxRedirect (Response.Redirect)|
+|||画面遷移制御機能を利用する場合 |ScreenTransition（メソッド）、TransitionMethod (ON・OFF判別プロパティ)|
+|その他|BaseController|コントロール取得ユーティリティ・メソッド|GetFxWebControl、GetMasterWebControl、GetContentWebControl|
+|||ユーティリティ メンバ変数|RootMasterPageFileNoEx、ContentPageFileNoEx、CurrentScriptManager、AjaxExtensionStatus、IsClientCallback|
 表 1.2-2　Framework 名前空間の共通 API － B、D層フレームワーク（主なメソッド）
 
 |機能|クラス|主なメソッド|
