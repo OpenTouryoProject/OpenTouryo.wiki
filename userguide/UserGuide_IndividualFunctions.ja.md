@@ -49,7 +49,7 @@
 ## 1.2 Framework 名前空間
 表 1.2-1　Framework 名前空間の共通 API － P層フレームワーク（主なメソッド）
 
-|機能|クラス|主なメソッド|
+|機能|クラス|概要・分類|主なメソッド|
 |:--|:--|:--|:--|
 |子画面表示機能 [4]|BaseController|メッセージ ダイアログ表示|ShowOKMessageDialog、ShowYesNoMessageDialog|
 |||Yes・No メッセージ ダイアログの後処理を実装|UOC_YesNoDialog_X/Yes/No_Click|
