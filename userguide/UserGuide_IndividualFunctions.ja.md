@@ -57,7 +57,7 @@
 |||業務モーダル ダイアログを閉じる|CloseModalScreen(_NoPostback/_WithAllParent)|
 |||業務モーダル ダイアログの後処理を実装|UOC_ModalDialog_End|
 |||業務モードレス ダイアログ表示|ShowNormalScreen、GetScriptToShowNormalScreen|
-|セッション管理機能 [5]|BaseController|（業務モーダル ダイアログの）親画面別セッション領域系（SetDataToModalInterface、GetDataFromModalInterface、DeleteDataFromModalInterface）|
+|セッション管理機能 [5]|BaseController|（業務モーダル ダイアログの）親画面別セッション領域系|SetDataToModalInterface、GetDataFromModalInterface、DeleteDataFromModalInterface|
 |||、ブラウザ ウィンドウ別 セッション領域系|SetDataToBrowserWindow、GetDataFromBrowserWindow、DeleteDataFromBrowserWindow|
 |||サブシステムID別 セッション領域系|SetSubsysInformation、GetSubsysInformation、DeleteSubsysInformation|
 |||ユーザ情報用セッション領域系|SetUserInformation、GetUserInformation、DeleteUserInformation|
@@ -65,6 +65,7 @@
 |||画面遷移制御機能を利用する場合 |ScreenTransition（メソッド）、TransitionMethod (ON・OFF判別プロパティ)|
 |その他|BaseController|コントロール取得ユーティリティ・メソッド|GetFxWebControl、GetMasterWebControl、GetContentWebControl|
 |||ユーティリティ メンバ変数|RootMasterPageFileNoEx、ContentPageFileNoEx、CurrentScriptManager、AjaxExtensionStatus、IsClientCallback|
+
 表 1.2-2　Framework 名前空間の共通 API － B、D層フレームワーク（主なメソッド）
 
 |機能|クラス|主なメソッド|
