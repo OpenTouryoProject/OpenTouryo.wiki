@@ -114,7 +114,8 @@ this.ShowYesNoMessageDialog(
   "メッセージID", "メッセージ",
   "ダイアログ表示テスト", "dialogWidth:640px;dialogHeight:480px;status:no;");
 ```
-  - [YES]・[NO]・[×] ボタンに対応した後処理は「UOC_YesNoDialog_Yes/No/X_Click」メソッドを「画面コード クラス」でオーバーライドして実装する。
+
+- [YES]・[NO]・[×] ボタンに対応した後処理は「UOC_YesNoDialog_Yes/No/X_Click」メソッドを「画面コード クラス」でオーバーライドして実装する。
 ```csharp
 /// <summary>「YES」・「NO」メッセージ・ダイアログの「×」が押され閉じられた場合の処理を実装する。</summary>
 /// <param name="parentFxEventArgs">親画面側のボタンのイベントハンドラの共通引数</param>
@@ -145,7 +146,8 @@ protected override void UOC_YesNoDialog_No_Click(FxEventArgs parentFxEventArgs)
  // switch文
 }
 ```
-  - 引数の「親画面のボタン履歴情報」(`parentFxEventArgs.ButtonID`) をスイッチ文で判別して後処理を実装する。ボタン履歴情報記録機能（buttonHistoryRecorder パラメタ）が[off]に設定されている場合、`parentFxEventArgs.ButtonID` の値は常に"dummy"となるので注意する。
+
+- 引数の「親画面のボタン履歴情報」(`parentFxEventArgs.ButtonID`) をスイッチ文で判別して後処理を実装する。ボタン履歴情報記録機能（buttonHistoryRecorder パラメタ）が[off]に設定されている場合、`parentFxEventArgs.ButtonID` の値は常に"dummy"となるので注意する。
 ```csharp
 // スイッチ文の実装例：スイッチ文には次のようなコードを実装する。
 switch (parentFxEventArgs.ButtonID)
@@ -161,16 +163,117 @@ switch (parentFxEventArgs.ButtonID)
 }
 ```
 
-- **業務モーダル ダイアログ**：サーバ側イベントからは「ShowModalScreen」、クライアント側イベントからは「GetScriptToShowModalScreen」を使用する (引数：screenURL、dialogStyle)。閉じるには「CloseModalScreen」「CloseModalScreen_NoPostback」「CloseModalScreen_WithAllParent」を使い分ける (閉じた後の動作が異なる)。後処理は「UOC_ModalDialog_End」に実装する。（図2.2.3-1〜2.2.3-4）
+- **業務モーダル ダイアログ**：
+  - サーバ側イベントからは「ShowModalScreen」、クライアント側イベントからは「GetScriptToShowModalScreen」を使用する (引数：screenURL、dialogStyle)。
+```csharp
+// 画面表示
+this.ShowModalScreen("URL");
+// 画面表示（オーバーロード）
+this.ShowModalScreen("URL", "dialogWidth:640px;dialogHeight:480px;status:no;");
+```
+```csharp
+// 画面表示
+this.GetScriptToShowModalScreen("URL");
+// 画面表示（オーバーロード）
+this.GetScriptToShowModalScreen("URL", "dialogWidth:640px;dialogHeight:480px;status:no;");
+```
+```csharp
+// スタイル指定なし
+this.btnShowModalScreen1.OnClientClick = "return " + this.GetScriptToShowModalScreen("URL") + ";";
+// スタイル指定あり
+this.btnShowModalScreen2.OnClientClick = "return " + this.GetScriptToShowModalScreen("URL", "STYLE") + ";";
+```
 
-<img src="./images/userguide/IndividualFunctions/fig2-2-3-5.ja.gif" width="80%">
+- 閉じるには「CloseModalScreen」「CloseModalScreen_NoPostback」を使い分ける (閉じた後の動作が異なる)。
+```csharp
+/// <summary>
+/// 現在の画面を閉じる。親画面に戻った際に、
+/// ポストバックを実行し後処理を実行する。
+/// </summary>
+protected void CloseModalScreen()
+/// <summary>
+/// 現在の画面を閉じる。
+/// 親画面に戻った際に、ポストバックをせず後処理を実行しない。
+/// </summary>
+protected void CloseModalScreen_NoPostback()
+```
 
-図 2.2.3-5　業務モーダル ダイアログを閉じた際の後処理の実装例
+- 後処理は「UOC_ModalDialog_End」に実装する。
+```csharp
+/// <summary>業務モーダル画面の後処理を実装する。</summary>
+/// <param name="parentFxEventArgs">業務モーダル画面を開いた（親画面側の）ボタンのボタン履歴</param>
+/// <param name="childFxEventArgs">業務モーダル画面を閉じた（一番最後に押された子画面側の）ボタンのボタン履歴</param>
+protected override void UOC_ModalDialog_End(FxEventArgs parentFxEventArgs, FxEventArgs childFxEventArgs)
+{
+  // 業務モーダル画面の後処理を実装
+  // TODO:
+  // switch文
+  switch (parentFxEventArgs.ButtonID)
+  {
+    case "btnXXXX":
+      // btnXXXXボタンで開いた業務モーダル ダイアログの
+      switch (childFxEventArgs.ButtonID)
+      {
+        case "btnAAAA":
+          // btnAAAAボタンを押して画面を閉じた時の後処理
+          ～
+          break;
+        case "btnBBBB":
+          // btnBBBBボタンを押して画面を閉じた時の後処理
+          ～
+          break;
+        ～
+        default:
+          break;
+      }
+      break;
+    case "btnYYYY":
+      // btnYYYYボタンで開いた業務モーダル ダイアログの
+      switch (childFxEventArgs.ButtonID)
+      {
+        case "btnAAAA":
+          // btnAAAAボタンを押して画面を閉じた時の後処理
+          ～
+          break;
+        case "btnBBBB":
+          // btnBBBBボタンを押して画面を閉じた時の後処理
+          ～
+          break;
+        ～
+        default:
+          break;
+      }
+      break;
+    ～
+    default:
+      break;
+  }
+}
+```
+フレームワークの仕様では、前述の「YES･NO メッセージ ダイアログ表示処理の後処理」「業務モーダル ダイアログ画面表示処理の後処理」を、「画面コード親クラス２ 」上の「マスタ ページ上のコントロールの共通イベント処理」に実装できない。これは、どの「マスタ ページ」・「コンテンツ ページ」の「ボタン履歴」であるかを「画面コード親クラス２」上の「マスタ ページ上のコントロールの共通イベント処理」で判別できないためである。
 
-- **業務モードレス画面**：「ShowNormalScreen」メソッドを呼び出す (引数：screenURL、screenStyle)。（図2.2.5）
-
-## 2.3 業務モーダル ダイアログとの情報受け渡しメソッド
-親画面と業務モーダル ダイアログとの情報受け渡しには 4 種類のメソッドを使用します（図2.3）。受け渡しの情報を保持する領域は「親画面別セッション領域」となるため、セッションの重複 (競合) を考慮する必要はありません。利用後は必ず消去するか、大きなデータを格納しないようにしてメモリ リークを防ぎます。
+- **業務モードレス画面**：「ShowNormalScreen」メソッドを呼び出す (引数：screenURL、screenStyle)。
+```csharp
+// 画面表示
+this.ShowNormalScreen("testScreen.aspx");
+// 画面表示（オーバーロード）
+this.ShowNormalScreen("testScreen.aspx", "width=960,height=700;");
+```
+- 親画面と業務モーダル ダイアログとの情報受け渡しには 4 種類のメソッドを使用します（図2.3）。受け渡しの情報を保持する領域は「親画面別セッション領域」となるため、セッションの重複 (競合) を考慮する必要はありません。利用後は必ず消去するか、大きなデータを格納しないようにしてメモリ リークを防ぎます。
+```csharp
+/// <summary>受け渡しデータの設定</summary>
+/// <param name="name">キー名</param>
+/// <param name="value">値</param>
+protected void SetDataToModalInterface(string name, object value)
+/// <summary>受け渡しデータの取得</summary>
+/// <param name="name">キー名</param>
+protected object GetDataFromModalInterface(string name)
+/// <summary>受け渡しデータの削除（キー毎）</summary>
+/// <param name="name">キー名</param>
+protected void DeleteDataFromModalInterface(string name)
+/// <summary>受け渡しデータの削除（全て）</summary>
+protected void DeleteDataFromModalInterface()
+```
 
 # <a name="shared-message"></a>3. 共有情報、メッセージ取得機能
 - **共有情報取得機能**：XML 定義ファイルに「キー」「共有情報」を定義し、API から「キー」を指定して「共有情報」を取得するオプション機能。
