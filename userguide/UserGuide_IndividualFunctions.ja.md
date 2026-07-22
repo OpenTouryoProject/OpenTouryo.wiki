@@ -280,25 +280,86 @@ protected void DeleteDataFromModalInterface()
 - **メッセージ取得機能**：XML 定義ファイルに「メッセージ ID」「メッセージ」を定義し、API から「メッセージ ID」を指定して「メッセージ」を取得するオプション機能。
 
 ## 3.1 XML 定義
-`SharedProp` タグの key 属性にキー、value 属性に共有情報を定義します。`Message` タグの id 属性にメッセージ ID、description 属性にメッセージを定義します (フォーマットの詳細は DTD に従う)。
-
-<img src="./images/userguide/IndividualFunctions/fig3-1.ja.gif" width="80%">
-
-図 3.1　メッセージ取得機能の XML 定義ファイル
+- **共有情報取得機能**：`SharedProp` タグの key 属性にキー、value 属性に共有情報を定義します。
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE SPD[
+ <!ELEMENT SPD (SharedProp*)>
+ <!ELEMENT SharedProp EMPTY>
+ <!ATTLIST SharedProp
+ key ID #REQUIRED
+ value CDATA #REQUIRED>
+]>
+<!-- key(id)の先頭には、数字を使用できない。 -->
+<SPD>
+ <SharedProp key="ConnectionString1" value="てすと１"/>
+ <SharedProp key="ConnectionString2" value="てすと２"/>
+ <SharedProp key="HostName1" value="てすと３"/>
+ <SharedProp key="HostName2" value="てすと４"/>
+</SPD>
+```
+- **メッセージ取得機能**：`Message` タグの id 属性にメッセージ ID、description 属性にメッセージを定義します (フォーマットの詳細は DTD に従う)。
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE MSGD[
+ <!ELEMENT MSGD (Message*)>
+ <!ELEMENT Message EMPTY>
+ <!ATTLIST Message
+ id ID #REQUIRED
+ description CDATA #REQUIRED>
+]>
+<!-- idの先頭には、数字を使用できない。 -->
+<!-- 先頭Eは異常系、先頭Iは正常系など -->
+<MSGD>
+ <Message id="E0001" description="～ﾒｯｾｰｼﾞ記述１（異常系）～"/>
+ <Message id="E0002" description="～ﾒｯｾｰｼﾞ記述２（異常系）～"/>
+ <Message id="E0003" description="～ﾒｯｾｰｼﾞ記述３（異常系）～"/>
+ <Message id="E0004" description="～ﾒｯｾｰｼﾞ記述４（異常系）～"/>
+ <Message id="E0005" description="～ﾒｯｾｰｼﾞ記述５（異常系）～"/>
+ <Message id="I0001" description="～ﾒｯｾｰｼﾞ記述１（正常系）～"/>
+ <Message id="I0002" description="～ﾒｯｾｰｼﾞ記述２（正常系）～"/>
+ <Message id="I0003" description="～ﾒｯｾｰｼﾞ記述３（正常系）～"/>
+ <Message id="I0004" description="～ﾒｯｾｰｼﾞ記述４（正常系）～"/>
+ <Message id="I0005" description="～ﾒｯｾｰｼﾞ記述５（正常系）～"/>
+</MSGD>
+```
+図 3.1　XML 定義ファイル
 
 ## 3.2 外部パラメタ
-- 共有情報取得機能：app.config の `FxXMLSPDefinition` パラメタにファイルへのパスを指定する。（図3.2-1）
+- 共有情報取得機能：app.config の `FxXMLSPDefinition` パラメタにファイルへのパスを指定する。
+```xml
+<!-- メッセージ定義へのパス -->
+<add key="FxXMLSPDefinition" value="C:\root\files\resource\Xml\SPDefinition.xml"/>
+```
 - メッセージ取得機能：app.config の `FxXMLMSGDefinition` パラメタにファイルへのパスを指定する。（図3.2-2）
-- クライアント側で利用する場合は、XML 定義ファイルを埋め込みリソースとしてコンパイルし、ファイル名を「名前空間 ＋ ファイル名」で指定する。（図3.2-3）
+```xml
+<!-- メッセージ定義へのパス -->
+<add key="FxXMLMSGDefinition" value="C:\root\files\resource\Xml\MSGDefinition.xml"/>
+```
+- クライアント側で利用する場合は、XML 定義ファイルを埋め込みリソースとしてコンパイルし、ファイル名を「名前空間 ＋ ファイル名」で指定する。
+```xml
+<!--埋め込まれたリソースの場合-->
+<add key="FxXMLXXXDefinition" value="（プロジェクトの名前空間）.XXXDefinition.xml"/>
+```
+
+なお、FxXMLSPDefinition、FxXMLTMProtocolDefinition パラメタが指定されていない場合、XML 定義ファイルは空のデータで初期化される。
 
 ## 3.3 メソッド
-- 共有情報取得：「GetSharedProperty」クラスの「GetSharedPropertyValue」メソッド。（図3.3-1）
+- 共有情報取得：「GetSharedProperty」クラスの「GetSharedPropertyValue」メソッド。
+```csharp
+// メッセージを取得する。
+ string message = GetSharedProperty.GetSharedPropertyValue("（共有情報キー）");
+```
 - メッセージ取得：「GetMessage」クラスの「GetMessageDescription」メソッド。（図3.3-2）
+```csharp
+ // メッセージを取得する。
+ string message = GetMessage.GetMessageDescription("（メッセージ ID）");
+```
 
 # <a name="screentransition"></a>4. 画面遷移制御機能
 画面遷移制御機能は、XML 定義ファイルに画面遷移を定義し、定義した画面遷移ラベルにより画面遷移をするオプション機能です。画面遷移チェック機能を有効にすると、定義されない画面遷移をエラーにできます。
 
-<img src="./images/userguide/IndividualFunctions/fig4-1.ja.gif" width="70%">
+<img src="./images/userguide/IndividualFunctions/fig4-1.ja.png" width="70%">
 
 図 4.1　画面遷移例
 
@@ -307,15 +368,97 @@ protected void DeleteDataFromModalInterface()
 - **Transition タグ** (Screen の子要素)：value 属性に遷移先画面の仮想パス、label 属性に「画面遷移ラベル」(API に渡す)、mode 属性に画面遷移方法 (T：Transfer、R：Redirect) を指定する。
 - **CmnTransition タグ** (Screen と同列)：共通的な遷移を定義する。value・label・mode 属性を持つ。
 
-（図4.2。※ value 属性値は Query String を含めて定義できるが、XML 中では「＆」を `&amp;` とエスケープする必要がある）
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE SCD[
+<!ELEMENT SCD (Screen*, CmnTransition*)> <!ELEMENT Screen (Transition*)>
+<!ELEMENT Transition EMPTY> <!ELEMENT CmnTransition EMPTY>
+<!ATTLIST Screen value CDATA #REQUIRED directLink (allow|deny) "allow">
+<!ATTLIST Transition value CDATA #REQUIRED label CDATA #REQUIRED mode (T|R) #IMPLIED>
+<!ATTLIST CmnTransition value CDATA #REQUIRED label ID #REQUIRED mode (T|R) #IMPLIED>
+]>
+<!--Screenタグの現画面の仮想パスはIDにできるが、「/」を含むため、XMLのIDとしては利用できない。-->
+<SCD>
+<Screen value="/Aspx/start/login.aspx" directLink="allow"></Screen>
+<Screen value="/Aspx/start/menu.aspx" directLink="allow"></Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm0.aspx" directLink="allow">
+ <Transition value="/Aspx/testScreenCtrl/WebForm1.aspx" label="0→1" mode ="T"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm2.aspx" label="0→2" mode ="R"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm3.aspx" label="0→3" mode ="T"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm4.aspx" label="0→4" mode ="R"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm5.aspx" label="0→5" mode ="T"/>
+</Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm1.aspx" directLink="deny">
+ <Transition value="/Aspx/testScreenCtrl/WebForm2.aspx" label="1→2" mode ="R"/>
+</Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm2.aspx" directLink="deny">
+ <Transition value="/Aspx/testScreenCtrl/WebForm3.aspx" label="2→3" mode ="T"/>
+</Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm3.aspx" directLink="allow">
+ <Transition value="/Aspx/testScreenCtrl/WebForm4.aspx" label="3→4"/>
+</Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm4.aspx" directLink="deny">
+ <Transition value="/Aspx/testScreenCtrl/WebForm1.aspx" label="4→1"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm5.aspx" label="4→5"/>
+</Screen>
+<Screen value="/Aspx/testScreenCtrl/WebForm5.aspx" directLink="deny">
+ <Transition value="/Aspx/testScreenCtrl/WebForm1.aspx" label="5→1"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm2.aspx" label="5→2"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm3.aspx" label="5→3"/>
+ <Transition value="/Aspx/testScreenCtrl/WebForm4.aspx" label="5→4"/>
+</Screen>
+<CmnTransition value="/Aspx/testScreenCtrl/WebForm0.aspx" label="WebForm0"/>
+<CmnTransition value="/Aspx/testScreenCtrl/WebForm3.aspx" label="WebForm3"/>
+<CmnTransition
+value="http:/www.google.co.jp/search?sourceid=navclient-ff&amp;ie=UTF-8&amp;rlz=1B3GGGL_jaJP268JP
+268&amp;aq=t" label="google" mode ="R"/>
+</SCD>
+```
+図4.2 画面遷移制御機能のXML定義ファイル
+
+※ value 属性値は Query String を含めて定義できるが、XML 中では「＆」を `&amp;` とエスケープする必要がある。
 
 ## 4.3 外部パラメタ
+```xml
+<!-- 画面遷移方法を指定（T：Transfer、R：Redirect、off） -->
+<add key="FxScreenTransitionMode" value="off"/>
+<!-- 画面遷移チェック機能のon・off -->
+<add key="FxScreenTransitionCheck" value="off"/>
+<!-- 画面遷移定義へのパス -->
+<add key="FxXMLSCDefinition" value="C:\root\files\resource\Xml\SCDefinition.xml"/>
+```
+図4.3 画面遷移制御機能のConfig定義
+
 - `FxScreenTransitionMode`：機能の有効・無効と既定の画面遷移方法 (T or R) を指定。OFF で機能無効。
 - `FxScreenTransitionCheck`：画面遷移チェック機能の有効・無効。ON で未定義の画面遷移をエラーにできる。機能が OFF の場合はチェックも OFF。
 - `FxXMLSCDefinition`：XML 定義ファイルへのパス。（図4.3）
 
 ## 4.4 メソッド
-画面遷移制御機能を使用する場合は「BaseController」クラスの「ScreenTransition」メソッドを使用します (指定する Label 文字列には Query String を含められる)。機能を使用しないで画面遷移する場合は「FxTransfer」「FxRedirect」メソッドを使用します (URL 文字列に Query String を含められる)。（図4.4-1〜4.4-4）
+- 画面遷移制御機能を使用する場合は「BaseController」クラスの「ScreenTransition」メソッドを使用
+```csharp
+ // ラベル
+ string label = "(Label文字列)";
+ // 画面遷移制御部品を使用して画面遷移
+ this.ScreenTransition(label);
+```
+図4.4-1 画面遷移制御のAPI
+
+- 指定する Label 文字列には Query String を含められる。
+> 指定方法："(Label文字列)?aaa=AAA&bbb=BBB&ccc=CCC"
+
+- 機能を使用しないで画面遷移する場合は「FxTransfer」「FxRedirect」メソッドを使用
+```csharp
+ // ラベル
+ string url = "(URL文字列)";
+ // フレームワーク管理下の画面遷移（Transfer）
+ this.FxTransfer(url);
+ // フレームワーク管理下の画面遷移（Redirect）
+ this.FxRedirect(url);
+```
+図4.4-2 画面遷移のAPI 
+
+- 指定する URL 文字列には Query String を含められる。
+> 指定方法："(URL文字列)?aaa=AAA&bbb=BBB&ccc=CCC"
 
 # <a name="transaction"></a>5. トランザクション制御機能
 トランザクション制御機能は、XML 定義ファイルにトランザクション パターンを定義し、定義したパターンでデータ アクセス制御クラス (以降 DAM) を初期化するオプション機能です。複数の DAM を初期化する場合は、トランザクション グループで複数パターンをグループ化できます。
@@ -325,38 +468,96 @@ protected void DeleteDataFromModalInterface()
 
 isolevel 属性の値：`nc` (コネクションしない)、`nt` (ノー トランザクション)、`uc` (リード アン コミット)、`rc` (リード コミット)、`rr` (リピータブル リード)、`sz` (シリアライザブル)、`ss` (スナップ ショット)、`df` (デフォルト)。
 
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE TCD[
+ <!ELEMENT TCD (TransactionPattern*, TransactionGroup*)>
+ <!ELEMENT TransactionPattern EMPTY>
+ <!ELEMENT TransactionGroup EMPTY>
+ <!ATTLIST TransactionPattern id ID #REQUIRED connkey CDATA #IMPLIED
+ isolevel (nc|nt|uc|rc|rr|sz|ss|df) "rc">]>
+ <!ATTLIST TransactionGroup id ID #REQUIRED value CDATA #REQUIRED>
+<!-- idの先頭には、数字を使用できない。 -->
+<TCD>
+ <!-- トランザクションパターンを定義 -->
+ <TransactionPattern id="SQL_NT" connkey="ConnectionString_SQLSvr" isolevel="nt"/>
+ <TransactionPattern id="SQL_UC" connkey="ConnectionString_SQLSvr" isolevel="uc"/>
+ <TransactionPattern id="SQL_RC" connkey="ConnectionString_SQLSvr" isolevel="rc"/>
+ <TransactionPattern id="SQL_RR" connkey="ConnectionString_SQLSvr" isolevel="rr"/>
+ <TransactionPattern id="SQL_SZ" connkey="ConnectionString_SQLSvr" isolevel="sz"/>
+ <TransactionPattern id="SQL_SS" connkey="ConnectionString_SQLSvr" isolevel="ss"/>
+ <TransactionPattern id="SQL_DF" connkey="ConnectionString_SQLSvr" isolevel="df"/>
+ <TransactionPattern id="NC" isolevel="nc"/>
+ <!-- トランザクショングループを定義 -->
+ <TransactionGroup id="SQLSvr" value="SQL_NT,SQL_UC,SQL_RC,SQL_RR,SQL_SZ,SQL_SS,SQL_DF"/>
+</TCD>
+```
+
 ## 5.2 外部パラメタ
-app.config の `FxXMLTCDefinition` パラメタにファイルへのパスを指定します。（図5.2）
+app.config の `FxXMLTCDefinition` パラメタにファイルへのパスを指定します。
+
+```xml
+<!-- トランザクション制御定義へのパス -->
+<add key="XMLTCDefinition" value="C:\root\files\resource\Xml\TCDefinition.xml"/>
+```
+図5.2 Transaction制御機能のXML定義ファイルへのパスを定義
 
 ## 5.3 メソッド
-定義したパターンで DAM を初期化するには、BaseLogic クラスの「InitDam」メソッドを使用します。トランザクション グループで複数の DAM を初期化するには「GetTransactionPatterns」でパターンを取得し「InitDam」で初期化します。
+定義したパターンで Dam を初期化するには、BaseLogic クラスの「InitDam」メソッドを使用します。
 
-<img src="./images/userguide/IndividualFunctions/fig5-3-1.ja.gif" width="80%">
+```csharp
+ // Dam用ワーク
+ BaseDam damWork;
+ // Damを生成
+ damWork = new DamSqlSvr();
+ // Damを初期化
+ BaseLogic.InitDam("SQL_RC", damWork);
+ // Dam を BaseLogic クラスの「SetDam」メソッドにより、フレームワークの管理下に置く。
+ this.SetDam(damWork);
+```
+図 5.3-1　Dam の初期化（サンプル コード）
 
-図 5.3-1　DAM の初期化（サンプル コード）
+トランザクション グループで複数の Dam を初期化するには「GetTransactionPatterns」でパターンを取得し「InitDam」で初期化します。
 
-（複数 DAM の初期化：図5.3-2）
+```csharp
+ // トランザクション・パターンを取得する。
+ string[] transactionPatterns;
+ BaseLogic.GetTransactionPatterns("SQLSrv", out transactionPatterns);
+ // Dam用ワーク
+ BaseDam damWork;
+ // トランザクションパターンを使用してDamを初期化する。
+ foreach (string transactionPattern in transactionPatterns)
+ {
+   // Damを生成
+   damWork = new DamSqlSvr();
+   // Damを初期化
+   BaseLogic.InitDam(transactionPattern, damWork);
+   // フレームワークの管理下へ置く
+   this.SetDam(transactionPattern, damWork);
+ }
+```
+図 5.3-2 複数の Dam の初期化（サンプル コード）
 
 ## 5.4 属性の利用
-通信制御などでサービス化する場合は、トランザクション パターンを、属性ベース プログラミングの作法に習い「業務コード クラス」に属性 (属性クラス) として持たせる方式が良いです。属性クラスとして `[Touryo].Infrastructure.Business.Util` 名前空間の「MyAttribute」クラスを使用します。クラスに設定された属性クラスを取得するには `MyAttribute.GetCustomAttributes(this)` メソッドを使用します。（図5.4）
+通信制御などでサービス化する場合は、トランザクション・パターンを、属性ベース プログラミングの作法に習い「業務コード クラス」に属性 (属性クラス) として持たせる方式が良いです。属性クラスとして `[Touryo].Infrastructure.Business.Util` 名前空間の「MyAttribute」クラスを使用します。クラスに設定された属性クラスを取得するには `MyAttribute.GetCustomAttributes(this)` メソッドを使用します。
+
+```csharp
+/// <summary>LayerB の概要の説明です</summary>
+[MyAttribute(TransactionPatternID = "SQL_RC")]
+public class LayerB : MyBaseLogic
+{
+ public MyAttribute GetAttr()
+ {
+   return MyAttribute.GetCustomAttributes(this);
+ }
+```
+図5.4 属性ベース プログラミングのサンプル
 
 # <a name="communication"></a>6. 通信制御機能
 通信制御機能は、XML 定義ファイルに「サービス論理名」に対応する「呼び出し先 (プロトコル、アドレス)」と「呼び出しモジュール (アセンブリ、クラス)」を定義し、定義した「サービス論理名」で処理を呼び出し実行するオプション機能です。
 
 ## 6.1 サービス インターフェイスの準備
-呼び出し先の大分類として、インプロセスと、サービス インターフェイスがあります。サポートされるサービス インターフェイスのプロトコルは、ASP.NET Web Service (WS-I Basic Profile v1.1)、WCF (HTTP、TCP/IP) です。テンプレートは `～\root\programs\C#\Frameworks\Infrastructure\ServiceInterface\ASPNETWebService` に配置されています。
-
-- **ServiceForFx.asmx(.cs)**：.NET 言語用の Web メソッド (.NET オブジェクト I/F) を持つ。プロジェクト個別にサーバ側の認証処理を実装する必要がある。
-
-<img src="./images/userguide/IndividualFunctions/fig6-1-1.ja.gif" width="80%">
-
-図 6.1-1　ServiceForFx.asmx(.cs)
-
-- **ServiceForMu.asmx(.cs)**：その他の言語用の汎用 Web メソッド (文字列 I/F) を持つ。コンテキスト情報・引数情報の .NET オブジェクト化の処理、およびサーバ側の認証処理を実装する必要がある。
-
-<img src="./images/userguide/IndividualFunctions/fig6-1-2.ja.gif" width="80%">
-
-図 6.1-2　ServiceForMu.asmx(.cs)
+通信制御機能における呼び出し先の大分類として、インプロセスと、サービス インターフェイスがあります。サポートされるサービス インターフェイスのプロトコルは、ASP.NET Web API、WCF (TCP/IP) です。テンプレートは `～\root\programs\C#\Frameworks\Infrastructure\ServiceInterface\ASPNETWebService` に配置されている `ASPNETWebService.FxController` 、 `WCFService.WCFTCPSvcForFx` で、ココにコンテキスト情報・引数情報の .NET オブジェクト化の処理、およびサーバ側の認証処理を実装する必要がある。
 
 ## 6.2 業務処理の実装
 ### 6.2.1 アセンブリの分割方法
@@ -385,7 +586,6 @@ app.config の `FxXMLTCDefinition` パラメタにファイルへのパスを指
 通信制御機能には 2 つの XML 定義ファイルがあります。
 
 - **「呼び出し先 (プロトコル、アドレス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、protocol 属性にインプロセス (`1`)・ASP.NET Web Service (`2`) を指定。インプロセス以外は url・timeout 属性を定義。`Url` タグ・`Prop` タグで URL と接続オプション情報を定義。（図6.3.1、接続オプションは表6.3.1 参照）
-- **「呼び出しモジュール (アセンブリ、クラス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、assemblyName 属性にアセンブリ名、className 属性にクラス名 (完全限定名) を指定。（図6.3.2）
 
 表 6.3.1　接続時のオプション情報（主なもの）
 
@@ -397,6 +597,49 @@ app.config の `FxXMLTCDefinition` パラメタにファイルへのパスを指
 |４|Compression|HTTP 圧縮の有効・無効 (true/false)|
 |５|UserAgent|ユーザ エージェント ヘッダの値|
 |６|ConnGroupName|使用する接続グループの名前|
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE TMD[
+<!ELEMENT TMD (Prop*, Url*, Transmission*)>
+<!ELEMENT Url EMPTY><!ELEMENT Prop EMPTY><!ELEMENT Transmission EMPTY>
+<!ATTLIST Url id ID #REQUIRED value CDATA #REQUIRED>
+<!ATTLIST Prop id ID #REQUIRED value CDATA #REQUIRED>
+<!ATTLIST Transmission id ID #REQUIRED protocol (1 | 2) #REQUIRED
+ url CDATA #IMPLIED url_ref IDREF #IMPLIED timeout CDATA #IMPLIED prop_ref IDREF #IMPLIED>
+]>
+<!-- idの先頭には、数字を使用できない。 --><!-- protocol：1=InProcess、2=WebService -->
+<TMD>
+<!-- マスタ データ -->
+ <!-- 接続オプション（プロパティ：必要に応じて） -->
+ <Prop id="prop_a" value="aaa=AAA;bbb=BBB;ccc=CCC;"/>
+ <!-- 接続オプション（URL：必要に応じて） -->
+ <Prop id="url_a" value="http://xxx/Service.asmx "/>
+<!-- 接続先 データ -->
+ <!-- インプロセス -->
+ <Transmission id="testInProcess" protocol="1"/>
+ <!-- Webサービス -->
+ <Transmission id="testWebSrv1" protocol="2" url="http://xxx/Service.asmx" timeout="60" />
+ <Transmission id="testWebSrv2" protocol="2" url_ref="url_a" timeout="60" prop_ref="prop_a" />
+</TMD>
+```
+
+- **「呼び出しモジュール (アセンブリ、クラス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、assemblyName 属性にアセンブリ名、className 属性にクラス名 (完全限定名) を指定。（図6.3.2）
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE TMD[
+ <!ELEMENT TMD (Transmission*)> <!ELEMENT Transmission EMPTY>
+ <!ATTLIST Transmission id ID #REQUIRED assemblyName CDATA #REQUIRED className CDATA #REQUIRED>
+]>
+<!-- idの先頭には、数字を使用できない。 -->
+<TMD>
+ <Transmission id="testInProcess" assemblyName="WSServer_sample"
+ className="WSServer_sample.Business.LayerB" />
+<Transmission id="testWebService" assemblyName="WSServer_sample"
+ className="WSServer_sample.Business.LayerB" />
+</TMD>
+```
 
 配置先：「呼び出し先」の定義はクライアント プログラム、「呼び出しモジュール」の定義はクライアント (Web アプリケーション) とサーバ (サービス インターフェイス) に配置します。
 
@@ -424,7 +667,7 @@ Extensions では、イベントハンドラを P 層フレームワークのイ
 現在の要求が通常のポストバックか Extensions のものかは、`this.CurrentScriptManager.IsInAsyncPostBack` や `this.AjaxExtensionStatus` プロパティで判別できます。`AjaxExtensionStatus` (`FxEnum.AjaxExtStat`) は、`IsNotAjaxExtension` (通常のポストバック)、`IsAjaxExtension` (Extensions のポストバック)、`NoAjaxExtension` (Extensions をサポートしない画面) の 3 状態を判別できます。
 
 # <a name="limitation"></a>8. 制限事項
-- **クロスブラウザ対応（ダイアログ表示機能 [16]）**：IE、Sleipnir では問題ない。Firefox (ver2 以前) はダイアログ系機能がサポートされない。Firefox (ver3 以降)・Safari・Chrome では「業務モーダル ダイアログ」が表示できない (Chrome はポップアップブロックを解除できない問題もある)。Opera はダイアログ系がサポートされない。
+- **モダンブラウザ対応（ダイアログ表示機能 [16]）**：「ダイアログ表示機能」のOKモーダル・ダイアログ、Yes/Noモーダル・ダイアログから使用される window.showModalDialogを、Floating divに置き換えて、 ダイアログ表示機能のモダンブラザ対応を行った。業務モーダル・ダイアログは `window.showModalDialog` から `window.open` メソッドに置き換えられ、`BaseController.CloseModalScreen_WithAllParent()`メソッドはサポートを終了しました。
 - **画面遷移関連**：ページ間ポスティング [17] はサポートしていない。Transfer 使用時は Form 情報などの引継ぎを行わない (推奨の情報受け渡し方法は Transfer：HTTP コンテキスト、Redirect：HTTP セッション)。フレームワーク提供のメソッドを使用せずに画面遷移する場合は「ウィンドウ別セッション領域」を使用できない。
 
 ## 脚注
@@ -443,7 +686,6 @@ Extensions では、イベントハンドラを P 層フレームワークのイ
 13. WAS (Web Application Server)。
 14. コントロールをポストバック対象に変更する。
 15. コントロールを Extensions 対象に戻す。
-16. ダイアログ表示機能のクロスブラウザ制限。
 17. ページ間ポスティング (Cross-Page Posting)。
 
 －以上－
