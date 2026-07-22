@@ -291,7 +291,7 @@ SQL は、SQL インジェクション対策や、条件検索などの動的 SQ
 |４|SELECT|`SELECT ShipperID, CompanyName, Phone FROM Shippers WHERE ShipperID = @P1`|`SELECT ShipperID, CompanyName, Phone FROM Shippers WHERE ShipperID = :P1`|
 
 ### 3.3.4 パラメタの指定方法
-パラメタライズド・クエリのパラメタに対して値を設定するには、`SetParameter` メソッドを使用します。オーバーロードしたメソッドでは、各データプロバイダのデータ型 .etc の指定も可能です。
+パラメタライズド・クエリのパラメタに対して値を設定するには、`SetParameter` メソッドを使用します。オーバーロードしたメソッドでは、各データプロバイダのデータ型 ,etc. の指定も可能です。
 
 ```csharp
 // パラメタライズド・クエリのパラメタに対して、動的に値を設定する。
