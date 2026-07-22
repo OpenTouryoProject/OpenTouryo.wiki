@@ -623,6 +623,7 @@ public class LayerB : MyBaseLogic
  <Transmission id="testWebSrv2" protocol="2" url_ref="url_a" timeout="60" prop_ref="prop_a" />
 </TMD>
 ```
+図6.3.1 「呼び出し先（プロトコル、アドレス）」の名前解決定義のXML定義ファイル
 
 - **「呼び出しモジュール (アセンブリ、クラス)」の名前解決定義**：`Transmission` タグの id 属性に「サービス論理名」、assemblyName 属性にアセンブリ名、className 属性にクラス名 (完全限定名) を指定。（図6.3.2）
 
@@ -640,14 +641,67 @@ public class LayerB : MyBaseLogic
  className="WSServer_sample.Business.LayerB" />
 </TMD>
 ```
+図6.3.2「呼び出しモジュール（アセンブリ、クラス）」の名前解決定義のXML定義ファイル 
 
-配置先：「呼び出し先」の定義はクライアント プログラム、「呼び出しモジュール」の定義はクライアント (Web アプリケーション) とサーバ (サービス インターフェイス) に配置します。
+配置先：「呼び出し先」の定義はクライアント プログラム、「呼び出しモジュール」の定義はクライアント (Web アプリケーション) とサーバ (サービス インターフェイス) に配置し、app.config の `FxXMLTMProtocolDefinition` (呼び出し先)、`FxXMLTMInProcessDefinition` (呼び出しモジュール) パラメタにパスを指定します。（図6.4）
 
-## 6.4 外部パラメタ
-app.config の `FxXMLTMProtocolDefinition` (呼び出し先)、`FxXMLTMInProcessDefinition` (呼び出しモジュール) パラメタにパスを指定します。（図6.4）
+```xml
+<!-- 名前解決定義へのパス -->
+<add key="FxXMLTMProtocolDefinition" value="C:\root\files\resource\Xml\TMProtocolDefinition.xml"/>
+<add key="FxXMLTMInProcessDefinition" value="C:\root\files\resource\Xml\TMInProcessDefinition.xml"/>
+```
+図6.3.3 トランザクション制御機能のXML定義ファイルへのパスを定義
 
-## 6.5 メソッド
+## 6.6 メソッド
 定義した「サービス論理名」で処理を呼び出し実行するには「CallController」クラスの「Invoke」メソッドを使用します（図6.5-1）。通信制御機能を利用した場合も、開発者編 4.2 節の「業務コード クラス」のメソッド呼び出し処理と殆ど違いがありません。「CallController」には Context、ProxyUrl、NetworkCredentialToProxy、NetworkCredentialToWAS プロパティ (書き込み専用) を指定でき、実行時はこちらの値が優先されます（図6.5-2）。
+
+```csharp
+ // 引数クラスを生成
+ TestParameterValue testParameterValue = new TestParameterValue(
+   "（任意のmethodName値）", this.ContentPageFileNoEx, fxEventArgs.ButtonID,
+   "（任意のactionType値）", this.UserInfo.UserName, Request.UserHostAddress);
+
+ // 戻り値
+ TestReturnValue testReturnValue;
+
+ // 呼び出し制御部品
+ CallController cctrl = new CallController(this.UserInfo);
+
+ // Invoke
+ testReturnValue = (TestReturnValue)cctrl.Invoke(
+ this.ddlCmctCtrl.SelectedValue, testParameterValue);
+
+ // 結果表示するメッセージ エリア
+ Label label = (Label)this.GetMasterWebControl("Label1");
+ label.Text = "";
+ if (testReturnValue.ErrorFlag == true)
+ {
+   // 結果（業務続行可能なエラー）
+   label.Text = "ErrorMessageID:" + testReturnValue.ErrorMessageID + "\n";
+   label.Text += "ErrorMessage:" + testReturnValue.ErrorMessage + "\n";
+   label.Text += "ErrorInfo:" + testReturnValue.ErrorInfo + "\n";
+ }
+ else
+ {
+   // 結果（正常系）
+   label.Text = testReturnValue.Obj.ToString();
+ }
+```
+図6.5－1「サービス論理名」で処理を呼び出し実行する。 
+
+```csharp
+ // 呼び出し制御部品
+ CallController cctrl = new CallController(this.UserInfo);
+ // コンストラクタでも指定している、コンテキスト情報
+ cctrl.Context = this.UserInfo;
+ // プロキシ経由のアクセスをする場合のプロキシＵＲＬ
+ cctrl.ProxyUrl = "（プロキシへのＵＲＬ）";
+ // プロキシ認証用の認証情報
+ cctrl.NetworkCredentialToProxy = new NetworkCredential("ﾕｰｻﾞID", "ﾊﾟｽﾜｰﾄﾞ", "ﾄﾞﾒｲﾝ");
+ // WAS認証用の認証情報
+ cctrl.NetworkCredentialToWAS = new NetworkCredential("ﾕｰｻﾞID", "ﾊﾟｽﾜｰﾄﾞ", "ﾄﾞﾒｲﾝ");
+```
+図6.5-2 呼び出しオプション情報の設定 
 
 # <a name="ajax"></a>7. Ajax 連携機能
 Ajax 連携機能は、Client Callback や ASP.NET 2.0 AJAX Extensions などの Ajax 機能と連携する機能です (いずれも aspx のポストバックとして動作します)。
@@ -655,14 +709,160 @@ Ajax 連携機能は、Client Callback や ASP.NET 2.0 AJAX Extensions などの
 ## 7.1 Client Callback
 サンプル コードを参考に Client Callback 機能を利用できます（図7.1-1〜7.1-3）。
 
-<img src="./images/userguide/IndividualFunctions/fig7-1-1.ja.gif" width="80%">
+```csharp
+/// <summary>ClientCallbackのテスト画面（Ｐ層）</summary>
+public partial class testClientCallback : MyBaseController,
+ System.Web.UI.ICallbackEventHandler // 注意：System.Web.UI.ICallbackEventHandlerの実装のため必要になる。
+{
+ /// <summary>ページロードのUOCメソッド（個別：初回ロード）</summary>
+ /// <remarks>実装必須</remarks>
+ protected override void UOC_FormInit()
+ {
+   // クライアント コールバックを有効にする
+   // Init、PostBackの双方で都度実行する必要がある。
+   string CallServerScript = this.InitClientCallback();
+   // イベント（ロスト フォーカス）にWebForm_DoCallbackを仕掛ける。
+   // スクリプトの編集
+   CallServerScript = CallServerScript.Replace("$SvrParam$", "this.value");
+   CallServerScript = CallServerScript.Replace( "$ClientCallbackReceiveEventHandler$", "CCREH_MethodName");
+   CallServerScript = CallServerScript.Replace("$CliParam$", "this.name");
+   // スクリプトの設定
+   ((TextBox)this.GetMasterWebControl("TextBox1")).Attributes.Add("onblur", CallServerScript);
+   ((TextBox)this.GetContentWebControl("TextBox1")).Attributes.Add("onblur", CallServerScript);
+ }
 
+ /// <summary>ページロードのUOCメソッド（個別：ポストバック）</summary>
+ /// <remarks>実装必須</remarks>
+ protected override void UOC_FormInit_PostBack()
+ {
+   // フォーム初期化（ポストバック）時に実行する処理を実装する
+   // TODO:
+   // クライアント コールバックを有効にする
+   // Init、PostBackの双方で都度実行する必要がある。
+   string CallServerScript = this.InitClientCallback();
+ }
+
+ /// <summary>クライアント コールバックを有効にする。</summary>
+ private string InitClientCallback()
+ {
+   //// 第1引数：サーバの画面インスタンス
+   //// 第2引数：WebForm_DoCallback（サーバ呼び出し）関数への引数 getElementById（javascript） ＋ Control.ClientIDなどを併用することもある。
+   //// 第3引数：コールバック関数
+   //// 第4引数：コールバック関数への引数 getElementById（javascript） ＋ Control.ClientIDなどを併用することもある。
+
+   // 第2, 3, 4引数は可変にする。
+   return this.ClientScript.GetCallbackEventReference(this, "$SvrParam$", "$ClientCallbackReceiveEventHandler$", "$CliParam$");
+```
 図 7.1-1　Client Callback の利用準備
+
+```csharp
+ // 処理結果を記憶する変数
+ private string CallbackResult = "";
+
+ /// <summary>ClientCallbackにおいて、処理を実行するイベント ハンドラ</summary>
+ /// <param name="eventArgument"></param>
+ void ICallbackEventHandler.RaiseCallbackEvent(string eventArgument)
+ {
+   // ～ 処理 ～
+
+   // 処理結果を設定する。
+   this.CallbackResult = sbr.ToString(); ;
+ }
+
+ /// <summary>ClientCallbackにおいて、値を戻すイベント ハンドラ</summary>
+ /// <returns>処理結果</returns>
+ string ICallbackEventHandler.GetCallbackResult()
+ {
+   // 処理結果を値を戻す。
+   return this.CallbackResult;
+ }
+}
+```
+図7.1‐2 サーバ処理の実装 
+
+```aspx
+ <input type="text"
+   id="ctl00_ContentPlaceHolder1_TextBox1" name="ctl00$ContentPlaceHolder1$TextBox1"
+   onblur="WebForm_DoCallback('__Page', this.value, CCREH_MethodName, this.name)"
+   style="color:Black;font-family:ＭＳ ゴシック;font-size:12pt;" />
+ <script type="text/javascript">
+   function CCREH_MethodName(arg, context)
+   {
+     // argはサーバ側の処理結果、
+     // contextは第四引数で指定したコールバック関数への引数
+   }
+ </script>
+```
+図7.1‐3 クライアント処理の実装 
 
 ポイントは、サーバ側の処理関数の入り口は 1 つしか用意できないという点です (クライアント側の結果受信関数は処理区分毎に複数用意できる)。「PageLoad」イベントなどでは `this.IsClientCallback` プロパティで、通常のポストバックか Client Callback によるものかを判別できます。
 
 ## 7.2 ASP.NET 2.0 AJAX Extensions
-Extensions では、イベントハンドラを P 層フレームワークのイベント処理機能と同じ実装方法で実装可能です。利用するには、マスタ ページ上にスクリプト マネージャを配置し (図7.2-1)、必要であればコンテンツ ページ上にスクリプト マネージャ プロキシを配置します (図7.2-2)。Extensions の対象とするコントロールをアップデート パネルで囲みます (図7.2-3〜7.2-5)。コード ビハインドでは、スクリプト マネージャ (`this.CurrentScriptManager`) を使用してコントロールをポストバック対象 ⇔ Extensions 対象に変更できます (図7.2-6)。
+Extensions では、イベントハンドラを P 層フレームワークのイベント処理機能と同じ実装方法で実装可能です。利用するには、マスタ ページ上にスクリプト マネージャを配置し (図7.2-1)、必要であればコンテンツ ページ上にスクリプト マネージャ プロキシを配置します (図7.2-2)。
+
+```aspx
+<form id="form1" runat="server">
+ <asp:ScriptManager ID="MasterScriptManager" runat="server"
+ AsyncPostBackErrorMessage="サーバ側エラー（MasterScriptManagerに定義）" AsyncPostBackTimeout="10">
+ </asp:ScriptManager>
+```
+図7.2‐1 スクリプト マネージャ 
+
+```aspx
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+ <asp:ScriptManagerProxy ID="ContentsScriptManagerProxy" runat="server"></asp:ScriptManagerProxy>
+```
+図7.2‐2 スクリプト マネージャ プロキシ 
+
+Extensions の対象とするコントロールをアップデート パネルで囲みます (図7.2-3〜7.2-5)。
+
+```aspx
+<asp:UpdatePanel ID="MasterUpdatePanel" runat="server">
+ <ContentTemplate>
+ <cc1:WebCustomButton ID="btnMButton1" runat="server" Text="Ajaxボタン" Width="180px" /><br />
+ <asp:contentplaceholder id="ContentPlaceHolder1" runat="Server"></asp:contentplaceholder>
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="btnMButton1" EventName="Click" />
+ </Triggers>
+ </asp:UpdatePanel>
+```
+図7.2‐3 アップデートパネルで囲む 
+
+```aspx
+<asp:UpdatePanel ID="MasterUpdatePanel" runat="server">
+ <ContentTemplate>
+ <cc1:WebCustomButton ID="btnMButton1" runat="server" Text="Ajaxボタン" Width="180px" /><br />
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="btnMButton1" EventName="Click" />
+ </Triggers>
+ </asp:UpdatePanel>
+ <asp:contentplaceholder id="ContentPlaceHolder1" runat="Server"></asp:contentplaceholder>
+```
+図7.2‐4 アップデートパネルで囲む（マスタ ページ側） 
+
+```aspx
+<asp:UpdatePanel ID="ContentUpdatePanel" runat="server">
+ <ContentTemplate>
+ <cc1:WebCustomButton ID="btnButton1" runat="server" Text="Ajax ボタン" Width="180px" /><br />
+ </ContentTemplate>
+ <Triggers>
+ <asp:AsyncPostBackTrigger ControlID="btnButton1" EventName="Click" />
+ </Triggers>
+ </asp:UpdatePanel>
+```
+図7.2‐5 アップデートパネルで囲む（コンテンツ ページ側） 
+
+コード ビハインドでは、スクリプト マネージャ (`this.CurrentScriptManager`) を使用してコントロールをポストバック対象 ⇔ Extensions 対象に変更できます (図7.2-6)。
+
+```csharp
+ // RegisterPostBackControlメソッドで、「btnButton1」「ddlDropDownList1」を非Ajax化する。
+ // ※ 逆の動作は、RegisterAsyncPostBackControlになる。
+ this.CurrentScriptManager.RegisterPostBackControl(this.GetContentWebControl("btnButton1"));
+ this.CurrentScriptManager.RegisterPostBackControl(this.GetContentWebControl("ddlDropDownList1"));
+```
+図7.2‐6 ポストバック対象 ⇔ Extension対象の変更 
 
 現在の要求が通常のポストバックか Extensions のものかは、`this.CurrentScriptManager.IsInAsyncPostBack` や `this.AjaxExtensionStatus` プロパティで判別できます。`AjaxExtensionStatus` (`FxEnum.AjaxExtStat`) は、`IsNotAjaxExtension` (通常のポストバック)、`IsAjaxExtension` (Extensions のポストバック)、`NoAjaxExtension` (Extensions をサポートしない画面) の 3 状態を判別できます。
 
