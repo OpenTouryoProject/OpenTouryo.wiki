@@ -563,22 +563,22 @@ public class LayerB : MyBaseLogic
 ### 6.2.1 アセンブリの分割方法
 業務処理は従来の B/D 層と同じ方法で実装可能です。ポイントは、クライアント側・サーバ側の両方で必要となる引数・戻り値の「型情報」を個別のアセンブリとしてビルドするため、プロジェクトを分割しておくことです。「型情報」は、クライアント プログラム・サービス インターフェイス・B/D 層プログラムのそれぞれで参照可能にしておく必要があります。
 
-<img src="./images/userguide/IndividualFunctions/fig6-2-1.ja.gif" width="80%">
+<img src="./images/userguide/IndividualFunctions/fig6-2-1.ja.png" width="80%">
 
 図 6.2.1　型情報専用のプロジェクトを作成
 
 ### 6.2.2 アセンブリの配置方法
 クライアント プログラムからインプロセス呼び出しする場合、フレームワーク類・型情報アセンブリは参照設定、B/D 層アセンブリはレイトバインドでデプロイします (配置先はクライアントの種別による)。
 
-<img src="./images/userguide/IndividualFunctions/fig6-2-2-1.ja.gif" width="80%">
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-1.ja.png" width="80%">
 
 図 6.2.2-1　クライアントでのインプロセス呼び出し（Web アプリケーション、Web サービス）
 
-<img src="./images/userguide/IndividualFunctions/fig6-2-2-2.ja.gif" width="80%">
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-2.ja.png" width="80%">
 
 図 6.2.2-2　クライアントでのインプロセス呼び出し（Windows／Console アプリケーション）
 
-<img src="./images/userguide/IndividualFunctions/fig6-2-2-3.ja.gif" width="80%">
+<img src="./images/userguide/IndividualFunctions/fig6-2-2-3.ja.png" width="80%">
 
 図 6.2.2-3　サービス インターフェイス経由でのインプロセス呼び出し
 
