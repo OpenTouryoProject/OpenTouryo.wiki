@@ -27,7 +27,7 @@
 
 - **ランタイム・フレームワーク**  
   Microsoft .NET ランタイム、フレームワークを使用しています。
-    - P 層：ASP.NET、ASP.NET MVC、Windows Forms.etc
+    - P 層：ASP.NET、ASP.NET MVC、Windows Forms,etc.
     - D 層：ADO.NET
 - **フルスタック・フレームワーク**  
   P・B・D 層の各レイヤのフレームワークを持つフルスタック・フレームワークです。
