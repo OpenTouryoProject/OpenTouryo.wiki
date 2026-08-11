@@ -94,27 +94,21 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 
     図 2-1　[D層、Dao・SQL ファイル生成] 画面を起動
 
-2. **データ プロバイダを選択し、接続文字列を入力**します。
+2. **データ プロバイダを選択し、接続文字列を入力**しコンボ ボックス値を選択し **[スキーマ情報取得] ボタンを押す**と、データ プロバイダの GetSchema メソッドで取得できるスキーマ情報を参照できます (接続文字列が正しくない場合は参照できません)。
 
     <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-2.ja.png" width="70%">
 
-    図 2-2　データ プロバイダを選択し、接続文字列を入力
-
-3. **[スキーマ情報取得] ボタンを押す**：コンボ ボックス値を選択し [スキーマ情報取得] ボタンを押すと、データ プロバイダの GetSchema メソッドで取得できるスキーマ情報を参照できます (接続文字列が正しくない場合は参照できません)。
-
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-3.ja.png" width="80%">
-
-    図 2-3　スキーマ情報取得をテストする
+    図 2-2　データ プロバイダを選択し、接続文字列を入力、スキーマ情報取得をテストする
 
 4. **[DB に接続しテーブルを一覧する] ボタンを押す**：手順 3 で正しく接続できていることを確認した後、このボタンを押すと、テーブル・ビュー情報を取得・一覧できます。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-4.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-4.ja.png" width="70%">
 
     図 2-4　テーブル・ビューを一覧する
 
 5. **不要なテーブルを削除**：リスト ボックス上の削除したいテーブル・ビューを選択した状態で、[選択したテーブルを削除] ボタンを押します。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-5.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-5.ja.png" width="70%">
 
     図 2-5　不要なテーブル・ビューを削除
 
