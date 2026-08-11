@@ -153,7 +153,7 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 
 2. **一連の生成オプションを設定**：データ プロバイダ、言語、入力情報 (テンプレート、エンコーディング)、出力情報 (出力先、エンコーディング、使用者名) などを指定します。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig3-2.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig3-2.ja.png" width="70%">
 
     図 3-2　一連の生成オプションを設定
 
@@ -174,25 +174,130 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 ## <a name="template-dao"></a>4.1 Dao のテンプレート
 Dao テンプレート (`DaoTemplate.cs`) のカスタマイズのポイントは以下です。
 
-- **コメント ヘッダ**：プロジェクトの方針に合わせて修正する。クラス名 (`_DaoClassName_`)、作成日時 (`_TimeStamp_`)、作成者 (`_UserName_`) には自動生成時に値が埋め込まれる。（図4.1-1）
-- **Using（Import）句**：Dao 内で使用するモジュールの Using 句を追加・修正する。特に名前空間の Touryo の部分はプロジェクトの名前空間に修正する。（図4.1-2）
-- **「データアクセス親クラス２」名の変更**：継承する「データアクセス親クラス２」の名前をプロジェクト用に修正する (デフォルトは `MyBaseDao`)。（図4.1-3）
+- **コメント ヘッダ**：プロジェクトの方針に合わせて修正する。クラス名 (`_DaoClassName_`)、作成日時 (`_TimeStamp_`)、作成者 (`_UserName_`) には自動生成時に値が埋め込まれる。
+
+```cs
+//**********************************************************************************
+//* クラス名        ：_DaoClassName_
+//* クラス日本語名  ：自動生成Ｄａｏクラス
+//*
+//* 作成日時        ：_TimeStamp_
+//* 作成者          ：棟梁 D層自動生成ツール（墨壺）, _UserName_
+//* 更新履歴        ：
+//*
+//*  日時        更新者            内容
+//*  ----------  ----------------  -------------------------------------------------
+//*  20xx/xx/xx  ＸＸ ＸＸ         ＸＸＸＸ
+//**********************************************************************************
+```
+
+- **Using（Import）句**：Dao 内で使用するモジュールの Using 句を追加・修正する。特に名前空間の Touryo の部分はプロジェクトの名前空間に修正する。
+
+```cs
+#region using
+
+// System～
+using System;
+using System.IO;
+using System.Data;
+using System.Collections;
+
+// フレームワーク
+using Touryo.Infrastructure.Framework.Dao;
+using Touryo.Infrastructure.Framework.Common;
+
+// 部品
+using Touryo.Infrastructure.Public.Db;
+using Touryo.Infrastructure.Public.Util;
+
+// 業務フレームワーク
+using Touryo.Infrastructure.Business.Dao;
+
+#endregion
+```
+
+- **「データアクセス親クラス２」名の変更**：継承する「データアクセス親クラス２」の名前をプロジェクト用に修正する (デフォルトは `MyBaseDao`)。
+
+```cs
+#endregion
+
+/// <summary>自動生成Ｄａｏクラス</summary>
+public class _DaoClassName_ : MyBaseDao
+{
+    #region インスタンス変数
+```
+
 - **主キー用プロパティ プロシージャのプレフィックス**：デフォルトは `PK_`。（図4.1-4）
     - 主キー用：`PK_カラム名`、主キー以外：`カラム名`、更新処理用：`ヘッダ_カラム名_フッタ`
+
+```cs
+#region プロパティ プロシージャ（setter、getter）
+
+// ControlComment:RoopStart-PPPK
+
+/// <summary>_ColumnName_列（主キー列）に対するパラメタ ライズド クエリのパラメタを設定する。</summary>
+/// <remarks>更新処理時のSET句で使用するパラメタを除く</remarks>
+public object PK__ColumnName_
+{
+    set
+    {
+        this.HtParameter["_ColumnName_"] = value;
+    }
+    get
+    {
+        return this.HtParameter["_ColumnName_"];
+    }
+}
+
+// ControlComment:RoopEnd-PPPK
+```
+
 - **参照系処理のメソッド**：デフォルトは `ExecSelectFill_DT()` を使用したインターフェイス。必要であれば `ExecSelectFill_DS()`、`ExecSelect_DR()` を使用したインターフェイスを追加する。（図4.1-5）
 
-（図4.1-1〜図4.1-5 は画像未抽出のため、キャプションのみ）
+```cs
+#region Select
+
+/// <summary>主キーを指定し、１レコード参照する。</summary>
+/// <param name="dt">結果を格納するDataTable</param>
+public void _SelectMethodName_(DataTable dt)
+{
+    // ファイルからSQL（Select）を設定する。
+    this.SetSqlByFile2("_SelectFileName_");
+
+    // パラメタの設定
+    this.SetParametersFromHt();
+
+    // SQL（Select）を実行し、戻り値を戻す。
+    this.ExecSelectFill_DT(dt);
+}
+
+/// <summary>検索条件を指定し、結果セットを参照する。</summary>
+/// <param name="dt">結果を格納するDataTable</param>
+public void _DynSelMethodName_(DataTable dt)
+{
+    // ファイルからSQL（DynSel）を設定する。
+    this.SetSqlByFile2("_DynSelFileName_");
+
+    // パラメタの設定
+    this.SetParametersFromHt();
+
+    // SQL（DynSel）を実行し、戻り値を戻す。
+    this.ExecSelectFill_DT(dt);
+}
+
+#endregion
+```
 
 ## <a name="template-sql"></a>4.2 SQL のテンプレート
 SQL テンプレートのカスタマイズのポイントは、基本的にヘッダ部分のみです (`～\root\files\DGenTemplates\` 以下の `.sql`、`.xml` ファイル)。ファイル名 (`_FileName_`)、作成日時 (`_TimeStamp_`)、作成者 (`_UserName_`) には自動生成時に値が埋め込まれます。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig4-2-1.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig4-2-1.ja.png" width="80%">
 
 図 4.2-1　SQL のテンプレートのコメント ヘッダ
 
 コメント ヘッダは、SQL トレース出力を念頭において作成すると良いでしょう。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig4-2-2.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig4-2-2.ja.png" width="80%">
 
 図 4.2-2　SQL トレース ファイルに出力されるコメント ヘッダ情報
 
