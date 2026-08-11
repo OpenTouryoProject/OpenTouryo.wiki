@@ -36,13 +36,13 @@
 # <a name="overview"></a>1. D層自動生成ツール（墨壺）の概要
 "Open 棟梁" の D層自動生成ツール (墨壺) は、下記の方式に従い、「DB のスキーマ情報の抽出機能」から、テーブル、カラム、主キー情報 (取得可能な場合) を取得して中間ファイルを作成、これを「D層自動生成機能」に渡し、Dao・SQL ファイルを自動生成します。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-1.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-1.ja.png" width="80%">
 
 図 1-1　D層自動生成ツール　生成の方式
 
 作成した Dao・SQL ファイルは、テーブル・ビューに対する、静的な処理 (レコード単位の CRUD 処理) と動的な処理 (データ セット単位のデータ アクセス処理) を実行可能です。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-2.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-2.ja.png" width="80%">
 
 図 1-2　D層自動生成ツール　生成される処理
 
@@ -70,7 +70,7 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 ## <a name="gen-files"></a>1.2 自動生成される Dao・SQL ファイル構成
 生成される Dao・SQL ファイルは、次のような構成になっています。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-2b.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-2b.ja.png" width="80%">
 
 図 1.2　生成される Dao・SQL ファイルの構成
 
@@ -79,7 +79,7 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 ## <a name="gen-unsupported"></a>1.3 サポートされない処理の対応
 テーブル・ビューに対する静的な処理・動的な処理に該当しない処理はサポートしません。該当している場合も、特殊な検索条件を使用するクエリ、Select を使用した Insert・Update クエリなどはサポートしません。これらの場合は、SQL を直接作成し、Dao クラスを利用してデータ アクセスを実施します。
 
-<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-3.ja.gif" width="80%">
+<img src="./images/userguide/D_LayerAutomaticGeneration/fig1-3.ja.png" width="80%">
 
 図 1.3　D層自動生成でサポートされないデータアクセス処理に対応する方法
 
@@ -90,13 +90,13 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 
 1. **[D層定義情報ファイル生成] ツールを起動**：D層自動生成ツールの EXE (DaoGen_Tool.exe) を起動すると、[D層定義情報ファイル生成] 画面が表示されます。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-1.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-1.ja.png" width="70%">
 
     図 2-1　[D層、Dao・SQL ファイル生成] 画面を起動
 
 2. **データ プロバイダを選択し、接続文字列を入力**します。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-2.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-2.ja.png" width="70%">
 
     図 2-2　データ プロバイダを選択し、接続文字列を入力
 
