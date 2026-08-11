@@ -114,7 +114,7 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 
 6. **列情報のロード**：[列情報のロード] ボタンを押下して、リスト ボックス上のテーブル・ビューの列情報をロードします。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-6.ja.gif" width="70%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-6.ja.png" width="70%">
 
     図 2-6　列情報のロード
 
@@ -138,7 +138,7 @@ D層自動生成ツールを使用すれば、共通部品イメージで使用�
 
 9. **D層定義情報の確認 ～ 編集**：出力した D層定義情報は CSV 形式なので、Excel などで容易に編集できます。[テーブル名] 列にテーブル・ビュー名、その行の [カラム情報] 列は主キー (相当) のカラム情報、その下の行の [カラム情報] 列は主キー以外のカラム情報です。
 
-    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-9.ja.gif" width="80%">
+    <img src="./images/userguide/D_LayerAutomaticGeneration/fig2-9.ja.png" width="80%">
 
     図 2-9　D層定義情報の確認 ～ 編集
 
