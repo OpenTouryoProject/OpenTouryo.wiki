@@ -68,9 +68,14 @@ Install Visual Studio referring to [Microsoft homepage](https://msdn.microsoft.c
 
 Next, set up Open Touryo Template Base and database.
 
-1. Click [Download ZIP] button on [GitHub](https://github.com/OpenTouryoProject/OpenTouryoTemplates) and obtain OpenTouryoTemplates.zip. Unzip this zip file and obtain Open Touryo Template Base for Visual Studio 2015.
+1. Click [Download ZIP] button on [GitHub](https://github.com/OpenTouryoProject/OpenTouryo) and obtain OpenTouryo.zip. Unzip this zip file and use the root directory as Open Touryo Template Base.
 
-1. Set up Open Touryo Template Base and database according to Readme.md in root_VS2015 folder.
+1. Set up Open Touryo Template Base and database according to Readme.md in root folder.
+
+> **Note**
+> - Setting up Open Touryo Template Base and the database can also be done with the prompt of the agent repository ([VerifyCodingAgentSkillsForOtTemplate](https://github.com/NetDevInfraWGinOSSConsortium/VerifyCodingAgentSkillsForOtTemplate)): `.\docs\prompt\検証プロンプト.md の セットアップ > 基本 の Core、Transform を実行して下さい。` (see the [Agent edition](./UserGuide_Agent)).
+> - The current version is not for Visual Studio 2015, so the procedures, including the setup, may differ slightly from this tutorial. Please read them accordingly.
+
 
 # <a name="about"></a>3. Exercises in this tutorial
 Users of this tutorial can practice by adding screen or logic to the sample program that bundled with Open Touryo template base.

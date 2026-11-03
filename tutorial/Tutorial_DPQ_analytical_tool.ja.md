@@ -59,9 +59,14 @@ Open 棟梁の動的パラメタライズド・クエリ機能は、動的 SQL �
 
 次に、Open 棟梁テンプレート・ベース、データベースをセットアップします。
 
-1. [GitHub](https://github.com/OpenTouryoProject/OpenTouryoTemplates) で [Download ZIP] ボタンを押下して OpenTouryoTemplates.zip を入手し、これを解凍して Open 棟梁テンプレート・ベース (Visual Studio 2015 用) を取得します。
+1. [GitHub](https://github.com/OpenTouryoProject/OpenTouryo) で [Download ZIP] ボタンを押下して OpenTouryo.zip を入手し、これを解凍して root ディレクトリを Open 棟梁テンプレート・ベースとして取得します。
 
-1. root_VS2015 フォルダにある Readme.md の手順に従って、Open 棟梁テンプレート・ベースとサンプルデータベースのセットアップを行います。
+1. root フォルダにある Readme.md の手順に従って、Open 棟梁テンプレート・ベースとサンプルデータベースのセットアップを行います。
+
+> **注記**
+> - Open 棟梁テンプレート・ベースとデータベースのセットアップは、[エージェント編](./UserGuide_Agent.ja)のリポジトリ ([VerifyCodingAgentSkillsForOtTemplate](https://github.com/NetDevInfraWGinOSSConsortium/VerifyCodingAgentSkillsForOtTemplate)) のプロンプト (`.\docs\prompt\検証プロンプト.md の セットアップ > 基本 の Core、Transform を実行して下さい。`) で行うこともできます。
+> - 現行版は Visual Studio 2015 用ではないため、セットアップ手順を含め、本チュートリアルの手順と一部異なる場合があります。適宜読み替えてください。
+
 
 # <a name="exercise"></a>3. 演習
 Open 棟梁を用いた開発の流れを、順を追って説明します。なお、本ドキュメントでは Open 棟梁の動的パラメタライズド・クエリ機能の詳細は説明しません。動的パラメタライズド・クエリ機能の詳細につきましては、Open 棟梁の利用ガイド (動的パラメタライズド・クエリ編) をご覧ください。
