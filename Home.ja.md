@@ -14,8 +14,8 @@
 Open 棟梁についてさらに情報を知りたい方は、以下のサイトを参照してください。
 
 - Open 棟梁 Wiki  
-http://opentouryo.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/OTR_FrontPage
 - .NET 開発基盤部会 Wiki  
-http://dotnetdevelopmentinfrastructure.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/DNET_FrontPage
 - マイクロソフト系技術情報 Wiki  
-http://techinfoofmicrosofttech.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/MS_FrontPage

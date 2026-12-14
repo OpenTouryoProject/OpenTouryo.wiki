@@ -285,7 +285,7 @@ Figure 3　Example of a document standardization workflow
 
 "Open Touryo" proposes a reverse process utilizing document generation tools such as "Doxygen" and "A Hot Document". In this case, the key of the design is the "event detail definition" in the figure above, and the "class / method definition" supplements the "event detail definition" and is generated automatically by the document generation tool.
 
-※ [Points of document standards - Open Touryo Wiki](https://opentouryo.osscons.jp/index.php?%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A8%99%E6%BA%96%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88) (Japanese)
+※ Points of document standards - Open Touryo Wiki (`https://opentouryo.osscons.jp/index.php?ドキュメント標準のポイント`, Japanese. The site has been closed, so the link has been removed.)
 
 # <a name="functions"></a>4. Functions and tools
 "Open Touryo" has the following functions and tools. In addition to functions that can be used like add-ins, the tools provided by the framework can be used together with the Visual Studio designer, which is a RAD tool. This can improve the QCDF of a project.

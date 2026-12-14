@@ -14,8 +14,8 @@ Click [here](./Home.ja) for Japanese version of this file.
 For more information of Open Touryo, visit the following sites. (The following sites are only displayed in Japanese.)
 
 - Open Touryo Wiki  
-http://opentouryo.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/OTR_FrontPage
 - .NET Development Infrastructure Committee Wiki  
-http://dotnetdevelopmentinfrastructure.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/DNET_FrontPage
 - Information about Microsoft technology Wiki  
-http://techinfoofmicrosofttech.osscons.jp/
+https://github.com/NetDevInfraWGinOSSConsortium/NetDevInfraWiki/wiki/MS_FrontPage
